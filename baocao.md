@@ -35,6 +35,9 @@
 | 02/12/2026 | Sửa hiển thị mobile sau khi xem ảnh chụp | Tên to hơn, nhãn ngành và tab SWOT không gãy dòng |
 | 02/12/2026 | Push nhánh `main` lên GitHub | Hoàn thành |
 | 02/12/2026 | Bật GitHub Pages | Chủ repo bật thủ công trong Settings → Pages vì máy không có `gh` |
+| 02/12/2026 | Thêm ảnh DSC UIT | Giấy chứng nhận cho điểm mạnh "Làm việc với AI", ảnh ghép cho dự án DSC UIT. Đã che mã số sinh viên |
+| 02/12/2026 | Thêm ảnh Google I/O Extended × AI Riser và trại thiên văn | 2 thẻ dự án mới. Ảnh trại thiên văn làm minh chứng cho cách cải thiện điểm yếu |
+| 02/12/2026 | Đổi nút "Xem SWOT" thành "Chi tiết ↓" | Bấm vào thì cuộn xuống phần nội dung đầu tiên |
 
 ## 4. Quyết định thiết kế
 
@@ -55,7 +58,9 @@
 - **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
-- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Hồ sơ không có hai trường này vẫn chạy bình thường.
+- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Hồ sơ không có các trường này vẫn chạy bình thường.
+- **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên.
+- **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Dữ liệu mẫu tách riêng:** `profile.json` là hồ sơ thật. Bản mẫu `profile.mau.json` xem qua `?data=mau`, có nhãn "Đang xem dữ liệu mẫu" để không nhầm.
 
 ## 5. Tính năng động
@@ -63,6 +68,7 @@
 | Tính năng | Cách làm |
 |---|---|
 | Tên bay tán loạn rồi ghép lại | Tách tên thành từng ký tự (giữ nguyên dấu tiếng Việt bằng `Intl.Segmenter`), mỗi ký tự bay từ vị trí ngẫu nhiên về chỗ |
+| Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện, mũi tên nhún nhẹ (tắt khi giảm chuyển động) |
 | Câu định vị hiện từng ký tự | Gõ dần, ngừng lâu hơn ở dấu câu. Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
 | Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục, rê chuột vào thì dừng |
@@ -87,9 +93,8 @@
 
 ## 6. Việc còn lại
 
-- Thêm ảnh vào `assets/` rồi ghi đường dẫn vào `profile.json`:
-  - chứng nhận DSC UIT (cho điểm mạnh và dự án)
-  - ảnh chụp portfolio
+- Thêm ảnh còn thiếu:
+  - ảnh chụp portfolio (cho điểm mạnh và dự án Portfolio)
   - banner lớp cấp 3
   - quảng cáo đồ ăn lớp C3
 

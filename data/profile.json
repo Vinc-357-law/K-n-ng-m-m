@@ -31,7 +31,8 @@
     "weaknesses": [
       {
         "y": "Khả năng truyền đạt trong trò chuyện chưa tốt",
-        "cach_cai_thien": "Tạo chatbot để luyện nói chuyện, giải các case tình huống và tham gia trại thiên văn để giao lưu với mọi người."
+        "cach_cai_thien": "Tạo chatbot để luyện nói chuyện, giải các case tình huống và tham gia trại thiên văn để giao lưu với mọi người.",
+        "anh": "assets/swot/trai-thien-van-giao-luu.jpg"
       }
     ],
     "opportunities": [
@@ -59,6 +60,13 @@
       "tags": ["AI"]
     },
     {
+      "ten": "Google I/O Extended HCMC 2026 × AI Riser Vietnam",
+      "mo_ta": "Tham gia sự kiện về AI do Google Developer Group Ho Chi Minh City tổ chức, gặp gỡ cộng đồng lập trình viên và sinh viên quan tâm đến AI.",
+      "link": "",
+      "anh": "assets/du-an/google-ai-riser-2026.jpg",
+      "tags": ["AI", "Sự kiện"]
+    },
+    {
       "ten": "Portfolio web và app",
       "mo_ta": "Trang trình bày các sản phẩm web và app của tôi.",
       "link": "",
@@ -71,6 +79,13 @@
       "link": "",
       "anh": "",
       "tags": ["Thiết kế"]
+    },
+    {
+      "ten": "Nhiếp ảnh thiên văn",
+      "mo_ta": "Chụp bầu trời đêm ở trại thiên văn: trời sao, mây và khu cắm trại cùng kính thiên văn.",
+      "link": "",
+      "anh": "assets/du-an/nhiep-anh-thien-van.jpg",
+      "tags": ["Nhiếp ảnh"]
     }
   ],
   "thiet_ke": [

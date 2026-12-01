@@ -171,12 +171,6 @@ function initSwotTabs() {
       activate(tabs[keys[e.key]], true);
     }
   });
-
-  // Nút "Xem SWOT" ở hero: cuộn tới và đặt focus vào tab đang chọn
-  document.getElementById('btn-swot')?.addEventListener('click', () => {
-    const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
-    setTimeout(() => current?.focus({ preventScroll: true }), prefersReduced() ? 0 : 600);
-  });
 }
 
 /* =========================================================

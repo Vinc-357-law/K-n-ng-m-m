@@ -251,6 +251,12 @@ main:focus { outline: none; }
 .btn--ghost { background: transparent; color: var(--accent); }
 .btn--ghost:hover { background: var(--accent-soft); transform: translateY(-2px); }
 .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+.btn__arrow { display: inline-block; font-size: 1.05em; line-height: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn--down .btn__arrow { animation: nudge 1.8s ease-in-out infinite; }
+}
+@keyframes nudge { 50% { transform: translateY(4px); } }
 
 /* ---------- 5. Hero ---------- */
 .hero {
@@ -649,7 +655,7 @@ main:focus { outline: none; }
 .chip:hover { color: var(--text); border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-.cards { display: grid; gap: 20px; }
+.cards { display: grid; gap: 20px; align-items: start; }
 .cards > li { display: flex; }
 .cards > li > .card { display: flex; flex-direction: column; width: 100%; transition: transform .35s var(--ease), border-color .35s; }
 .cards > li > .card:hover { transform: translateY(-4px); border-color: var(--accent); }

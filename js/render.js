@@ -174,6 +174,7 @@ function swotWeakness(item) {
   const y = str(item.y);
   const fix = str(item.cach_cai_thien);
   return el('article', { class: 'card' },
+    mediaButton(item.anh, fix || y, 'swot'), // ảnh tùy chọn: minh chứng cho việc đang cải thiện
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
       fix && el('span', { class: 'swot-item__label', text: 'Cách cải thiện' }),
@@ -384,12 +385,14 @@ function numberSections() {
   });
 }
 
-/** Nút ở hero trỏ tới section đã bị ẩn thì ẩn theo. */
+/** Nút "Chi tiết" trỏ tới section đầu tiên đang hiện; nút ở hero trỏ tới section đã ẩn thì ẩn theo. */
 function syncHeroButtons() {
-  const map = { '#btn-swot': 'swot', '#btn-contact': 'lien-he' };
-  for (const [btn, id] of Object.entries(map)) {
-    if (document.getElementById(id)?.hidden) $(btn).hidden = true;
-  }
+  const firstSection = document.querySelector('main > .section:not([hidden])');
+  const detail = $('#btn-detail');
+  if (firstSection) detail.href = `#${firstSection.id}`;
+  else detail.hidden = true;
+
+  if (document.getElementById('lien-he')?.hidden) $('#btn-contact').hidden = true;
   const actions = $('#hero-actions');
   actions.hidden = [...actions.children].every((c) => c.hidden);
 }

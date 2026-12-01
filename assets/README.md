@@ -6,7 +6,7 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 
 | Thư mục | Dùng cho | Trường trong `profile.json` |
 |---|---|---|
-| `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động) | `swot.strengths[].anh` |
+| `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động), hoặc ảnh cho thấy bạn đang cải thiện điểm yếu | `swot.strengths[].anh`, `swot.weaknesses[].anh` (tùy chọn) |
 | `assets/du-an/` | Ảnh đại diện dự án và thành tích | `du_an[].anh` |
 | `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva | `thiet_ke[].anh` |
 | `assets/mau/` | Ảnh mẫu cho bản thử `?data=mau`. Có thể xóa khi đã có ảnh thật | — |
