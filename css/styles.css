@@ -302,7 +302,7 @@ main:focus { outline: none; }
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.6rem, 11vw, 6.5rem);
+  font-size: clamp(3rem, 16vw, 7rem);
   letter-spacing: -.01em;
   line-height: 1.05;
   margin-bottom: 16px;
@@ -316,10 +316,11 @@ main:focus { outline: none; }
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   color: var(--muted);
-  font-size: .85rem;
+  font-size: .72rem;
   font-weight: 500;
-  letter-spacing: .08em;
+  letter-spacing: .04em;
   text-transform: uppercase;
+  text-wrap: balance;
   margin-bottom: 22px;
 }
 
@@ -436,6 +437,33 @@ main:focus { outline: none; }
   color: var(--accent);
 }
 
+.mission {
+  margin: 2em 0 0;
+  padding: 20px 22px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--accent-soft);
+}
+.mission p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.mission__label,
+.hobbies__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hobbies { margin-top: 1.6em; }
+.hobbies .tags { margin-top: 0; gap: 8px; }
+.tag--lg { padding: 6px 14px; font-size: .875rem; font-weight: 500; }
+
 /* ---------- 9. SWOT ---------- */
 .swot__tabs {
   display: grid;
@@ -447,8 +475,8 @@ main:focus { outline: none; }
 .swot__tab {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 10px;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -459,7 +487,7 @@ main:focus { outline: none; }
 .swot__tab:hover { transform: translateY(-2px); border-color: var(--accent); }
 .swot__letter {
   flex: 0 0 auto;
-  width: 40px; height: 40px;
+  width: 34px; height: 34px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -471,7 +499,7 @@ main:focus { outline: none; }
   transition: background-color .25s, color .25s;
 }
 .swot__label { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.swot__label strong { font-size: .95rem; font-weight: 600; }
+.swot__label strong { font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .swot__label small { color: var(--muted); font-size: .75rem; }
 
 .swot__tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
@@ -833,6 +861,10 @@ main:focus { outline: none; }
 @media (min-width: 640px) {
   .container { padding-inline: 32px; }
   .nav__list a { padding: 8px 16px; font-size: .875rem; }
+  .hero__major { font-size: .85rem; letter-spacing: .08em; }
+  .swot__tab { gap: 12px; padding: 12px 14px; }
+  .swot__letter { width: 40px; height: 40px; }
+  .swot__label strong { font-size: .95rem; }
   .swot__tabs { grid-template-columns: repeat(4, 1fr); }
   .swot__grid { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: repeat(2, 1fr); }

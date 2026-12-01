@@ -1,16 +1,81 @@
 {
-  "ten": "",
-  "nganh": "",
-  "cau_dinh_vi": "",
-  "gioi_thieu": "",
+  "ten": "Hân",
+  "nganh": "Sinh viên năm 2 · Quản trị kinh doanh",
+  "cau_dinh_vi": "Tôi mạnh ở việc làm sản phẩm với AI và hướng đến vị trí Business Analyst trong mảng kinh tế – AI.",
+  "gioi_thieu": "Tôi là người hướng nội, không có tham vọng lớn, nhưng mong được cống hiến cho xã hội. Tôi muốn làm điều gì đó có ích cho cộng đồng, đặc biệt trong công nghệ, khoa học và kinh tế.\n\nNgoài giờ học, tôi thiết kế trên Canva, chụp ảnh đồ ăn, nghe nhạc và ngắm sao.",
+  "su_menh": "Làm điều có ích và cống hiến cho cộng đồng, đặc biệt trong công nghệ, khoa học và kinh tế.",
+  "so_thich": [
+    "Chụp ảnh đồ ăn",
+    "Trang trí Canva và thiết kế đồ họa",
+    "Nghe nhạc",
+    "Thiên văn và ngắm sao"
+  ],
   "swot": {
-    "strengths": [{"y": "", "bang_chung": "", "anh": ""}],
-    "weaknesses": [{"y": "", "cach_cai_thien": ""}],
-    "opportunities": [""],
-    "threats": [""]
+    "strengths": [
+      {
+        "y": "Làm việc với AI",
+        "bang_chung": "Dùng Claude và ChatGPT để tạo mô hình, web và app. Đạt top 10 chung cuộc ở DSC UIT.",
+        "anh": ""
+      },
+      {
+        "y": "Xây dựng portfolio web và app",
+        "bang_chung": "Portfolio cá nhân trình bày các sản phẩm web và app.",
+        "anh": ""
+      },
+      {
+        "y": "Thiết kế trực quan bằng Canva",
+        "bang_chung": "Banner cho lớp cấp 3 và quảng cáo đồ ăn cho lớp C3.",
+        "anh": ""
+      }
+    ],
+    "weaknesses": [
+      {
+        "y": "Khả năng truyền đạt trong trò chuyện chưa tốt",
+        "cach_cai_thien": "Tạo chatbot để luyện nói chuyện, giải các case tình huống và tham gia trại thiên văn để giao lưu với mọi người."
+      }
+    ],
+    "opportunities": [
+      "Kinh tế và AI đang cần người vừa hiểu kinh doanh, vừa dùng được AI."
+    ],
+    "threats": [
+      "Nhiều người cũng biết dùng AI, nên cần chứng minh bằng sản phẩm cụ thể."
+    ]
   },
-  "muc_tieu": {"ngan_han": [""], "dai_han": [""]},
-  "du_an": [{"ten": "", "mo_ta": "", "link": "", "anh": "", "tags": [""]}],
-  "thiet_ke": [{"anh": "", "mo_ta": ""}],
+  "muc_tieu": {
+    "ngan_han": [
+      "Hoàn thiện CV.",
+      "Xin thực tập vào kỳ hè."
+    ],
+    "dai_han": [
+      "Có vị trí ổn định, làm Business Analyst cho doanh nghiệp ứng dụng AI."
+    ]
+  },
+  "du_an": [
+    {
+      "ten": "Sản phẩm AI tham gia DSC UIT",
+      "mo_ta": "Tạo mô hình, web và app với Claude và ChatGPT. Đạt top 10 chung cuộc.",
+      "link": "",
+      "anh": "",
+      "tags": ["AI"]
+    },
+    {
+      "ten": "Portfolio web và app",
+      "mo_ta": "Trang trình bày các sản phẩm web và app của tôi.",
+      "link": "",
+      "anh": "",
+      "tags": ["Web"]
+    },
+    {
+      "ten": "Thiết kế Canva",
+      "mo_ta": "Banner cho lớp cấp 3 và quảng cáo đồ ăn cho lớp C3.",
+      "link": "",
+      "anh": "",
+      "tags": ["Thiết kế"]
+    }
+  ],
+  "thiet_ke": [
+    { "anh": "", "mo_ta": "Banner cho lớp cấp 3" },
+    { "anh": "", "mo_ta": "Quảng cáo đồ ăn cho lớp C3" }
+  ],
   "lien_he": {"email": "", "linkedin": "", "github": "", "formspree_endpoint": ""}
 }

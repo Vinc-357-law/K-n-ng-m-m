@@ -63,7 +63,7 @@ function hideSection(id) {
 function mediaButton(src, caption, group) {
   const url = safeUrl(src);
   if (!url) return null;
-  return el(
+  const btn = el(
     'button',
     {
       type: 'button',
@@ -73,6 +73,12 @@ function mediaButton(src, caption, group) {
     },
     el('img', { src: url, alt: caption || '', loading: 'lazy', decoding: 'async' }),
   );
+  // Gõ sai tên file ảnh: bỏ khung ảnh thay vì hiện ảnh vỡ
+  btn.querySelector('img').addEventListener('error', () => {
+    const fig = btn.closest('#design-gallery > li');
+    if (fig) fig.remove(); else btn.remove();
+  }, { once: true });
+  return btn;
 }
 
 /** Đoạn văn nhiều dòng: tách theo dòng trống thành nhiều <p>. */
@@ -128,8 +134,20 @@ function renderMarquee(d) {
 
 function renderAbout(d) {
   const ps = paragraphs(d.gioi_thieu);
-  if (!ps.length) return hideSection('gioi-thieu');
-  $('#about-body').append(...ps);
+  const suMenh = str(d.su_menh);
+  const soThich = list(d.so_thich).map(str);
+  if (!ps.length && !suMenh && !soThich.length) return hideSection('gioi-thieu');
+
+  // append() gốc in false/'' thành chữ, nên lọc bỏ phần không có dữ liệu
+  $('#about-body').append(...[
+    ...ps,
+    suMenh && el('blockquote', { class: 'mission' },
+      el('span', { class: 'mission__label', text: 'Sứ mệnh' }),
+      el('p', { text: suMenh })),
+    soThich.length > 0 && el('div', { class: 'hobbies' },
+      el('span', { class: 'hobbies__label', text: 'Sở thích' }),
+      el('ul', { class: 'tags' }, soThich.map((t) => el('li', { class: 'tag tag--lg', text: t })))),
+  ].filter(Boolean));
 }
 
 const SWOT_META = [
@@ -214,8 +232,8 @@ function renderSwot(d) {
 
 function renderGoals(d) {
   const cols = [
-    { title: 'Ngắn hạn', note: 'trong 1 năm tới', items: list(d.muc_tieu?.ngan_han) },
-    { title: 'Dài hạn', note: '3 đến 5 năm', items: list(d.muc_tieu?.dai_han) },
+    { title: 'Ngắn hạn', note: '6 đến 12 tháng', items: list(d.muc_tieu?.ngan_han) },
+    { title: 'Dài hạn', note: 'khoảng 5 năm', items: list(d.muc_tieu?.dai_han) },
   ].filter((c) => c.items.length);
 
   if (!cols.length) return hideSection('muc-tieu');
