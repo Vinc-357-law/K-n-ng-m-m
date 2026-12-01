@@ -1,0 +1,98 @@
+{
+  "ten": "Nguyễn Minh Anh",
+  "nganh": "Sinh viên Luật · Bản mẫu",
+  "cau_dinh_vi": "Sinh viên Luật yêu tranh biện, tin rằng lập luận rõ ràng có thể thay đổi một cuộc trò chuyện.",
+  "gioi_thieu": "Đây là nội dung mẫu để xem thử giao diện. Hãy thay bằng thông tin của bạn trong data/profile.json.\n\nMình là sinh viên năm hai ngành Luật. Mình thích tranh biện, làm việc nhóm và thiết kế ấn phẩm cho câu lạc bộ. Mình đang rèn kỹ năng nói trước đám đông và quản lý thời gian để chuẩn bị cho kỳ thực tập đầu tiên.",
+  "swot": {
+    "strengths": [
+      {
+        "y": "Lập luận chặt chẽ",
+        "bang_chung": "Giải Nhì cuộc thi tranh biện cấp trường năm 2025.",
+        "anh": "assets/mau/minh-chung-1.svg"
+      },
+      {
+        "y": "Tiếng Anh tốt",
+        "bang_chung": "Chứng chỉ tiếng Anh B2, đọc được tài liệu pháp lý tiếng Anh.",
+        "anh": "assets/mau/minh-chung-2.svg"
+      },
+      {
+        "y": "Làm việc nhóm",
+        "bang_chung": "Trưởng ban truyền thông câu lạc bộ, điều phối nhóm 8 người.",
+        "anh": ""
+      }
+    ],
+    "weaknesses": [
+      {
+        "y": "Hồi hộp khi nói trước đông người",
+        "cach_cai_thien": "Mỗi tháng thuyết trình ít nhất một lần ở câu lạc bộ, quay video để tự xem lại."
+      },
+      {
+        "y": "Quản lý thời gian chưa tốt",
+        "cach_cai_thien": "Lập kế hoạch tuần vào tối Chủ nhật, chia việc lớn thành việc nhỏ có hạn chót."
+      }
+    ],
+    "opportunities": [
+      "Trường có nhiều cuộc thi học thuật và chương trình trao đổi sinh viên.",
+      "Nhu cầu chuyên viên pháp chế biết tiếng Anh ngày càng cao.",
+      "Có thể học thêm kỹ năng mềm miễn phí qua các khóa học trực tuyến."
+    ],
+    "threats": [
+      "Cạnh tranh cao khi xin thực tập ở các công ty luật lớn.",
+      "Lịch học dày dễ làm bỏ dở hoạt động ngoại khóa."
+    ]
+  },
+  "muc_tieu": {
+    "ngan_han": [
+      "Đạt điểm trung bình học kỳ từ 3.2 trở lên.",
+      "Hoàn thành khóa học kỹ năng thuyết trình trong 3 tháng.",
+      "Tham gia ít nhất một cuộc thi học thuật cấp khu vực."
+    ],
+    "dai_han": [
+      "Đạt IELTS 7.0 trước khi tốt nghiệp.",
+      "Thực tập tại một công ty luật hoặc phòng pháp chế doanh nghiệp.",
+      "Trở thành chuyên viên pháp chế trong 3 năm sau khi ra trường."
+    ]
+  },
+  "du_an": [
+    {
+      "ten": "Cuộc thi tranh biện cấp trường",
+      "mo_ta": "Đội trưởng đội tranh biện, giành giải Nhì sau 4 vòng đấu.",
+      "link": "",
+      "anh": "assets/mau/du-an-1.svg",
+      "tags": ["Cuộc thi", "Nhóm"]
+    },
+    {
+      "ten": "Mùa hè xanh 2025",
+      "mo_ta": "Tình nguyện phổ biến pháp luật cho người dân ở vùng nông thôn.",
+      "link": "",
+      "anh": "assets/mau/du-an-2.svg",
+      "tags": ["Tình nguyện", "Nhóm"]
+    },
+    {
+      "ten": "Website câu lạc bộ",
+      "mo_ta": "Thiết kế giao diện và viết nội dung cho trang giới thiệu câu lạc bộ.",
+      "link": "https://example.com",
+      "anh": "assets/mau/du-an-3.svg",
+      "tags": ["Thiết kế", "Nhóm"]
+    },
+    {
+      "ten": "Hội thảo Luật và công nghệ",
+      "mo_ta": "Thành viên ban tổ chức, phụ trách hậu cần và truyền thông.",
+      "link": "",
+      "anh": "assets/mau/du-an-4.svg",
+      "tags": ["Sự kiện"]
+    }
+  ],
+  "thiet_ke": [
+    { "anh": "assets/mau/thiet-ke-1.svg", "mo_ta": "Poster sự kiện câu lạc bộ" },
+    { "anh": "assets/mau/thiet-ke-2.svg", "mo_ta": "Infographic quyền trẻ em" },
+    { "anh": "assets/mau/thiet-ke-3.svg", "mo_ta": "Thiệp Ngày Nhà giáo" },
+    { "anh": "assets/mau/thiet-ke-4.svg", "mo_ta": "Banner tuyển thành viên" }
+  ],
+  "lien_he": {
+    "email": "email.mau@example.com",
+    "linkedin": "ten-cua-ban",
+    "github": "ten-cua-ban",
+    "formspree_endpoint": "https://formspree.io/f/mau-chua-co-that"
+  }
+}

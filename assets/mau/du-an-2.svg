@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A1520"/><stop offset="1" stop-color="#C2475B"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#g)"/>
+<circle cx="936.0" cy="225.0" r="165.0" fill="#FBD3CC" opacity=".18"/><circle cx="180.0" cy="615.0" r="75.0" fill="#FBD3CC" opacity=".25"/>
+<text x="600.0" y="420.00000000000006" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="90" fill="#FBD3CC">Tình nguyện</text>
+<text x="600.0" y="492" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" letter-spacing="3" fill="#FBD3CC" opacity=".75">MÙA HÈ XANH</text>
+<text x="1184" y="736" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#FBD3CC" opacity=".55">ẢNH MẪU</text>
+</svg>
