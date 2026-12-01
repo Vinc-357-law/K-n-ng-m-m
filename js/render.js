@@ -59,26 +59,58 @@ function hideSection(id) {
   if (link) link.parentElement.hidden = true;
 }
 
-/** Nút ảnh bấm để phóng to. group: nhóm ảnh trong lightbox. */
-function mediaButton(src, caption, group) {
+/**
+ * Nút ảnh bấm để phóng to. group: nhóm ảnh trong lightbox.
+ * set (tùy chọn): bộ ảnh [{ src, caption }] riêng của nút này, lightbox sẽ lật trong bộ đó.
+ */
+function mediaButton(src, caption, group, set = null) {
   const url = safeUrl(src);
   if (!url) return null;
+  const hasSet = Array.isArray(set) && set.length > 1;
+  const label = hasSet
+    ? `Xem bộ ${set.length} ảnh${caption ? `: ${caption}` : ''}`
+    : (caption ? `Phóng to ảnh: ${caption}` : 'Phóng to ảnh');
   const btn = el(
     'button',
     {
       type: 'button',
       class: 'media-btn',
-      'aria-label': caption ? `Phóng to ảnh: ${caption}` : 'Phóng to ảnh',
-      dataset: { lightbox: group, src: url, caption: caption || '' },
+      'aria-label': label,
+      dataset: { lightbox: group, src: url, caption: caption || '', ...(hasSet ? { set: JSON.stringify(set) } : {}) },
     },
     el('img', { src: url, alt: caption || '', loading: 'lazy', decoding: 'async' }),
+    hasSet && el('span', { class: 'media-btn__count', 'aria-hidden': 'true', text: `${set.length} ảnh` }),
   );
   // Gõ sai tên file ảnh: bỏ khung ảnh thay vì hiện ảnh vỡ
   btn.querySelector('img').addEventListener('error', () => {
+    const stackItem = btn.closest('.card-stack__item');
+    if (stackItem) {
+      const stack = stackItem.parentElement;
+      stackItem.remove();
+      indexCardStack(stack);
+      return;
+    }
     const fig = btn.closest('#design-gallery > li');
     if (fig) fig.remove(); else btn.remove();
   }, { once: true });
   return btn;
+}
+
+/** Đánh lại chỉ số --i, --n cho card stack (khi dựng hoặc khi bỏ một ảnh lỗi). */
+function indexCardStack(stack) {
+  const items = [...stack.children];
+  stack.style.setProperty('--n', items.length);
+  items.forEach((li, i) => li.style.setProperty('--i', i));
+  if (!items.length) {
+    stack.hidden = true;
+    stack.closest('.about-layout')?.classList.remove('has-photos');
+  }
+}
+
+/** Ảnh trong JSON: nhận cả chuỗi đường dẫn lẫn { anh, mo_ta }. */
+function photo(x, fallbackCaption = '') {
+  const o = typeof x === 'string' ? { anh: x } : (x || {});
+  return { src: safeUrl(o.anh), caption: str(o.mo_ta) || fallbackCaption };
 }
 
 /** Đoạn văn nhiều dòng: tách theo dòng trống thành nhiều <p>. */
@@ -136,7 +168,21 @@ function renderAbout(d) {
   const ps = paragraphs(d.gioi_thieu);
   const suMenh = str(d.su_menh);
   const soThich = list(d.so_thich).map(str);
-  if (!ps.length && !suMenh && !soThich.length) return hideSection('gioi-thieu');
+  const photos = list(d.anh_ve_toi).map((x) => photo(x)).filter((p) => p.src);
+  if (!ps.length && !suMenh && !soThich.length && !photos.length) return hideSection('gioi-thieu');
+
+  // Ảnh bên phải, chữ bên trái. Chú thích chỉ để nhìn: trình đọc màn hình đã đọc mô tả qua nút ảnh.
+  if (photos.length) {
+    const stack = $('#about-photos');
+    stack.append(...photos.map((p, i) =>
+      el('li', { class: 'card-stack__item' },
+        el('div', { class: 'card-stack__frame' }, mediaButton(p.src, p.caption, 've-toi')),
+        p.caption && el('p', { class: 'card-stack__caption', 'aria-hidden': 'true', text: `Hình ${i + 1} · ${p.caption}` }),
+      )));
+    indexCardStack(stack);
+    stack.hidden = false;
+    $('.about-layout').classList.add('has-photos');
+  }
 
   // append() gốc in false/'' thành chữ, nên lọc bỏ phần không có dữ liệu
   $('#about-body').append(...[
@@ -265,9 +311,12 @@ function renderProjects(d) {
     tags.forEach((t) => { if (!allTags.includes(t)) allTags.push(t); });
 
     const link = safeUrl(p.link);
+    // Ảnh bìa + bộ ảnh thêm (bo_anh). Bìa trống thì lấy ảnh đầu của bộ làm bìa.
+    const set = [p.anh, ...list(p.bo_anh)].map((x, i) => photo(x, i === 0 ? ten : '')).filter((x) => x.src);
+    const cover = set[0];
     listEl.append(el('li', { dataset: { tags: JSON.stringify(tags) } },
       el('article', { class: 'card' },
-        mediaButton(p.anh, ten, 'du-an'),
+        cover && mediaButton(cover.src, cover.caption, 'du-an', set),
         el('div', { class: 'card__body' },
           ten && el('h3', { text: ten }),
           str(p.mo_ta) && el('p', { text: str(p.mo_ta) }),

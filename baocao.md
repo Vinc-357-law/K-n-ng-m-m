@@ -38,6 +38,9 @@
 | 02/12/2026 | Thêm ảnh DSC UIT | Giấy chứng nhận cho điểm mạnh "Làm việc với AI", ảnh ghép cho dự án DSC UIT. Đã che mã số sinh viên |
 | 02/12/2026 | Thêm ảnh Google I/O Extended × AI Riser và trại thiên văn | 2 thẻ dự án mới. Ảnh trại thiên văn làm minh chứng cho cách cải thiện điểm yếu |
 | 02/12/2026 | Đổi nút "Xem SWOT" thành "Chi tiết ↓" | Bấm vào thì cuộn xuống phần nội dung đầu tiên |
+| 02/12/2026 | Phân tích phong cách trang | Trang theo phong cách tạp chí (editorial), chưa phải minimalist. Chủ trang chọn hướng B: giữ chất tạp chí, sắp lại hiệu ứng theo một nhịp |
+| 02/12/2026 | Bố cục mới cho "Về tôi" và card stack ảnh | Chữ bên trái, 3 ảnh bên phải. Ảnh chồng lên nhau rồi xòe ra khi cuộn tới |
+| 02/12/2026 | Thêm 4 ảnh thiên văn và ảnh vòng chung kết DSC UIT | Thẻ dự án nhận bộ nhiều ảnh (`bo_anh`), lightbox lật trong bộ. Ảnh DSC đã che MSSV ở cả 3 chỗ |
 
 ## 4. Quyết định thiết kế
 
@@ -80,6 +83,8 @@
 | Form liên hệ | Gửi qua Formspree bằng `fetch`, báo lỗi bằng tiếng Việt, có ô bẫy spam. Không có endpoint thì ẩn form |
 | Ẩn phần trống | Trường trống thì ẩn phần đó và mục menu tương ứng, đánh số lại các section |
 | Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, chữ gõ, dải chữ chạy và hiệu ứng lơ lửng |
+| Card stack ảnh "Về tôi" | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
+| Bộ ảnh trong thẻ dự án | Thẻ có `bo_anh` hiện nhãn "N ảnh" ở góc ảnh bìa. Bấm vào thì lightbox lật trong đúng bộ ảnh đó |
 
 **Kiểm tra (02/12/2026):** chạy `python -m http.server` và dùng Playwright mở trang ở 375px và 1280px với hồ sơ của Hân, hồ sơ mẫu, hồ sơ trống và JSON sai cú pháp. Kết quả 40/40 đạt:
 
@@ -115,3 +120,8 @@
 | Không có `gh` để bật GitHub Pages bằng lệnh | Chủ repo bật thủ công trong Settings → Pages |
 | Đã bật Pages nhưng trang vẫn 404, không có lần build nào | Nguồn Pages đang là "GitHub Actions" nên cần workflow. Thêm `.github/workflows/pages.yml` theo mẫu Static HTML của GitHub. Mỗi lần push lên `main` tự deploy, khoảng 1 phút. Đã kiểm tra lại trang thật: 40/40 đạt |
 | Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
+| Card stack: nếu quan sát cả section với ngưỡng 0.3 thì trên điện thoại không bao giờ xòe, vì section "Về tôi" cao hơn 3 lần màn hình | Quan sát chính khối card stack thay vì cả section |
+| Card stack: chú thích ảnh ở 1280px bị cắt "…" vì thẻ chỉ rộng khoảng 150px | Cho chú thích xuống tối đa 2 dòng, chừa thêm khoảng trống dưới hàng thẻ |
+| Ảnh mới ở định dạng `.jfif`, 1–2 MB mỗi ảnh | Chuyển sang `.jpg`, cạnh dài tối đa 1600px, mỗi ảnh 68–303 KB |
+
+**Kiểm tra card stack (02/12/2026):** Playwright ở 375px và 1280px, có và không có giảm chuyển động. Kết quả 56/56 đạt: ban đầu đang chồng, thứ tự lớp và độ mờ đúng; sau khi cuộn tới thì xòe (hàng ngang cách đều 18px ở 1280px, cột dọc ở 375px); hover nhấc đúng 6px; alt đúng `mo_ta`; lightbox mở đúng ảnh; bộ 5 ảnh thiên văn lật được; không tràn ngang; console không lỗi.

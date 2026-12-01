@@ -10,6 +10,11 @@
     "Nghe nhạc",
     "Thiên văn và ngắm sao"
   ],
+  "anh_ve_toi": [
+    { "anh": "assets/ve-toi/goc-cay-xanh.jpg", "mo_ta": "Một buổi chiều bên góc cây xanh" },
+    { "anh": "assets/ve-toi/vuon-cam-tu-cau.jpg", "mo_ta": "Giữa vườn cẩm tú cầu" },
+    { "anh": "assets/ve-toi/dem-giang-sinh-2023.jpg", "mo_ta": "Đêm Giáng sinh 24/12/2023" }
+  ],
   "swot": {
     "strengths": [
       {
@@ -57,6 +62,9 @@
       "mo_ta": "Tạo mô hình, web và app với Claude và ChatGPT. Đạt top 10 chung cuộc.",
       "link": "",
       "anh": "assets/du-an/dsc-uit-2026.jpg",
+      "bo_anh": [
+        { "anh": "assets/du-an/dsc-uit-2026-chung-ket.jpg", "mo_ta": "Vòng chung kết Cuộc thi Khoa học Dữ liệu UIT 2026" }
+      ],
       "tags": ["AI"]
     },
     {
@@ -85,6 +93,12 @@
       "mo_ta": "Chụp bầu trời đêm ở trại thiên văn: trời sao, mây và khu cắm trại cùng kính thiên văn.",
       "link": "",
       "anh": "assets/du-an/nhiep-anh-thien-van.jpg",
+      "bo_anh": [
+        { "anh": "assets/du-an/thien-van-den-xanh.jpg", "mo_ta": "Trời sao giữa tán lá và cột đèn" },
+        { "anh": "assets/du-an/thien-van-cot-den.jpg", "mo_ta": "Bầu trời đêm xanh thẫm bên cột đèn đường" },
+        { "anh": "assets/du-an/thien-van-tan-cay.jpg", "mo_ta": "Trời sao nhìn qua tán cây" },
+        { "anh": "assets/du-an/thien-van-may-dem.jpg", "mo_ta": "Trời sao và mây mỏng" }
+      ],
       "tags": ["Nhiếp ảnh"]
     }
   ],

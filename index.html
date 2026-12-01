@@ -78,12 +78,18 @@
 
     <!-- GIỚI THIỆU -->
     <section class="section" id="gioi-thieu" aria-labelledby="h-gioi-thieu">
-      <div class="container container--narrow">
-        <header class="section__head reveal">
-          <span class="section__index"></span>
-          <h2 id="h-gioi-thieu">Về tôi</h2>
-        </header>
-        <div class="about reveal" id="about-body"></div>
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-layout__text">
+            <header class="section__head reveal">
+              <span class="section__index"></span>
+              <h2 id="h-gioi-thieu">Về tôi</h2>
+            </header>
+            <div class="about reveal" id="about-body"></div>
+          </div>
+          <!-- Card stack: thẻ ảnh chồng lên nhau, xòe ra khi cuộn tới -->
+          <ul class="card-stack" id="about-photos" aria-label="Ảnh về tôi" hidden></ul>
+        </div>
       </div>
     </section>
 

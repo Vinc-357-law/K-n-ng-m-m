@@ -470,8 +470,128 @@ main:focus { outline: none; }
 .hobbies .tags { margin-top: 0; gap: 8px; }
 .tag--lg { padding: 6px 14px; font-size: .875rem; font-weight: 500; }
 
+/* Bố cục: chữ bên trái, ảnh bên phải (từ 1024px). Không có ảnh thì giữ khung hẹp dễ đọc. */
+.about-layout { display: grid; gap: 56px; }
+.about-layout:not(.has-photos) { max-width: 780px; margin-inline: auto; }
+
+/* ---------- 8b. Card stack ảnh "Về tôi" ----------
+   Ban đầu: các thẻ chồng lên nhau, thẻ --i = 0 nằm trên cùng.
+   Khi cuộn tới (JS thêm .is-fanned): xòe ra, mỗi thẻ trễ 80ms so với thẻ trước.
+   Vị trí chồng tính bằng % kích thước của chính thẻ, nên không cần JS đo đạc.
+   Nhấc khi hover dùng thuộc tính `translate` riêng, cộng dồn với `transform` mà không ghi đè. */
+.card-stack {
+  --gap: 52px;                      /* chừa chỗ cho chú thích dưới thẻ */
+  --mid: calc((var(--n, 1) - 1) / 2);
+  --stack-ease: cubic-bezier(.2, .8, .2, 1);
+  --stack-dur: .7s;
+  --shadow-strong: 0 28px 50px -18px rgba(0, 0, 0, .75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  padding-bottom: 32px;
+}
+[data-theme="light"] .card-stack { --shadow-strong: 0 28px 50px -20px rgba(42, 18, 22, .45); }
+
+.card-stack__item {
+  --delay: calc(var(--i, 0) * 80ms);
+  position: relative;
+  z-index: calc(var(--n, 1) - var(--i, 0));
+  width: min(78%, 320px);
+  transition:
+    transform var(--stack-dur) var(--stack-ease) var(--delay),
+    opacity var(--stack-dur) var(--stack-ease) var(--delay),
+    translate .3s var(--stack-ease);
+}
+
+.card-stack__frame {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: box-shadow .3s var(--stack-ease);
+}
+.card-stack__frame .media-btn { border-radius: 9px; }
+.card-stack__frame .media-btn img { aspect-ratio: 3 / 4; }
+
+.card-stack__caption {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  margin-top: 10px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  transition: opacity .5s var(--stack-ease) calc(var(--delay) + .45s);
+}
+
+/* Trạng thái chồng (mobile: chồng tại vị trí thẻ đầu, phía trên cột) */
+.card-stack:not(.is-fanned) .card-stack__item {
+  transform:
+    translateY(calc(var(--i) * (-100% - var(--gap))))
+    translateY(calc(var(--i) * -8px))
+    rotate(calc(var(--i) * 2deg))
+    scale(calc(1 - var(--i) * .03));
+  opacity: calc(1 - var(--i) * .22);
+}
+.card-stack:not(.is-fanned) .card-stack__item:not(:first-child) { pointer-events: none; }
+.card-stack:not(.is-fanned) .card-stack__item:first-child .card-stack__frame { box-shadow: var(--shadow-strong); }
+.card-stack:not(.is-fanned) .card-stack__caption { opacity: 0; transition-delay: 0s; }
+
+/* Trạng thái xòe trên mobile: cột dọc so le trái phải, nghiêng nhẹ như sổ ảnh */
+.card-stack.is-fanned .card-stack__item { transform: translateX(var(--zig, 0)) rotate(var(--tilt, 0deg)); }
+.card-stack__item:nth-child(odd)  { --zig: -8%; --tilt: -1.5deg; }
+.card-stack__item:nth-child(even) { --zig: 8%;  --tilt: 1.5deg; }
+
+/* Hover: thẻ trên cùng khi đang chồng, hoặc bất kỳ thẻ nào khi đã xòe. Bàn phím cũng được nhấc. */
+.card-stack:not(.is-fanned) .card-stack__item:first-child:focus-within,
+.card-stack.is-fanned .card-stack__item:focus-within { translate: 0 -6px; }
+@media (hover: hover) {
+  .card-stack:not(.is-fanned) .card-stack__item:first-child:hover,
+  .card-stack.is-fanned .card-stack__item:hover { translate: 0 -6px; }
+  .card-stack:not(.is-fanned) .card-stack__item:first-child:hover .card-stack__frame,
+  .card-stack.is-fanned .card-stack__item:hover .card-stack__frame { box-shadow: var(--shadow-strong); }
+}
+
+/* Từ 768px: xòe thành hàng ngang, chồng ở giữa hàng */
+@media (min-width: 768px) {
+  .card-stack {
+    --gap: 18px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 56px;             /* chú thích tối đa 2 dòng */
+  }
+  .card-stack__item { flex: 1 1 0; width: auto; max-width: 220px; min-width: 0; }
+  .card-stack:not(.is-fanned) .card-stack__item {
+    transform:
+      translateX(calc((var(--mid) - var(--i)) * (100% + var(--gap))))
+      translateY(calc(var(--i) * -8px))
+      rotate(calc(var(--i) * 2deg))
+      scale(calc(1 - var(--i) * .03));
+  }
+  .card-stack.is-fanned .card-stack__item { transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .about-layout.has-photos {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+}
+
 /* ---------- 9. SWOT ---------- */
 .swot__tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
@@ -918,4 +1038,21 @@ main:focus { outline: none; }
   .marquee__group[aria-hidden="true"] { display: none; }
   .marquee__group { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
   .hero__tagline .typed::after { display: none; }
+}
+
+/* ---------- 18. Thẻ dự án có bộ nhiều ảnh: nhãn "N ảnh" ở góc ảnh bìa ---------- */
+.media-btn { position: relative; }
+.media-btn__count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 4, 6, .72);
+  color: #F5EBDD;
+  font-size: .75rem;
+  font-weight: 600;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
 }

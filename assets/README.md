@@ -7,7 +7,8 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 | Thư mục | Dùng cho | Trường trong `profile.json` |
 |---|---|---|
 | `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động), hoặc ảnh cho thấy bạn đang cải thiện điểm yếu | `swot.strengths[].anh`, `swot.weaknesses[].anh` (tùy chọn) |
-| `assets/du-an/` | Ảnh đại diện dự án và thành tích | `du_an[].anh` |
+| `assets/ve-toi/` | Ảnh cá nhân cho phần "Về tôi" (card stack bên phải, nên 3 ảnh dọc tỉ lệ 3:4) | `anh_ve_toi[]` với `{ "anh", "mo_ta" }` |
+| `assets/du-an/` | Ảnh đại diện dự án và thành tích. Muốn một dự án có nhiều ảnh thì thêm `bo_anh` | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "mo_ta" }` |
 | `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva | `thiet_ke[].anh` |
 | `assets/mau/` | Ảnh mẫu cho bản thử `?data=mau`. Có thể xóa khi đã có ảnh thật | — |
 

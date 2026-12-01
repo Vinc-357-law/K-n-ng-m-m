@@ -275,6 +275,30 @@ function initScrollSpy() {
 }
 
 /* =========================================================
+   7b. Card stack ảnh "Về tôi": xòe ra khi cuộn tới
+   Vị trí chồng và xòe nằm hết trong CSS (.card-stack, .is-fanned).
+   JS chỉ quyết định lúc nào xòe.
+   ========================================================= */
+function initCardStack() {
+  const stack = document.getElementById('about-photos');
+  if (!stack || stack.hidden) return;
+  const fan = () => stack.classList.add('is-fanned');
+
+  // Giảm chuyển động hoặc trình duyệt cũ: hiện luôn trạng thái đã xòe, không animation
+  if (prefersReduced() || !('IntersectionObserver' in window)) { fan(); return; }
+
+  // Quan sát chính card stack (không phải cả section): section "Về tôi" trên điện thoại
+  // cao hơn 3 lần màn hình nên ngưỡng 0.3 của section sẽ không bao giờ đạt.
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      fan();
+      io.disconnect();
+    }
+  }, { threshold: 0.3 });
+  io.observe(stack);
+}
+
+/* =========================================================
    8. Xem ảnh lớn (dùng <dialog>)
    ========================================================= */
 function initLightbox() {
@@ -291,12 +315,13 @@ function initLightbox() {
   let index = 0;
   let opener = null;
 
+  // items: [{ src, caption }]
   const show = (i) => {
     index = (i + items.length) % items.length;
-    const btn = items[index];
-    img.src = btn.dataset.src;
-    img.alt = btn.dataset.caption || '';
-    caption.textContent = btn.dataset.caption || '';
+    const item = items[index];
+    img.src = item.src;
+    img.alt = item.caption || '';
+    caption.textContent = item.caption || '';
     count.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
     img.classList.remove('is-entering');
     void img.offsetWidth;
@@ -306,15 +331,24 @@ function initLightbox() {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.media-btn[data-lightbox]');
     if (!btn) return;
-    const group = btn.dataset.lightbox;
-    // Chỉ lấy ảnh đang hiển thị (bỏ thẻ bị lọc, tab đang ẩn)
-    items = [...document.querySelectorAll(`.media-btn[data-lightbox="${group}"]`)]
-      .filter((b) => !b.closest('[hidden]'));
+    let start = 0;
+    if (btn.dataset.set) {
+      // Nút có bộ ảnh riêng (thẻ dự án nhiều ảnh): lật trong bộ đó
+      try { items = JSON.parse(btn.dataset.set); } catch { items = []; }
+    } else {
+      // Chỉ lấy ảnh đang hiển thị trong cùng nhóm (bỏ thẻ bị lọc, tab đang ẩn)
+      const group = btn.dataset.lightbox;
+      const btns = [...document.querySelectorAll(`.media-btn[data-lightbox="${group}"]`)]
+        .filter((b) => !b.closest('[hidden]'));
+      start = Math.max(0, btns.indexOf(btn));
+      items = btns.map((b) => ({ src: b.dataset.src, caption: b.dataset.caption || '' }));
+    }
+    if (!items.length) return;
     opener = btn;
     const multi = items.length > 1;
     prev.hidden = !multi;
     next.hidden = !multi;
-    show(items.indexOf(btn));
+    show(start);
     dialog.showModal();
     document.documentElement.style.overflow = 'hidden';
   });
@@ -414,6 +448,7 @@ export function initInteractions() {
   initProjectFilters();
   initReveal();
   initScrollSpy();
+  initCardStack();
   initLightbox();
   initContactForm();
 }
