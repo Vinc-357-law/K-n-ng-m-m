@@ -33,7 +33,8 @@
 | 01/12/2026 | Điền nội dung của Hân vào `profile.json` | Thêm hai trường tùy chọn `su_menh`, `so_thich` |
 | 02/12/2026 | Kiểm tra tự động bằng Playwright ở 375px và 1280px | 40/40 kiểm tra đạt, console không lỗi |
 | 02/12/2026 | Sửa hiển thị mobile sau khi xem ảnh chụp | Tên to hơn, nhãn ngành và tab SWOT không gãy dòng |
-| 02/12/2026 | Đưa lên GitHub, bật GitHub Pages | Xem mục 6 |
+| 02/12/2026 | Push nhánh `main` lên GitHub | Hoàn thành |
+| 02/12/2026 | Bật GitHub Pages | Chưa xong: máy không có `gh`, cần bật thủ công trong Settings → Pages (xem mục 6) |
 
 ## 4. Quyết định thiết kế
 
@@ -86,6 +87,7 @@
 
 ## 6. Việc còn lại
 
+- **Bật GitHub Pages:** vào https://github.com/Vinc-357-law/K-n-ng-m-m/settings/pages, mục **Build and deployment**, chọn **Source: Deploy from a branch**, **Branch: `main`**, thư mục **`/ (root)`**, bấm **Save**. Khoảng 1 đến 2 phút sau trang chạy ở https://vinc-357-law.github.io/K-n-ng-m-m/.
 - Thêm ảnh vào `assets/` rồi ghi đường dẫn vào `profile.json`:
   - chứng nhận DSC UIT (cho điểm mạnh và dự án)
   - ảnh chụp portfolio
@@ -106,4 +108,5 @@
 | Chrome chặn ES module khi mở file trực tiếp (`file://`), trang trắng | Thêm một đoạn script thường hiện hướng dẫn chạy `python -m http.server` |
 | `append()` của DOM in giá trị `false` thành chữ "false" khi thiếu sở thích | Lọc bỏ phần trống trước khi `append`. Thêm "false" vào danh sách chữ cần dò khi kiểm tra |
 | Trên màn hình 375px, tab "Điểm mạnh" và "Thách thức" gãy hai dòng, nhãn ngành gãy dòng | Thu nhỏ vòng chữ cái và khoảng đệm trên mobile, không cho nhãn tab xuống dòng |
+| Không có `gh` để bật GitHub Pages bằng lệnh | Chủ repo bật thủ công trong Settings → Pages |
 | Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
