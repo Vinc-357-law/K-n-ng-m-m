@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu bản thân · Phân tích SWOT</title>
+  <meta name="description" content="Trang giới thiệu bản thân: phân tích SWOT (điểm mạnh, điểm yếu, cơ hội, thách thức), mục tiêu, dự án, thiết kế và thông tin liên hệ.">
+  <meta name="theme-color" content="#1A0B0E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Giới thiệu bản thân · Phân tích SWOT">
+  <meta property="og:description" content="Phân tích SWOT, mục tiêu, dự án và thiết kế.">
+
+  <!-- Đặt theme trước khi trang hiển thị để không bị chớp màu -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) { /* localStorage bị chặn: giữ mặc định */ }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A0B0E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23F0A6A0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="header-inner">
+      <nav class="nav" aria-label="Điều hướng chính">
+        <ul class="nav__list">
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#swot">SWOT</a></li>
+          <li><a href="#muc-tieu">Mục tiêu</a></li>
+          <li><a href="#du-an">Dự án</a></li>
+          <li><a href="#thiet-ke">Thiết kế</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Chuyển sang giao diện sáng">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-name">
+      <div class="hero__decor" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+        <span class="orb orb--3"></span>
+        <span class="ring"></span>
+      </div>
+      <div class="container hero__inner">
+        <p class="hero__welcome">Chào mừng đến với trang của</p>
+        <h1 class="hero__name" id="hero-name"></h1>
+        <p class="hero__major" id="hero-major"></p>
+        <p class="hero__tagline" id="hero-tagline"></p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--primary" href="#swot" id="btn-swot">Xem SWOT</a>
+          <a class="btn btn--ghost" href="#lien-he" id="btn-contact">Liên hệ</a>
+        </div>
+        <div class="notice" id="hero-notice" hidden></div>
+      </div>
+    </section>
+
+    <!-- DẢI CHỮ CHẠY: từ khóa điểm mạnh -->
+    <div class="marquee" id="marquee" aria-hidden="true" hidden>
+      <div class="marquee__track" id="marquee-track"></div>
+    </div>
+
+    <!-- GIỚI THIỆU -->
+    <section class="section" id="gioi-thieu" aria-labelledby="h-gioi-thieu">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <span class="section__index"></span>
+          <h2 id="h-gioi-thieu">Về tôi</h2>
+        </header>
+        <div class="about reveal" id="about-body"></div>
+      </div>
+    </section>
+
+    <!-- SWOT -->
+    <section class="section" id="swot" aria-labelledby="h-swot">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__index"></span>
+          <h2 id="h-swot">Phân tích SWOT</h2>
+          <p class="section__lead">Chọn từng mục để xem chi tiết.</p>
+        </header>
+        <div class="swot reveal">
+          <div class="swot__tabs" role="tablist" aria-label="Các mục SWOT" id="swot-tabs"></div>
+          <div class="swot__panels" id="swot-panels"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC TIÊU -->
+    <section class="section" id="muc-tieu" aria-labelledby="h-muc-tieu">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__index"></span>
+          <h2 id="h-muc-tieu">Mục tiêu</h2>
+        </header>
+        <div class="goals" id="goals"></div>
+      </div>
+    </section>
+
+    <!-- DỰ ÁN -->
+    <section class="section" id="du-an" aria-labelledby="h-du-an">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__index"></span>
+          <h2 id="h-du-an">Dự án &amp; thành tích</h2>
+        </header>
+        <div class="filters reveal" id="project-filters" role="group" aria-label="Lọc dự án theo thẻ"></div>
+        <p class="visually-hidden" id="project-status" aria-live="polite"></p>
+        <ul class="cards" id="project-list"></ul>
+      </div>
+    </section>
+
+    <!-- THIẾT KẾ -->
+    <section class="section" id="thiet-ke" aria-labelledby="h-thiet-ke">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__index"></span>
+          <h2 id="h-thiet-ke">Thiết kế</h2>
+          <p class="section__lead">Sản phẩm thiết kế trên Canva. Bấm vào ảnh để xem lớn.</p>
+        </header>
+        <ul class="gallery" id="design-gallery"></ul>
+      </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section class="section section--contact" id="lien-he" aria-labelledby="h-lien-he">
+      <div class="container container--narrow">
+        <header class="section__head section__head--center reveal">
+          <span class="section__index"></span>
+          <h2 id="h-lien-he">Cùng trò chuyện nhé</h2>
+        </header>
+        <ul class="contact-links reveal" id="contact-links"></ul>
+
+        <form class="contact-form reveal" id="contact-form" method="POST" hidden novalidate>
+          <div class="field">
+            <label for="cf-name">Họ và tên</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-message">Lời nhắn</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+          </div>
+          <!-- Bẫy spam: người thật không thấy ô này -->
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--primary" type="submit">Gửi lời nhắn</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-text"></p>
+    </div>
+  </footer>
+
+  <!-- Hộp xem ảnh lớn dùng chung cho Dự án, SWOT và Thiết kế -->
+  <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightbox-img" alt="">
+      <figcaption class="lightbox__caption">
+        <span id="lightbox-caption"></span>
+        <span class="lightbox__count" id="lightbox-count"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Đóng">✕</button>
+    <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Ảnh trước">‹</button>
+    <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Ảnh sau">›</button>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Trang này cần JavaScript để hiển thị nội dung. Hãy bật JavaScript trong trình duyệt.</p>
+  </noscript>
+
+  <!-- Mở file trực tiếp (file://): trình duyệt chặn ES module và fetch JSON, nên hướng dẫn chạy server -->
+  <script>
+    if (location.protocol === 'file:') {
+      var box = document.getElementById('hero-notice');
+      box.innerHTML = '<p><strong>Trang cần chạy qua máy chủ web.</strong></p>' +
+        '<p>Bạn đang mở file trực tiếp (file://), trình duyệt chặn tải dữ liệu theo cách này.</p>' +
+        '<p>Mở terminal trong thư mục dự án, chạy <code>python -m http.server</code> rồi vào <code>http://localhost:8000</code>.</p>';
+      box.hidden = false;
+      document.getElementById('hero-actions').hidden = true;
+      document.querySelector('.hero__welcome').hidden = true;
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
