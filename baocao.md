@@ -5,6 +5,7 @@
 | Mục | Nội dung |
 |---|---|
 | Tên dự án | Trang giới thiệu bản thân động, dựa trên phân tích SWOT |
+| Chủ trang | Hân, sinh viên năm 2 ngành Quản trị kinh doanh |
 | Môn học | Kỹ năng mềm |
 | Công nghệ | HTML, CSS, JavaScript thuần (ES module), không framework, không build step |
 | Nơi chạy | GitHub Pages, nhánh `main` |
@@ -26,6 +27,13 @@
 | 01/12/2026 | Đề xuất cấu trúc, section, màu, font, responsive | Được duyệt |
 | 01/12/2026 | Chọn lại bảng màu và font | Đỏ rượu vang, Playfair Display + Be Vietnam Pro |
 | 01/12/2026 | Khởi tạo git, `.gitignore`, skeleton `profile.json`, hướng dẫn ảnh | Hoàn thành |
+| 01/12/2026 | Viết `index.html` và `css/styles.css` | Khung trang không chứa thông tin cá nhân, theme tối/sáng |
+| 01/12/2026 | Viết `render.js`, `interactions.js`, `main.js` | Nội dung dựng từ JSON, đủ các tương tác |
+| 01/12/2026 | Tạo dữ liệu mẫu và 10 ảnh mẫu SVG | Xem qua `?data=mau` |
+| 01/12/2026 | Điền nội dung của Hân vào `profile.json` | Thêm hai trường tùy chọn `su_menh`, `so_thich` |
+| 02/12/2026 | Kiểm tra tự động bằng Playwright ở 375px và 1280px | 40/40 kiểm tra đạt, console không lỗi |
+| 02/12/2026 | Sửa hiển thị mobile sau khi xem ảnh chụp | Tên to hơn, nhãn ngành và tab SWOT không gãy dòng |
+| 02/12/2026 | Đưa lên GitHub, bật GitHub Pages | Xem mục 6 |
 
 ## 4. Quyết định thiết kế
 
@@ -43,18 +51,51 @@
   Mọi cặp chữ và nền đạt tương phản tối thiểu 4.5:1 (nhấn trên nền tối khoảng 9.7:1, nhấn trên nền sáng khoảng 7.3:1).
 - **Một màu nhấn duy nhất:** video tham khảo 1 dùng mỗi nhóm một màu. Ở đây chỉ dùng một màu nhấn, 4 tab SWOT phân biệt bằng chữ cái lớn S, W, O, T.
 - **Font:** tiêu đề dùng **Playfair Display** in nghiêng (serif cổ điển, giống tiêu đề "About Me" trong video 2). Nội dung dùng **Be Vietnam Pro**, dễ đọc trên điện thoại. Cả hai hỗ trợ đầy đủ dấu tiếng Việt.
-- **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px.
-- **Dữ liệu mẫu tách riêng:** `profile.json` giữ khung trống để chủ trang điền. Bản mẫu `profile.mau.json` xem được qua `?data=mau`.
+- **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
+- **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
+- **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
+- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Hồ sơ không có hai trường này vẫn chạy bình thường.
+- **Dữ liệu mẫu tách riêng:** `profile.json` là hồ sơ thật. Bản mẫu `profile.mau.json` xem qua `?data=mau`, có nhãn "Đang xem dữ liệu mẫu" để không nhầm.
 
 ## 5. Tính năng động
 
-_(Cập nhật khi hoàn thành.)_
+| Tính năng | Cách làm |
+|---|---|
+| Tên bay tán loạn rồi ghép lại | Tách tên thành từng ký tự (giữ nguyên dấu tiếng Việt bằng `Intl.Segmenter`), mỗi ký tự bay từ vị trí ngẫu nhiên về chỗ |
+| Câu định vị hiện từng ký tự | Gõ dần, ngừng lâu hơn ở dấu câu. Trình đọc màn hình đọc cả câu một lần |
+| Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
+| Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục, rê chuột vào thì dừng |
+| Mục tiêu dạng timeline | Hai cột ngắn hạn và dài hạn, từng mốc hiện dần khi cuộn tới (IntersectionObserver) |
+| Lọc dự án | Chip lọc tự sinh từ các thẻ, đếm số dự án đang hiện cho trình đọc màn hình |
+| Xem ảnh lớn | Bấm ảnh để phóng to, chuyển ảnh bằng ← →, Esc hoặc bấm nền để đóng, trả focus về ảnh vừa bấm |
+| Menu theo vị trí cuộn | Mục đang xem được tô màu, thanh tiến độ cuộn ở trên cùng |
+| Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu |
+| Form liên hệ | Gửi qua Formspree bằng `fetch`, báo lỗi bằng tiếng Việt, có ô bẫy spam. Không có endpoint thì ẩn form |
+| Ẩn phần trống | Trường trống thì ẩn phần đó và mục menu tương ứng, đánh số lại các section |
+| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, chữ gõ, dải chữ chạy và hiệu ứng lơ lửng |
+
+**Kiểm tra (02/12/2026):** chạy `python -m http.server` và dùng Playwright mở trang ở 375px và 1280px với hồ sơ của Hân, hồ sơ mẫu, hồ sơ trống và JSON sai cú pháp. Kết quả 40/40 đạt:
+
+- console không có lỗi hay cảnh báo, không có request lỗi
+- không có chữ `undefined`, `null`, `false`, và trang không tràn ngang
+- 4 tab SWOT bấm chuột và bàn phím đều đổi nội dung đúng
+- mọi chip lọc hiện đúng số dự án
+- lightbox mở, chuyển ảnh, đóng và trả focus đúng
+- theme được nhớ sau khi tải lại trang
+- chế độ giảm chuyển động hiện ngay toàn bộ nội dung
 
 ## 6. Việc còn lại
 
-- Viết giao diện, render dữ liệu và tương tác.
-- Kiểm tra ở 375px và 1280px.
-- Đưa lên GitHub và bật GitHub Pages.
+- Thêm ảnh vào `assets/` rồi ghi đường dẫn vào `profile.json`:
+  - chứng nhận DSC UIT (cho điểm mạnh và dự án)
+  - ảnh chụp portfolio
+  - banner lớp cấp 3
+  - quảng cáo đồ ăn lớp C3
+
+  Phần Thiết kế đang ẩn vì chưa có ảnh.
+- Bổ sung liên hệ: email, LinkedIn, GitHub. Phần Liên hệ đang ẩn.
+- Nếu muốn có form: tạo form trên https://formspree.io, dán endpoint vào `formspree_endpoint`.
+- Nếu có link portfolio thật, điền vào `du_an[].link`.
 
 ## 7. Vấn đề gặp phải
 
@@ -62,3 +103,7 @@ _(Cập nhật khi hoàn thành.)_
 |---|---|
 | Hai video là trang Behance và Readymag, không xem được code | Dựng lại hiệu ứng bằng HTML, CSS, JS thuần dựa trên quan sát khung hình |
 | Máy chưa có `git` và `gh` trong PATH | Dùng git đi kèm GitHub Desktop. Tài khoản GitHub đã đăng nhập sẵn |
+| Chrome chặn ES module khi mở file trực tiếp (`file://`), trang trắng | Thêm một đoạn script thường hiện hướng dẫn chạy `python -m http.server` |
+| `append()` của DOM in giá trị `false` thành chữ "false" khi thiếu sở thích | Lọc bỏ phần trống trước khi `append`. Thêm "false" vào danh sách chữ cần dò khi kiểm tra |
+| Trên màn hình 375px, tab "Điểm mạnh" và "Thách thức" gãy hai dòng, nhãn ngành gãy dòng | Thu nhỏ vòng chữ cái và khoảng đệm trên mobile, không cho nhãn tab xuống dòng |
+| Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
