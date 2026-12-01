@@ -2,8 +2,12 @@
 // Tab SWOT, lọc dự án, chữ bay và câu hiện dần ở hero, hiện dần khi cuộn,
 // menu theo vị trí cuộn, đổi sáng/tối, xem ảnh lớn, gửi form.
 
+import { t, getLang, switchLang } from './i18n.js';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReduced = () => reduceMotion.matches;
+/** true khi trang vừa tải lại do đổi ngôn ngữ: bỏ qua hiệu ứng mở đầu ở hero. */
+let quietIntro = false;
 /** Đường cong chuyển động chung của trang (giống --ease trong CSS). */
 const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 
@@ -85,7 +89,7 @@ function applyTheme(theme) {
   const root = document.documentElement;
   root.dataset.theme = theme;
   const btn = document.getElementById('theme-toggle');
-  if (btn) btn.setAttribute('aria-label', theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+  if (btn) btn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
 }
 
@@ -130,7 +134,7 @@ function scatterName() {
   });
   h1.replaceChildren(sr, visual);
 
-  if (prefersReduced() || !Element.prototype.animate) return 0;
+  if (quietIntro || prefersReduced() || !Element.prototype.animate) return 0;
 
   const spreadX = Math.min(window.innerWidth * 0.45, 460);
   const spreadY = Math.min(window.innerHeight * 0.35, 280);
@@ -160,7 +164,7 @@ function revealTagline(startDelay) {
   if (!el || el.hidden || !text) return startDelay;
 
   el.textContent = text;
-  if (prefersReduced() || !Element.prototype.animate) return startDelay;
+  if (quietIntro || prefersReduced() || !Element.prototype.animate) return startDelay;
 
   // Bản đầy đủ cho trình đọc màn hình, bản tách chữ chỉ để nhìn.
   const sr = document.createElement('span');
@@ -207,7 +211,7 @@ function spinGlow(btn) {
 function initGlow(startDelay) {
   const btn = document.querySelector('.btn--glow');
   if (!btn || btn.hidden) return;
-  setTimeout(() => spinGlow(btn), startDelay);
+  if (!quietIntro) setTimeout(() => spinGlow(btn), startDelay);
   btn.addEventListener('pointerenter', () => spinGlow(btn));
   btn.addEventListener('focus', () => spinGlow(btn));
 }
@@ -303,8 +307,8 @@ function initProjectFilters() {
     });
 
     status.textContent = filter === '*'
-      ? `Đang hiện tất cả ${shown} dự án.`
-      : `Đang hiện ${shown} dự án có thẻ ${filter}.`;
+      ? t('projects.statusAll', { n: shown })
+      : t('projects.statusTag', { n: shown, tag: filter });
   });
 }
 
@@ -499,8 +503,8 @@ function initContactForm() {
     });
     if (firstBad) {
       setStatus(firstBad.type === 'email' && firstBad.value.trim()
-        ? 'Email chưa đúng định dạng.'
-        : 'Vui lòng điền đủ họ tên, email và lời nhắn.', 'error');
+        ? t('contact.badEmail')
+        : t('contact.missing'), 'error');
       firstBad.focus();
       return;
     }
@@ -508,17 +512,17 @@ function initContactForm() {
     // Ô bẫy spam có chữ: coi như đã gửi, không gửi thật
     if (form.elements._gotcha.value) {
       form.reset();
-      setStatus('Cảm ơn bạn! Lời nhắn đã được gửi.', 'ok');
+      setStatus(t('contact.thanks'), 'ok');
       return;
     }
 
     const label = submit.querySelector('.btn__label');
-    const defaultLabel = label?.textContent || 'Gửi lời nhắn';
+    const defaultLabel = label?.textContent || t('contact.send');
     submit.disabled = true;
     submit.classList.remove('is-done');
     submit.classList.add('is-loading');
     submit.setAttribute('aria-busy', 'true');
-    setStatus('Đang gửi…');
+    setStatus(t('contact.sending'));
     let sent = false;
     try {
       const res = await fetch(form.action, {
@@ -530,20 +534,20 @@ function initContactForm() {
         sent = true;
         form.reset();
         fields.forEach((f) => f.removeAttribute('aria-invalid'));
-        setStatus('Cảm ơn bạn! Lời nhắn đã được gửi.', 'ok');
+        setStatus(t('contact.thanks'), 'ok');
       } else {
         const data = await res.json().catch(() => ({}));
         const detail = Array.isArray(data.errors) ? data.errors.map((x) => x.message).join(' ') : '';
-        setStatus(`Chưa gửi được. ${detail || 'Bạn thử lại sau hoặc gửi email trực tiếp nhé.'}`, 'error');
+        setStatus(t('contact.failed', { detail: detail || t('contact.failedHint') }), 'error');
       }
     } catch {
-      setStatus('Không kết nối được. Kiểm tra mạng hoặc gửi email trực tiếp nhé.', 'error');
+      setStatus(t('contact.offline'), 'error');
     } finally {
       submit.disabled = false;
       submit.classList.remove('is-loading');
       submit.removeAttribute('aria-busy');
       if (sent && label) {
-        label.textContent = 'Đã gửi ✓';
+        label.textContent = t('contact.sent');
         submit.classList.add('is-done');
         setTimeout(() => {
           label.textContent = defaultLabel;
@@ -555,9 +559,31 @@ function initContactForm() {
 }
 
 /* =========================================================
+   10. Nút chọn ngôn ngữ EN / VI
+   Khối màu trượt sang ngôn ngữ vừa chọn rồi trang tải lại bằng ngôn ngữ đó.
+   ========================================================= */
+function initLangSwitch() {
+  const group = document.getElementById('lang-switch');
+  if (!group) return;
+  const btns = [...group.querySelectorAll('[data-lang]')];
+  btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
+  const place = createIndicator(group, 'lang__indicator', () => group.querySelector('[aria-pressed="true"]'));
+
+  group.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-lang]');
+    if (!btn || btn.dataset.lang === getLang()) return;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    place();
+    setTimeout(() => switchLang(btn.dataset.lang), prefersReduced() ? 0 : 280);
+  });
+}
+
+/* =========================================================
    Điểm vào
    ========================================================= */
-export function initInteractions() {
+export function initInteractions({ quiet = false } = {}) {
+  quietIntro = quiet;
+  initLangSwitch();
   // Nhịp hero: tên ghép lại → câu định vị hiện dần → viền nút "Chi tiết" chạy 1 vòng
   const nameDone = scatterName();
   const taglineDone = revealTagline(Math.max(200, nameDone - 200));

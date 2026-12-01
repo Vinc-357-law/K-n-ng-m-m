@@ -46,6 +46,8 @@
 | 02/12/2026 | Gắn link GitHub https://github.com/Vinc-357-law | Nút GitHub ở chân trang và ở phần Liên hệ |
 | 02/12/2026 | Áp dụng phong cách B: nhịp tạp chí | Chuyển động lặp liên tục giảm từ 9 xuống 1. Cả trang dùng chung một đường cong và hai mức thời lượng. Serif nghiêng chỉ còn ở 4 chỗ. Thêm dòng số báo, nhãn section, đường kẻ mảnh. Xem mục 4 và 5 |
 | 02/12/2026 | Rà và sửa bố cục ở 375px và 1280px | SWOT không còn hố trống cạnh thẻ có ảnh; dự án chưa có ảnh có bìa chữ để lưới thẻ đều; câu định vị cân dòng |
+| 02/12/2026 | Viết lại một số câu theo giọng tự nhiên | Mô tả thẻ Google AI Riser, Nhiếp ảnh thiên văn, bằng chứng "Xây dựng portfolio", cách cải thiện điểm yếu. Chữ gốc của chủ trang giữ nguyên |
+| 02/12/2026 | Làm bản hai ngôn ngữ Tiếng Việt và English, thêm nút VI / EN | Xem mục 4 và 5 |
 
 ## 4. Quyết định thiết kế
 
@@ -71,6 +73,8 @@
 - **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Hồ sơ không có các trường này vẫn chạy bình thường.
 - **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên.
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
+- **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
+- **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
 - **Dữ liệu mẫu tách riêng:** `profile.json` là hồ sơ thật. Bản mẫu `profile.mau.json` xem qua `?data=mau`, có nhãn "Đang xem dữ liệu mẫu" để không nhầm.
 
 ## 5. Tính năng động
@@ -86,6 +90,7 @@
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
 | Nhấn nút | Mọi nút lún nhẹ (thu nhỏ 3–5%) khi bấm |
+| Nút VI / EN | Ở thanh trên cùng, cạnh nút sáng/tối. Khối màu trượt sang ngôn ngữ vừa chọn rồi trang tải lại bằng ngôn ngữ đó, đúng chỗ đang đọc |
 | Câu định vị hiện dần | Từng chữ hiện mờ dần, nổi nhẹ lên, cả câu xong trong khoảng 1 giây (trước đây là gõ từng ký tự, mất khoảng 7 giây). Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
 | Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục (48 giây một vòng), rê chuột vào thì dừng. Đây là animation lặp duy nhất còn lại trên trang |
@@ -142,6 +147,10 @@
 | Dự án: thẻ chưa có ảnh thấp lùn, lưới thẻ lởm chởm | Thêm bìa chữ cùng tỉ lệ 16:10 với ảnh, các thẻ trong một hàng cao bằng nhau |
 | Sau khi đồng bộ thời lượng, khối trượt của menu chậm hơn (0.7s) và lệch 2.7px khi test đo | Khối trượt là phản hồi khi bấm nên dùng mức nhanh 0.3s |
 | Hai phiên Claude cùng sửa một thư mục, dễ ghi đè lên nhau | Hai phiên nhắn nhau chia rõ file và hàm của mỗi bên. Mỗi bên chỉ commit phần của mình, kiểm tra chung trước khi commit |
+| Đổi ngôn ngữ xong trang nhảy lệch 130–400px so với chỗ đang đọc, vì chữ tiếng Anh dài ngắn khác tiếng Việt | Nhớ section đang đọc và khoảng cách tới mép trên của nó, thay vì nhớ số pixel. Sau khi sửa: lệch 0px |
+| Bản mẫu chưa có bản dịch, gọi file dịch sẽ báo lỗi 404 trong console | Bản mẫu không gọi file dịch: giao diện tiếng Anh, nội dung mẫu giữ tiếng Việt |
+
+**Kiểm tra hai ngôn ngữ (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 34/34 đạt: mặc định tiếng Việt; bấm EN thì URL có `?lang=en`, `<html lang="en">`, menu, tiêu đề, tab SWOT, chip lọc và dòng số báo đều tiếng Anh; quét toàn trang tiếng Anh không sót chữ Việt (trừ tên riêng); lọc theo thẻ đã dịch vẫn đúng; ảnh vẫn hiện; giữ đúng chỗ đang đọc; vào lại trang vẫn nhớ EN; bấm VI về tiếng Việt; bản mẫu tiếng Anh và chế độ giảm chuyển động chạy đúng; console sạch. Bộ kiểm tra chung 44/44 và bộ kiểm tra nút 14/14 vẫn đạt.
 
 **Kiểm tra nút (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 14/14 đạt: khối trượt khớp mục đang chọn (lệch dưới 1px) ở menu, tab SWOT và chip lọc; menu đúng thứ tự; link GitHub đúng; nút "Chi tiết" nhích theo chuột; bật giảm chuyển động thì viền không quay, nút không nhích; console không lỗi. Bộ kiểm tra chung vẫn 44/44 đạt.
 

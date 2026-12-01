@@ -1,6 +1,8 @@
 // render.js: dựng nội dung trang từ dữ liệu profile.json.
 // Mọi chữ đưa vào DOM qua textContent nên không chạy được mã lạ trong JSON.
 // Trường trống ("", [""], {} toàn trống) thì ẩn phần tương ứng.
+// Chữ giao diện lấy qua t() trong i18n.js để có cả tiếng Việt và tiếng Anh.
+import { t, getLang } from './i18n.js';
 
 /* ---------- Tiện ích ---------- */
 
@@ -68,8 +70,8 @@ function mediaButton(src, caption, group, set = null) {
   if (!url) return null;
   const hasSet = Array.isArray(set) && set.length > 1;
   const label = hasSet
-    ? `Xem bộ ${set.length} ảnh${caption ? `: ${caption}` : ''}`
-    : (caption ? `Phóng to ảnh: ${caption}` : 'Phóng to ảnh');
+    ? (caption ? t('media.setNamed', { n: set.length, caption }) : t('media.set', { n: set.length }))
+    : (caption ? t('media.zoomNamed', { caption }) : t('media.zoom'));
   const btn = el(
     'button',
     {
@@ -79,7 +81,7 @@ function mediaButton(src, caption, group, set = null) {
       dataset: { lightbox: group, src: url, caption: caption || '', ...(hasSet ? { set: JSON.stringify(set) } : {}) },
     },
     el('img', { src: url, alt: caption || '', loading: 'lazy', decoding: 'async' }),
-    hasSet && el('span', { class: 'media-btn__count', 'aria-hidden': 'true', text: `${set.length} ảnh` }),
+    hasSet && el('span', { class: 'media-btn__count', 'aria-hidden': 'true', text: t('media.count', { n: set.length }) }),
   );
   // Gõ sai tên file ảnh: bỏ khung ảnh thay vì hiện ảnh vỡ
   btn.querySelector('img').addEventListener('error', () => {
@@ -136,9 +138,12 @@ function renderHero(d) {
     $('.hero__welcome').hidden = true;
   }
 
-  // Dòng mở đầu kiểu số báo: "Số 01 · Tháng 12/2026" (CSS viết hoa)
+  // Dòng mở đầu kiểu số báo: "Số 01 · Tháng 12/2026" / "No. 01 · December 2026" (CSS viết hoa)
   const now = new Date();
-  $('#hero-kicker').textContent = `Số 01 · Tháng ${now.getMonth() + 1}/${now.getFullYear()}`;
+  const date = getLang() === 'en'
+    ? now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+    : `Tháng ${now.getMonth() + 1}/${now.getFullYear()}`;
+  $('#hero-kicker').textContent = t('hero.kicker', { date });
 
   const major = $('#hero-major');
   major.textContent = nganh;
@@ -149,8 +154,8 @@ function renderHero(d) {
   tagline.hidden = !dinhVi;
 
   if (ten) {
-    document.title = `${ten} · Giới thiệu bản thân`;
-    const desc = dinhVi || `Trang giới thiệu bản thân của ${ten}: phân tích SWOT, mục tiêu, dự án và thiết kế.`;
+    document.title = t('meta.titleWithName', { name: ten });
+    const desc = dinhVi || t('meta.descriptionWithName', { name: ten });
     document.querySelector('meta[name="description"]').setAttribute('content', desc);
   }
 }
@@ -181,7 +186,7 @@ function renderAbout(d) {
     stack.append(...photos.map((p, i) =>
       el('li', { class: 'card-stack__item' },
         el('div', { class: 'card-stack__frame' }, mediaButton(p.src, p.caption, 've-toi')),
-        p.caption && el('p', { class: 'card-stack__caption', 'aria-hidden': 'true', text: `Hình ${i + 1} · ${p.caption}` }),
+        p.caption && el('p', { class: 'card-stack__caption', 'aria-hidden': 'true', text: t('about.photoCaption', { n: i + 1, caption: p.caption }) }),
       )));
     indexCardStack(stack);
     stack.hidden = false;
@@ -192,19 +197,20 @@ function renderAbout(d) {
   $('#about-body').append(...[
     ...ps,
     suMenh && el('blockquote', { class: 'mission' },
-      el('span', { class: 'mission__label', text: 'Sứ mệnh' }),
+      el('span', { class: 'mission__label', text: t('about.mission') }),
       el('p', { text: suMenh })),
     soThich.length > 0 && el('div', { class: 'hobbies' },
-      el('span', { class: 'hobbies__label', text: 'Sở thích' }),
-      el('ul', { class: 'tags' }, soThich.map((t) => el('li', { class: 'tag tag--lg', text: t })))),
+      el('span', { class: 'hobbies__label', text: t('about.hobbies') }),
+      el('ul', { class: 'tags' }, soThich.map((h) => el('li', { class: 'tag tag--lg', text: h })))),
   ].filter(Boolean));
 }
 
+// Bản tiếng Việt có dòng phụ tiếng Anh (Strengths…); bản tiếng Anh chỉ một dòng.
 const SWOT_META = [
-  { key: 'strengths', letter: 'S', en: 'Strengths', vi: 'Điểm mạnh' },
-  { key: 'weaknesses', letter: 'W', en: 'Weaknesses', vi: 'Điểm yếu' },
-  { key: 'opportunities', letter: 'O', en: 'Opportunities', vi: 'Cơ hội' },
-  { key: 'threats', letter: 'T', en: 'Threats', vi: 'Thách thức' },
+  { key: 'strengths', letter: 'S', en: 'Strengths' },
+  { key: 'weaknesses', letter: 'W', en: 'Weaknesses' },
+  { key: 'opportunities', letter: 'O', en: 'Opportunities' },
+  { key: 'threats', letter: 'T', en: 'Threats' },
 ];
 
 function swotStrength(item) {
@@ -214,7 +220,7 @@ function swotStrength(item) {
     mediaButton(item.anh, y || bc, 'swot'),
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
-      bc && el('span', { class: 'swot-item__label', text: 'Bằng chứng' }),
+      bc && el('span', { class: 'swot-item__label', text: t('swot.evidence') }),
       bc && el('p', { text: bc }),
     ),
   );
@@ -227,7 +233,7 @@ function swotWeakness(item) {
     mediaButton(item.anh, fix || y, 'swot'), // ảnh tùy chọn: minh chứng cho việc đang cải thiện
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
-      fix && el('span', { class: 'swot-item__label', text: 'Cách cải thiện' }),
+      fix && el('span', { class: 'swot-item__label', text: t('swot.improve') }),
       fix && el('p', { text: fix }),
     ),
   );
@@ -257,8 +263,8 @@ function renderSwot(d) {
     },
     el('span', { class: 'swot__letter', 'aria-hidden': 'true', text: m.letter }),
     el('span', { class: 'swot__label' },
-      el('strong', { text: m.vi }),
-      el('small', { text: m.en })),
+      el('strong', { text: t(`swot.${m.key}`) }),
+      getLang() !== 'en' && el('small', { text: m.en })),
     ));
 
     let body;
@@ -283,8 +289,8 @@ function renderSwot(d) {
 
 function renderGoals(d) {
   const cols = [
-    { title: 'Ngắn hạn', note: '6 đến 12 tháng', items: list(d.muc_tieu?.ngan_han) },
-    { title: 'Dài hạn', note: 'khoảng 5 năm', items: list(d.muc_tieu?.dai_han) },
+    { title: t('goals.short'), note: t('goals.shortNote'), items: list(d.muc_tieu?.ngan_han) },
+    { title: t('goals.long'), note: t('goals.longNote'), items: list(d.muc_tieu?.dai_han) },
   ].filter((c) => c.items.length);
 
   if (!cols.length) return hideSection('muc-tieu');
@@ -293,9 +299,9 @@ function renderGoals(d) {
     el('div', { class: 'goals__col' },
       el('h3', { class: 'reveal' }, c.title, ' ', el('small', { text: c.note })),
       el('ol', { class: 'timeline' },
-        c.items.map((t, i) => el('li', { class: 'reveal', style: `--delay:${Math.min(i, 4) * 0.08}s` },
-          el('span', { class: 'timeline__step', text: `Mốc ${i + 1}` }),
-          el('p', { class: 'timeline__text', text: str(t) }),
+        c.items.map((goal, i) => el('li', { class: 'reveal', style: `--delay:${Math.min(i, 4) * 0.08}s` },
+          el('span', { class: 'timeline__step', text: t('goals.step', { n: i + 1 }) }),
+          el('p', { class: 'timeline__text', text: str(goal) }),
         )),
       ),
     ),
@@ -312,7 +318,7 @@ function renderProjects(d) {
   projects.forEach((p) => {
     const ten = str(p.ten);
     const tags = list(p.tags).map(str);
-    tags.forEach((t) => { if (!allTags.includes(t)) allTags.push(t); });
+    tags.forEach((tag) => { if (!allTags.includes(tag)) allTags.push(tag); });
 
     const link = safeUrl(p.link);
     // Ảnh bìa + bộ ảnh thêm (bo_anh). Bìa trống thì lấy ảnh đầu của bộ làm bìa.
@@ -329,15 +335,15 @@ function renderProjects(d) {
         el('div', { class: 'card__body' },
           ten && el('h3', { text: ten }),
           str(p.mo_ta) && el('p', { text: str(p.mo_ta) }),
-          tags.length > 0 && el('ul', { class: 'tags', 'aria-label': 'Thẻ' },
-            tags.map((t) => el('li', { class: 'tag', text: t }))),
+          tags.length > 0 && el('ul', { class: 'tags', 'aria-label': t('projects.tags') },
+            tags.map((tag) => el('li', { class: 'tag', text: tag }))),
           link && el('a', {
             class: 'card__link',
             href: link,
             target: '_blank',
             rel: 'noopener noreferrer',
-            'aria-label': ten ? `Xem dự án ${ten} (mở tab mới)` : 'Xem dự án (mở tab mới)',
-          }, 'Xem dự án', el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
+            'aria-label': ten ? t('projects.viewNamed', { name: ten }) : t('projects.viewPlain'),
+          }, t('projects.view'), el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
         ),
       ),
     ));
@@ -349,8 +355,8 @@ function renderProjects(d) {
     return;
   }
   filters.append(
-    el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', dataset: { filter: '*' }, text: 'Tất cả' }),
-    ...allTags.map((t) => el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', dataset: { filter: t }, text: t })),
+    el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', dataset: { filter: '*' }, text: t('projects.all') }),
+    ...allTags.map((tag) => el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', dataset: { filter: tag }, text: tag })),
   );
 }
 
@@ -427,7 +433,7 @@ function renderContact(d) {
 
 function renderFooter(d) {
   const ten = str(d.ten);
-  $('#footer-text').textContent = `© ${new Date().getFullYear()}${ten ? ` · ${ten}` : ''} · Làm bằng HTML, CSS và JavaScript`;
+  $('#footer-text').textContent = `© ${new Date().getFullYear()}${ten ? ` · ${ten}` : ''} · ${t('footer.made')}`;
 
   // Biểu tượng GitHub ở chân trang, lấy từ lien_he.github
   const github = profileUrl(d.lien_he?.github, 'https://github.com/');
@@ -438,7 +444,7 @@ function renderFooter(d) {
         href: github,
         target: '_blank',
         rel: 'noopener noreferrer',
-        'aria-label': 'GitHub (mở tab mới)',
+        'aria-label': t('footer.github'),
       }, icon('github'), el('span', { text: 'GitHub' })),
     ));
     ul.hidden = false;
@@ -474,10 +480,10 @@ function syncHeroButtons() {
 function renderEmptyNotice() {
   const box = $('#hero-notice');
   box.replaceChildren(
-    el('p', {}, el('strong', { text: 'Trang chưa có nội dung.' })),
-    el('p', {}, 'Hãy điền thông tin vào ', el('code', { text: 'data/profile.json' }),
-      ' và đặt ảnh vào thư mục ', el('code', { text: 'assets/' }), '.'),
-    el('p', {}, 'Muốn xem thử giao diện? ', el('a', { href: '?data=mau', text: 'Mở bản mẫu' }), '.'),
+    el('p', {}, el('strong', { text: t('empty.title') })),
+    el('p', {}, t('empty.fill1'), el('code', { text: 'data/profile.json' }),
+      t('empty.fill2'), el('code', { text: 'assets/' }), '.'),
+    el('p', {}, t('empty.demo'), el('a', { href: '?data=mau', text: t('empty.demoLink') }), '.'),
   );
   box.hidden = false;
 }
@@ -511,12 +517,12 @@ export function renderLoadError(message, isFileProtocol) {
   $('#hero-actions').hidden = true;
 
   const box = $('#hero-notice');
-  const parts = [el('p', {}, el('strong', { text: 'Không tải được dữ liệu trang.' }))];
+  const parts = [el('p', {}, el('strong', { text: t('error.title') }))];
   if (isFileProtocol) {
     parts.push(
-      el('p', { text: 'Bạn đang mở file trực tiếp (file://), trình duyệt chặn đọc file JSON theo cách này.' }),
-      el('p', {}, 'Hãy mở terminal trong thư mục dự án, chạy ', el('code', { text: 'python -m http.server' }),
-        ' rồi vào ', el('code', { text: 'http://localhost:8000' }), '.'),
+      el('p', { text: t('error.file1') }),
+      el('p', {}, t('error.file2'), el('code', { text: 'python -m http.server' }),
+        t('error.file3'), el('code', { text: 'http://localhost:8000' }), '.'),
     );
   } else {
     parts.push(el('p', { text: message }));

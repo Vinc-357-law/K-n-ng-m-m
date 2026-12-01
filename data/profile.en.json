@@ -1,0 +1,94 @@
+{
+  "nganh": "Second-year Business Administration student",
+  "cau_dinh_vi": "I'm good at building things with AI, and I want to become a Business Analyst working on economics and AI.",
+  "gioi_thieu": "I'm an introvert and I don't have big ambitions. I just want to be useful and do something good for people, especially in tech, science and economics.\n\nWhen I'm not studying, I make things in Canva, take photos of food, listen to music and look at the stars.",
+  "su_menh": "Do something useful for people, especially in tech, science and economics.",
+  "so_thich": [
+    "Taking photos of food",
+    "Designing in Canva",
+    "Music",
+    "Stargazing"
+  ],
+  "anh_ve_toi": [
+    { "mo_ta": "An afternoon by the trees" },
+    { "mo_ta": "In a garden full of hydrangeas" },
+    { "mo_ta": "Christmas Eve, 2023" }
+  ],
+  "swot": {
+    "strengths": [
+      {
+        "y": "Working with AI",
+        "bang_chung": "I use Claude and ChatGPT to build models, websites and apps. My team made the top 10 at DSC UIT."
+      },
+      {
+        "y": "Building websites and apps",
+        "bang_chung": "My portfolio has the websites and apps I've made."
+      },
+      {
+        "y": "Design in Canva",
+        "bang_chung": "I made a banner for my high school class and a food ad for class C3."
+      }
+    ],
+    "weaknesses": [
+      {
+        "y": "I'm not great at expressing myself in conversation",
+        "cach_cai_thien": "I practise by talking with a chatbot I made, working through case studies, and going to astronomy camps where I meet new people."
+      }
+    ],
+    "opportunities": [
+      "Companies need people who get business and can actually use AI."
+    ],
+    "threats": [
+      "Lots of people can use AI now, so I need real products to show what I can do."
+    ]
+  },
+  "muc_tieu": {
+    "ngan_han": [
+      "Finish my CV.",
+      "Get a summer internship."
+    ],
+    "dai_han": [
+      "Have a steady job as a Business Analyst at a company that uses AI."
+    ]
+  },
+  "du_an": [
+    {
+      "ten": "My AI project for DSC UIT",
+      "mo_ta": "We built a model, a website and an app with Claude and ChatGPT, and finished in the top 10.",
+      "bo_anh": [
+        { "mo_ta": "The final round of the UIT Data Science Challenge 2026" }
+      ],
+      "tags": ["AI"]
+    },
+    {
+      "ten": "Google I/O Extended HCMC 2026 × AI Riser Vietnam",
+      "mo_ta": "An AI event run by Google Developer Group Ho Chi Minh City. I met a lot of developers and students who are into AI.",
+      "tags": ["AI", "Events"]
+    },
+    {
+      "ten": "My web and app portfolio",
+      "mo_ta": "Where I keep the websites and apps I've made.",
+      "tags": ["Web"]
+    },
+    {
+      "ten": "Canva designs",
+      "mo_ta": "A banner for my high school class and a food ad for class C3.",
+      "tags": ["Design"]
+    },
+    {
+      "ten": "Night sky photos",
+      "mo_ta": "Photos I took at an astronomy camp: stars, clouds, and our tents and telescopes.",
+      "bo_anh": [
+        { "mo_ta": "Stars through the leaves, next to a lamp post" },
+        { "mo_ta": "A dark blue sky by a street light" },
+        { "mo_ta": "Stars through the trees" },
+        { "mo_ta": "Stars and a few thin clouds" }
+      ],
+      "tags": ["Photography"]
+    }
+  ],
+  "thiet_ke": [
+    { "mo_ta": "Banner for my high school class" },
+    { "mo_ta": "Food ad for class C3" }
+  ]
+}

@@ -27,21 +27,26 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A0B0E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23F0A6A0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+  <a class="skip-link" href="#noi-dung" data-i18n="skip">Bỏ qua, tới nội dung chính</a>
 
   <header class="site-header">
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="header-inner">
-      <nav class="nav" aria-label="Điều hướng chính">
+      <nav class="nav" aria-label="Điều hướng chính" data-i18n-aria="nav.label">
         <ul class="nav__list">
-          <li><a href="#gioi-thieu">Giới thiệu</a></li>
-          <li><a href="#swot">Chi tiết</a></li>
-          <li><a href="#muc-tieu">Mục tiêu</a></li>
-          <li><a href="#du-an">Dự án</a></li>
-          <li><a href="#thiet-ke">Thiết kế</a></li>
-          <li><a href="#lien-he">Liên hệ</a></li>
+          <li><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a></li>
+          <li><a href="#swot" data-i18n="nav.swot">Chi tiết</a></li>
+          <li><a href="#muc-tieu" data-i18n="nav.goals">Mục tiêu</a></li>
+          <li><a href="#du-an" data-i18n="nav.projects">Dự án</a></li>
+          <li><a href="#thiet-ke" data-i18n="nav.designs">Thiết kế</a></li>
+          <li><a href="#lien-he" data-i18n="nav.contact">Liên hệ</a></li>
         </ul>
       </nav>
+      <!-- Chọn ngôn ngữ: khối màu trượt theo ngôn ngữ đang dùng -->
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria="lang.label">
+        <button class="lang-switch__btn" type="button" data-lang="vi" lang="vi" title="Tiếng Việt" aria-pressed="true">VI</button>
+        <button class="lang-switch__btn" type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Chuyển sang giao diện sáng">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
@@ -59,8 +64,8 @@
         <p class="hero__major" id="hero-major"></p>
         <p class="hero__tagline" id="hero-tagline"></p>
         <div class="hero__actions" id="hero-actions">
-          <a class="btn btn--primary btn--glow btn--magnetic btn--down" href="#gioi-thieu" id="btn-detail">Chi tiết <span class="btn__arrow" aria-hidden="true">↓</span></a>
-          <a class="btn btn--ghost" href="#lien-he" id="btn-contact">Liên hệ</a>
+          <a class="btn btn--primary btn--glow btn--magnetic btn--down" href="#gioi-thieu" id="btn-detail"><span data-i18n="hero.detail">Chi tiết</span> <span class="btn__arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#lien-he" id="btn-contact" data-i18n="hero.contact">Liên hệ</a>
         </div>
         <div class="notice" id="hero-notice" hidden></div>
       </div>
@@ -72,98 +77,98 @@
     </div>
 
     <!-- GIỚI THIỆU -->
-    <section class="section" id="gioi-thieu" data-kicker="Về tôi" aria-labelledby="h-gioi-thieu">
+    <section class="section" id="gioi-thieu" data-kicker="Về tôi" data-i18n-kicker="kicker.about" aria-labelledby="h-gioi-thieu">
       <div class="container">
         <div class="about-layout">
           <div class="about-layout__text">
             <header class="section__head reveal">
               <span class="section__index"></span>
-              <h2 id="h-gioi-thieu">Về tôi</h2>
+              <h2 id="h-gioi-thieu" data-i18n="about.title">Về tôi</h2>
             </header>
             <div class="about reveal" id="about-body"></div>
           </div>
           <!-- Card stack: thẻ ảnh chồng lên nhau, xòe ra khi cuộn tới -->
-          <ul class="card-stack" id="about-photos" aria-label="Ảnh về tôi" hidden></ul>
+          <ul class="card-stack" id="about-photos" aria-label="Ảnh về tôi" data-i18n-aria="about.photos" hidden></ul>
         </div>
       </div>
     </section>
 
     <!-- SWOT -->
-    <section class="section" id="swot" data-kicker="SWOT" aria-labelledby="h-swot">
+    <section class="section" id="swot" data-kicker="SWOT" data-i18n-kicker="kicker.swot" aria-labelledby="h-swot">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__index"></span>
-          <h2 id="h-swot">Phân tích SWOT</h2>
-          <p class="section__lead">Chọn từng mục để xem chi tiết.</p>
+          <h2 id="h-swot" data-i18n="swot.title">Phân tích SWOT</h2>
+          <p class="section__lead" data-i18n="swot.lead">Chọn từng mục để xem chi tiết.</p>
         </header>
         <div class="swot reveal">
-          <div class="swot__tabs" role="tablist" aria-label="Các mục SWOT" id="swot-tabs"></div>
+          <div class="swot__tabs" role="tablist" aria-label="Các mục SWOT" data-i18n-aria="swot.tabs" id="swot-tabs"></div>
           <div class="swot__panels" id="swot-panels"></div>
         </div>
       </div>
     </section>
 
     <!-- MỤC TIÊU -->
-    <section class="section" id="muc-tieu" data-kicker="Mục tiêu" aria-labelledby="h-muc-tieu">
+    <section class="section" id="muc-tieu" data-kicker="Mục tiêu" data-i18n-kicker="kicker.goals" aria-labelledby="h-muc-tieu">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__index"></span>
-          <h2 id="h-muc-tieu">Mục tiêu</h2>
+          <h2 id="h-muc-tieu" data-i18n="goals.title">Mục tiêu</h2>
         </header>
         <div class="goals" id="goals"></div>
       </div>
     </section>
 
     <!-- DỰ ÁN -->
-    <section class="section" id="du-an" data-kicker="Dự án" aria-labelledby="h-du-an">
+    <section class="section" id="du-an" data-kicker="Dự án" data-i18n-kicker="kicker.projects" aria-labelledby="h-du-an">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__index"></span>
-          <h2 id="h-du-an">Dự án &amp; thành tích</h2>
+          <h2 id="h-du-an" data-i18n="projects.title">Dự án &amp; thành tích</h2>
         </header>
-        <div class="filters reveal" id="project-filters" role="group" aria-label="Lọc dự án theo thẻ"></div>
+        <div class="filters reveal" id="project-filters" role="group" aria-label="Lọc dự án theo thẻ" data-i18n-aria="projects.filterLabel"></div>
         <p class="visually-hidden" id="project-status" aria-live="polite"></p>
         <ul class="cards" id="project-list"></ul>
       </div>
     </section>
 
     <!-- THIẾT KẾ -->
-    <section class="section" id="thiet-ke" data-kicker="Thiết kế" aria-labelledby="h-thiet-ke">
+    <section class="section" id="thiet-ke" data-kicker="Thiết kế" data-i18n-kicker="kicker.designs" aria-labelledby="h-thiet-ke">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__index"></span>
-          <h2 id="h-thiet-ke">Thiết kế</h2>
-          <p class="section__lead">Sản phẩm thiết kế trên Canva. Bấm vào ảnh để xem lớn.</p>
+          <h2 id="h-thiet-ke" data-i18n="designs.title">Thiết kế</h2>
+          <p class="section__lead" data-i18n="designs.lead">Mấy thiết kế tôi làm trên Canva. Bấm vào ảnh để xem lớn.</p>
         </header>
         <ul class="gallery" id="design-gallery"></ul>
       </div>
     </section>
 
     <!-- LIÊN HỆ -->
-    <section class="section section--contact" id="lien-he" data-kicker="Liên hệ" aria-labelledby="h-lien-he">
+    <section class="section section--contact" id="lien-he" data-kicker="Liên hệ" data-i18n-kicker="kicker.contact" aria-labelledby="h-lien-he">
       <div class="container container--narrow">
         <header class="section__head section__head--center reveal">
           <span class="section__index"></span>
-          <h2 id="h-lien-he">Cùng trò chuyện nhé</h2>
+          <h2 id="h-lien-he" data-i18n="contact.title">Cùng trò chuyện nhé</h2>
         </header>
         <ul class="contact-links reveal" id="contact-links"></ul>
 
         <form class="contact-form reveal" id="contact-form" method="POST" hidden novalidate>
           <div class="field">
-            <label for="cf-name">Họ và tên</label>
+            <label for="cf-name" data-i18n="contact.name">Họ và tên</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="cf-email">Email</label>
+            <label for="cf-email" data-i18n="contact.email">Email</label>
             <input id="cf-email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="cf-message">Lời nhắn</label>
+            <label for="cf-message" data-i18n="contact.message">Lời nhắn</label>
             <textarea id="cf-message" name="message" rows="5" required></textarea>
           </div>
           <!-- Bẫy spam: người thật không thấy ô này -->
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn--primary btn--submit" type="submit"><span class="btn__label">Gửi lời nhắn</span></button>
+          <button class="btn btn--primary btn--submit" type="submit"><span class="btn__label" data-i18n="contact.send">Gửi lời nhắn</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -178,7 +183,7 @@
   </footer>
 
   <!-- Hộp xem ảnh lớn dùng chung cho Dự án, SWOT và Thiết kế -->
-  <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn">
+  <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn" data-i18n-aria="lightbox.label">
     <figure class="lightbox__figure">
       <img class="lightbox__img" id="lightbox-img" alt="">
       <figcaption class="lightbox__caption">
@@ -186,9 +191,9 @@
         <span class="lightbox__count" id="lightbox-count"></span>
       </figcaption>
     </figure>
-    <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Đóng">✕</button>
-    <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Ảnh trước">‹</button>
-    <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Ảnh sau">›</button>
+    <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Đóng" data-i18n-aria="lightbox.close">✕</button>
+    <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Ảnh trước" data-i18n-aria="lightbox.prev">‹</button>
+    <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Ảnh sau" data-i18n-aria="lightbox.next">›</button>
   </dialog>
 
   <noscript>
