@@ -1,9 +1,11 @@
 // interactions.js: các tương tác của trang.
-// Tab SWOT, lọc dự án, chữ gõ, chữ bay ở hero, hiện dần khi cuộn,
+// Tab SWOT, lọc dự án, chữ bay và câu hiện dần ở hero, hiện dần khi cuộn,
 // menu theo vị trí cuộn, đổi sáng/tối, xem ảnh lớn, gửi form.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReduced = () => reduceMotion.matches;
+/** Đường cong chuyển động chung của trang (giống --ease trong CSS). */
+const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 
 /** Tách chuỗi thành từng ký tự hiển thị (giữ nguyên chữ có dấu tiếng Việt). */
 function graphemes(text) {
@@ -142,44 +144,72 @@ function scatterName() {
         { transform: `translate(${rand(spreadX)}px, ${rand(spreadY)}px) rotate(${rand(120)}deg) scale(1.5)`, opacity: 0, filter: 'blur(6px)' },
         { transform: 'none', opacity: 1, filter: 'blur(0)' },
       ],
-      { duration, delay: 150 + i * step, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' },
+      { duration, delay: 150 + i * step, easing: EASE, fill: 'backwards' },
     );
   });
   return 150 + chars.length * step + duration * 0.6;
 }
 
 /* =========================================================
-   3. Câu định vị hiện từng ký tự
+   3. Câu định vị hiện mờ dần theo từng chữ (thay cho kiểu gõ phím)
+   Cả câu xong trong khoảng 1 giây. Trả về thời điểm (ms) hiệu ứng kết thúc.
    ========================================================= */
-function typeTagline(startDelay) {
+function revealTagline(startDelay) {
   const el = document.getElementById('hero-tagline');
   const text = el?.dataset.text;
-  if (!el || el.hidden || !text) return;
+  if (!el || el.hidden || !text) return startDelay;
 
+  el.textContent = text;
+  if (prefersReduced() || !Element.prototype.animate) return startDelay;
+
+  // Bản đầy đủ cho trình đọc màn hình, bản tách chữ chỉ để nhìn.
   const sr = document.createElement('span');
   sr.className = 'visually-hidden';
   sr.textContent = text;
-  const typed = document.createElement('span');
-  typed.className = 'typed';
-  typed.setAttribute('aria-hidden', 'true');
-  el.replaceChildren(sr, typed);
+  const visual = document.createElement('span');
+  visual.setAttribute('aria-hidden', 'true');
+  const words = text.split(/\s+/).filter(Boolean).map((w, i, arr) => {
+    const s = document.createElement('span');
+    s.className = 'w';
+    s.textContent = w;
+    visual.append(s);
+    if (i < arr.length - 1) visual.append(' ');
+    return s;
+  });
+  el.replaceChildren(sr, visual);
 
-  if (prefersReduced()) {
-    typed.textContent = text;
-    el.classList.add('is-done');
-    return;
-  }
+  const step = Math.min(30, 400 / words.length);
+  const duration = 700; // --dur-slow
+  words.forEach((w, i) => {
+    w.animate(
+      [
+        { opacity: 0, transform: 'translateY(.35em)', filter: 'blur(4px)' },
+        { opacity: 1, transform: 'none', filter: 'blur(0)' },
+      ],
+      { duration, delay: startDelay + i * step, easing: EASE, fill: 'backwards' },
+    );
+  });
+  return startDelay + words.length * step + duration;
+}
 
-  const parts = graphemes(text);
-  let i = 0;
-  const tick = () => {
-    typed.textContent += parts[i];
-    i += 1;
-    if (i >= parts.length) { el.classList.add('is-done'); return; }
-    const pause = /[.,!?;:…]/.test(parts[i - 1]) ? 260 : 38 + Math.random() * 30;
-    setTimeout(tick, pause);
-  };
-  setTimeout(tick, startDelay);
+/* =========================================================
+   3b. Viền sáng nút "Chi tiết": chạy đúng 1 vòng, rê chuột thì chạy lại
+   Dùng Web Animations trên thuộc tính --angle (đăng ký bằng @property trong CSS).
+   ========================================================= */
+function spinGlow(btn) {
+  if (!btn || prefersReduced() || !btn.animate) return;
+  if (btn.glowAnim?.playState === 'running') return;
+  try {
+    btn.glowAnim = btn.animate([{ '--angle': '0deg' }, { '--angle': '360deg' }], { duration: 1600, easing: EASE });
+  } catch { /* trình duyệt không animate được biến CSS: giữ viền tĩnh */ }
+}
+
+function initGlow(startDelay) {
+  const btn = document.querySelector('.btn--glow');
+  if (!btn || btn.hidden) return;
+  setTimeout(() => spinGlow(btn), startDelay);
+  btn.addEventListener('pointerenter', () => spinGlow(btn));
+  btn.addEventListener('focus', () => spinGlow(btn));
 }
 
 /* =========================================================
@@ -528,8 +558,10 @@ function initContactForm() {
    Điểm vào
    ========================================================= */
 export function initInteractions() {
+  // Nhịp hero: tên ghép lại → câu định vị hiện dần → viền nút "Chi tiết" chạy 1 vòng
   const nameDone = scatterName();
-  typeTagline(Math.max(400, nameDone));
+  const taglineDone = revealTagline(Math.max(200, nameDone - 200));
+  initGlow(taglineDone);
   initSwotTabs();
   initProjectFilters();
   initReveal();

@@ -136,6 +136,10 @@ function renderHero(d) {
     $('.hero__welcome').hidden = true;
   }
 
+  // Dòng mở đầu kiểu số báo: "Số 01 · Tháng 12/2026" (CSS viết hoa)
+  const now = new Date();
+  $('#hero-kicker').textContent = `Số 01 · Tháng ${now.getMonth() + 1}/${now.getFullYear()}`;
+
   const major = $('#hero-major');
   major.textContent = nganh;
   major.hidden = !nganh;
@@ -316,7 +320,12 @@ function renderProjects(d) {
     const cover = set[0];
     listEl.append(el('li', { dataset: { tags: JSON.stringify(tags) } },
       el('article', { class: 'card' },
-        cover && mediaButton(cover.src, cover.caption, 'du-an', set),
+        cover
+          ? mediaButton(cover.src, cover.caption, 'du-an', set)
+          // Chưa có ảnh: bìa chữ kiểu tạp chí để lưới thẻ đều nhau
+          : el('div', { class: 'card__cover', 'aria-hidden': 'true' },
+            el('span', { class: 'card__cover-mark', text: ten ? [...ten][0] : '✦' }),
+            tags[0] && el('span', { class: 'card__cover-tag', text: tags[0] })),
         el('div', { class: 'card__body' },
           ten && el('h3', { text: ten }),
           str(p.mo_ta) && el('p', { text: str(p.mo_ta) }),
@@ -394,11 +403,9 @@ function renderContact(d) {
 
   const ul = $('#contact-links');
   if (links.length) {
-    ul.append(...links.map((l, i) =>
+    ul.append(...links.map((l) =>
       el('li', {},
         el('a', {
-          class: 'float',
-          style: `--delay:${i * 0.6}s`,
           href: l.href,
           ...(l.kind === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' }),
         }, icon(l.kind), el('span', { text: l.label })),
@@ -445,7 +452,9 @@ function numberSections() {
     const idx = sec.querySelector('.section__index');
     if (!idx || sec.hidden) return;
     n += 1;
-    idx.textContent = String(n).padStart(2, '0');
+    // Nhãn kiểu tạp chí: "01 — Về tôi" (CSS viết hoa)
+    const kicker = sec.dataset.kicker;
+    idx.textContent = String(n).padStart(2, '0') + (kicker ? ` — ${kicker}` : '');
   });
 }
 

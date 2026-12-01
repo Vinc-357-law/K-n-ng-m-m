@@ -44,6 +44,8 @@
 | 02/12/2026 | Làm đẹp các nút thao tác, lấy ý tưởng từ bộ sưu tập UI lucianlabs.dev/uxui-prompt | Tự viết lại theo tông rượu vang, không chép code gốc. Xem mục 5 |
 | 02/12/2026 | Đổi nhãn menu "SWOT" thành "Chi tiết" | Menu: Giới thiệu → Chi tiết → Mục tiêu → Dự án |
 | 02/12/2026 | Gắn link GitHub https://github.com/Vinc-357-law | Nút GitHub ở chân trang và ở phần Liên hệ |
+| 02/12/2026 | Áp dụng phong cách B: nhịp tạp chí | Chuyển động lặp liên tục giảm từ 9 xuống 1. Cả trang dùng chung một đường cong và hai mức thời lượng. Serif nghiêng chỉ còn ở 4 chỗ. Thêm dòng số báo, nhãn section, đường kẻ mảnh. Xem mục 4 và 5 |
+| 02/12/2026 | Rà và sửa bố cục ở 375px và 1280px | SWOT không còn hố trống cạnh thẻ có ảnh; dự án chưa có ảnh có bìa chữ để lưới thẻ đều; câu định vị cân dòng |
 
 ## 4. Quyết định thiết kế
 
@@ -60,7 +62,9 @@
 
   Mọi cặp chữ và nền đạt tương phản tối thiểu 4.5:1 (nhấn trên nền tối khoảng 9.7:1, nhấn trên nền sáng khoảng 7.3:1).
 - **Một màu nhấn duy nhất:** video tham khảo 1 dùng mỗi nhóm một màu. Ở đây chỉ dùng một màu nhấn, 4 tab SWOT phân biệt bằng chữ cái lớn S, W, O, T.
-- **Font:** tiêu đề dùng **Playfair Display** in nghiêng (serif cổ điển, giống tiêu đề "About Me" trong video 2). Nội dung dùng **Be Vietnam Pro**, dễ đọc trên điện thoại. Cả hai hỗ trợ đầy đủ dấu tiếng Việt.
+- **Font:** tiêu đề dùng **Playfair Display** in nghiêng (serif cổ điển, giống tiêu đề "About Me" trong video 2). Nội dung dùng **Be Vietnam Pro**, dễ đọc trên điện thoại. Cả hai hỗ trợ đầy đủ dấu tiếng Việt. Từ phong cách B, serif nghiêng chỉ dùng ở 4 chỗ: tên, tiêu đề section, câu sứ mệnh, chữ cái đầu đoạn. Các nhãn nhỏ (dòng số báo, dải chữ chạy, chữ S/W/O/T, "Ngắn hạn/Dài hạn") dùng Be Vietnam Pro, nhiều chỗ viết hoa giãn chữ kiểu tạp chí.
+- **Phong cách B, nhịp tạp chí:** phân tích ban đầu cho thấy trang theo phong cách tạp chí nhưng có tới 9 animation chạy liên tục ở màn hình đầu, nên mắt không biết nhìn vào đâu. Nguyên tắc mới: hiệu ứng nào chạy khi người xem làm gì đó (bấm, rê chuột, cuộn tới) thì giữ; hiệu ứng tự chạy mãi thì bỏ. Mỗi section chỉ có một khoảnh khắc chuyển động chính. Cả trang dùng một đường cong `cubic-bezier(.2, .8, .2, 1)` và hai mức thời lượng: `--dur-fast` 0.3s cho phản hồi khi rê chuột/bấm, `--dur-slow` 0.7s cho phần tử xuất hiện.
+- **Chi tiết tạp chí:** dòng mở đầu hero kiểu số báo "SỐ 01 · THÁNG 12/2026" (tháng năm tự cập nhật); nhãn section "01 — VỀ TÔI"; đường kẻ mảnh dưới mỗi tiêu đề chạy ra một lần khi cuộn tới; dự án chưa có ảnh có bìa chữ (chữ cái đầu lớn và tên thẻ).
 - **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
@@ -74,15 +78,17 @@
 | Tính năng | Cách làm |
 |---|---|
 | Tên bay tán loạn rồi ghép lại | Tách tên thành từng ký tự (giữ nguyên dấu tiếng Việt bằng `Intl.Segmenter`), mỗi ký tự bay từ vị trí ngẫu nhiên về chỗ |
-| Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện. Một vệt sáng chạy quanh viền (`conic-gradient` xoay bằng `@property --angle`). Trên máy có chuột, nút nhích theo con trỏ tối đa 7px. Mũi tên nhún nhẹ |
-| Khối trượt | Menu, tab SWOT và chip lọc dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.45s. Tự đặt lại khi đổi kích thước màn hình |
+| Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện. Vệt sáng chạy quanh viền (`conic-gradient` theo `@property --angle`) chạy đúng 1 vòng khi phần mở đầu hero xong, rê chuột hoặc focus thì chạy lại (Web Animations API). Trên máy có chuột, nút nhích theo con trỏ tối đa 7px |
+| Nhịp mở đầu hero | Tên ghép lại → câu định vị hiện dần → viền nút "Chi tiết" chạy một vòng. Ba bước nối tiếp, không chồng lên nhau |
+| Khối trượt | Menu, tab SWOT và chip lọc dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.3s. Tự đặt lại khi đổi kích thước màn hình |
+| Đường kẻ dưới tiêu đề | Kẻ mảnh màu nhấn nhạt dần, chạy dài ra một lần khi tiêu đề section hiện lên |
 | Nút viền, nút liên hệ | Màu nhấn dâng từ dưới lên khi rê chuột |
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
 | Nhấn nút | Mọi nút lún nhẹ (thu nhỏ 3–5%) khi bấm |
-| Câu định vị hiện từng ký tự | Gõ dần, ngừng lâu hơn ở dấu câu. Trình đọc màn hình đọc cả câu một lần |
+| Câu định vị hiện dần | Từng chữ hiện mờ dần, nổi nhẹ lên, cả câu xong trong khoảng 1 giây (trước đây là gõ từng ký tự, mất khoảng 7 giây). Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
-| Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục, rê chuột vào thì dừng |
+| Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục (48 giây một vòng), rê chuột vào thì dừng. Đây là animation lặp duy nhất còn lại trên trang |
 | Mục tiêu dạng timeline | Hai cột ngắn hạn và dài hạn, từng mốc hiện dần khi cuộn tới (IntersectionObserver) |
 | Lọc dự án | Chip lọc tự sinh từ các thẻ, đếm số dự án đang hiện cho trình đọc màn hình |
 | Xem ảnh lớn | Bấm ảnh để phóng to, chuyển ảnh bằng ← →, Esc hoặc bấm nền để đóng, trả focus về ảnh vừa bấm |
@@ -90,7 +96,8 @@
 | Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu. Mặt trời xoay lặn xuống, mặt trăng mọc lên |
 | Form liên hệ | Gửi qua Formspree bằng `fetch`, báo lỗi bằng tiếng Việt, có ô bẫy spam. Không có endpoint thì ẩn form |
 | Ẩn phần trống | Trường trống thì ẩn phần đó và mục menu tương ứng, đánh số lại các section |
-| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, chữ gõ, dải chữ chạy, hiệu ứng lơ lửng, viền sáng chạy và nút nhích theo chuột. Khối trượt đặt thẳng vào chỗ, không trượt |
+| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, câu hiện dần, dải chữ chạy, viền sáng và nút nhích theo chuột. Khối trượt đặt thẳng vào chỗ, đường kẻ dưới tiêu đề hiện sẵn |
+| Đã bỏ theo phong cách B | 3 quả cầu trôi và vòng tròn xoay ở hero, con trỏ nhấp nháy, mũi tên nhún ở nút "Chi tiết", nút liên hệ lơ lửng |
 | Card stack ảnh "Về tôi" | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
 | Bộ ảnh trong thẻ dự án | Thẻ có `bo_anh` hiện nhãn "N ảnh" ở góc ảnh bìa. Bấm vào thì lightbox lật trong đúng bộ ảnh đó |
 
@@ -131,8 +138,13 @@
 | Card stack: nếu quan sát cả section với ngưỡng 0.3 thì trên điện thoại không bao giờ xòe, vì section "Về tôi" cao hơn 3 lần màn hình | Quan sát chính khối card stack thay vì cả section |
 | Card stack: chú thích ảnh ở 1280px bị cắt "…" vì thẻ chỉ rộng khoảng 150px | Cho chú thích xuống tối đa 2 dòng, chừa thêm khoảng trống dưới hàng thẻ |
 | Ảnh mới ở định dạng `.jfif`, 1–2 MB mỗi ảnh | Chuyển sang `.jpg`, cạnh dài tối đa 1600px, mỗi ảnh 68–303 KB. Thêm `*.jfif` vào `.gitignore` để ảnh gốc không lên repo |
+| SWOT ở 1280px: thẻ có ảnh cao gấp đôi thẻ chữ, cột bên cạnh trống một khoảng lớn | Thẻ có ảnh chiếm 2 hàng lưới, phần cao thừa dồn xuống hàng 2 để hai thẻ chữ xếp sát nhau |
+| Dự án: thẻ chưa có ảnh thấp lùn, lưới thẻ lởm chởm | Thêm bìa chữ cùng tỉ lệ 16:10 với ảnh, các thẻ trong một hàng cao bằng nhau |
+| Sau khi đồng bộ thời lượng, khối trượt của menu chậm hơn (0.7s) và lệch 2.7px khi test đo | Khối trượt là phản hồi khi bấm nên dùng mức nhanh 0.3s |
 | Hai phiên Claude cùng sửa một thư mục, dễ ghi đè lên nhau | Hai phiên nhắn nhau chia rõ file và hàm của mỗi bên. Mỗi bên chỉ commit phần của mình, kiểm tra chung trước khi commit |
 
 **Kiểm tra nút (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 14/14 đạt: khối trượt khớp mục đang chọn (lệch dưới 1px) ở menu, tab SWOT và chip lọc; menu đúng thứ tự; link GitHub đúng; nút "Chi tiết" nhích theo chuột; bật giảm chuyển động thì viền không quay, nút không nhích; console không lỗi. Bộ kiểm tra chung vẫn 44/44 đạt.
+
+**Kiểm tra phong cách B (02/12/2026):** Playwright ở 375px và 1280px, có và không có giảm chuyển động. Bộ mới 48/48 đạt: chỉ còn tối đa 1 animation lặp (dải chữ chạy); câu định vị hiện đủ; dòng số báo và nhãn section đúng; serif nghiêng đúng 4 chỗ; viền sáng chạy đúng 1 vòng (tắt khi giảm chuyển động); đường kẻ chạy ra hết; không tràn ngang; console không lỗi. Chạy lại các bộ cũ: card stack 56/56, chung 44/44, nút 14/14.
 
 **Kiểm tra card stack (02/12/2026):** Playwright ở 375px và 1280px, có và không có giảm chuyển động. Kết quả 56/56 đạt: ban đầu đang chồng, thứ tự lớp và độ mờ đúng; sau khi cuộn tới thì xòe (hàng ngang cách đều 18px ở 1280px, cột dọc ở 375px); hover nhấc đúng 6px; alt đúng `mo_ta`; lightbox mở đúng ảnh; bộ 5 ảnh thiên văn lật được; không tràn ngang; console không lỗi.
