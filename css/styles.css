@@ -513,7 +513,7 @@ main:focus { outline: none; }
   to { opacity: 1; transform: none; }
 }
 
-.swot__grid { display: grid; gap: 16px; }
+.swot__grid { display: grid; gap: 16px; align-items: start; }
 
 .card {
   position: relative;
