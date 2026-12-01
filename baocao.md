@@ -41,6 +41,9 @@
 | 02/12/2026 | Phân tích phong cách trang | Trang theo phong cách tạp chí (editorial), chưa phải minimalist. Chủ trang chọn hướng B: giữ chất tạp chí, sắp lại hiệu ứng theo một nhịp |
 | 02/12/2026 | Bố cục mới cho "Về tôi" và card stack ảnh | Chữ bên trái, 3 ảnh bên phải. Ảnh chồng lên nhau rồi xòe ra khi cuộn tới |
 | 02/12/2026 | Thêm 4 ảnh thiên văn và ảnh vòng chung kết DSC UIT | Thẻ dự án nhận bộ nhiều ảnh (`bo_anh`), lightbox lật trong bộ. Ảnh DSC đã che MSSV ở cả 3 chỗ |
+| 02/12/2026 | Làm đẹp các nút thao tác, lấy ý tưởng từ bộ sưu tập UI lucianlabs.dev/uxui-prompt | Tự viết lại theo tông rượu vang, không chép code gốc. Xem mục 5 |
+| 02/12/2026 | Đổi nhãn menu "SWOT" thành "Chi tiết" | Menu: Giới thiệu → Chi tiết → Mục tiêu → Dự án |
+| 02/12/2026 | Gắn link GitHub https://github.com/Vinc-357-law | Nút GitHub ở chân trang và ở phần Liên hệ |
 
 ## 4. Quyết định thiết kế
 
@@ -71,7 +74,12 @@
 | Tính năng | Cách làm |
 |---|---|
 | Tên bay tán loạn rồi ghép lại | Tách tên thành từng ký tự (giữ nguyên dấu tiếng Việt bằng `Intl.Segmenter`), mỗi ký tự bay từ vị trí ngẫu nhiên về chỗ |
-| Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện, mũi tên nhún nhẹ (tắt khi giảm chuyển động) |
+| Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện. Một vệt sáng chạy quanh viền (`conic-gradient` xoay bằng `@property --angle`). Trên máy có chuột, nút nhích theo con trỏ tối đa 7px. Mũi tên nhún nhẹ |
+| Khối trượt | Menu, tab SWOT và chip lọc dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.45s. Tự đặt lại khi đổi kích thước màn hình |
+| Nút viền, nút liên hệ | Màu nhấn dâng từ dưới lên khi rê chuột |
+| "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
+| Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
+| Nhấn nút | Mọi nút lún nhẹ (thu nhỏ 3–5%) khi bấm |
 | Câu định vị hiện từng ký tự | Gõ dần, ngừng lâu hơn ở dấu câu. Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
 | Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục, rê chuột vào thì dừng |
@@ -79,10 +87,10 @@
 | Lọc dự án | Chip lọc tự sinh từ các thẻ, đếm số dự án đang hiện cho trình đọc màn hình |
 | Xem ảnh lớn | Bấm ảnh để phóng to, chuyển ảnh bằng ← →, Esc hoặc bấm nền để đóng, trả focus về ảnh vừa bấm |
 | Menu theo vị trí cuộn | Mục đang xem được tô màu, thanh tiến độ cuộn ở trên cùng |
-| Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu |
+| Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu. Mặt trời xoay lặn xuống, mặt trăng mọc lên |
 | Form liên hệ | Gửi qua Formspree bằng `fetch`, báo lỗi bằng tiếng Việt, có ô bẫy spam. Không có endpoint thì ẩn form |
 | Ẩn phần trống | Trường trống thì ẩn phần đó và mục menu tương ứng, đánh số lại các section |
-| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, chữ gõ, dải chữ chạy và hiệu ứng lơ lửng |
+| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, chữ gõ, dải chữ chạy, hiệu ứng lơ lửng, viền sáng chạy và nút nhích theo chuột. Khối trượt đặt thẳng vào chỗ, không trượt |
 | Card stack ảnh "Về tôi" | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
 | Bộ ảnh trong thẻ dự án | Thẻ có `bo_anh` hiện nhãn "N ảnh" ở góc ảnh bìa. Bấm vào thì lightbox lật trong đúng bộ ảnh đó |
 
@@ -104,7 +112,7 @@
   - quảng cáo đồ ăn lớp C3
 
   Phần Thiết kế đang ẩn vì chưa có ảnh.
-- Bổ sung liên hệ: email, LinkedIn, GitHub. Phần Liên hệ đang ẩn.
+- Bổ sung liên hệ còn thiếu: email, LinkedIn. GitHub đã có.
 - Nếu muốn có form: tạo form trên https://formspree.io, dán endpoint vào `formspree_endpoint`.
 - Nếu có link portfolio thật, điền vào `du_an[].link`.
 
@@ -122,6 +130,9 @@
 | Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
 | Card stack: nếu quan sát cả section với ngưỡng 0.3 thì trên điện thoại không bao giờ xòe, vì section "Về tôi" cao hơn 3 lần màn hình | Quan sát chính khối card stack thay vì cả section |
 | Card stack: chú thích ảnh ở 1280px bị cắt "…" vì thẻ chỉ rộng khoảng 150px | Cho chú thích xuống tối đa 2 dòng, chừa thêm khoảng trống dưới hàng thẻ |
-| Ảnh mới ở định dạng `.jfif`, 1–2 MB mỗi ảnh | Chuyển sang `.jpg`, cạnh dài tối đa 1600px, mỗi ảnh 68–303 KB |
+| Ảnh mới ở định dạng `.jfif`, 1–2 MB mỗi ảnh | Chuyển sang `.jpg`, cạnh dài tối đa 1600px, mỗi ảnh 68–303 KB. Thêm `*.jfif` vào `.gitignore` để ảnh gốc không lên repo |
+| Hai phiên Claude cùng sửa một thư mục, dễ ghi đè lên nhau | Hai phiên nhắn nhau chia rõ file và hàm của mỗi bên. Mỗi bên chỉ commit phần của mình, kiểm tra chung trước khi commit |
+
+**Kiểm tra nút (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 14/14 đạt: khối trượt khớp mục đang chọn (lệch dưới 1px) ở menu, tab SWOT và chip lọc; menu đúng thứ tự; link GitHub đúng; nút "Chi tiết" nhích theo chuột; bật giảm chuyển động thì viền không quay, nút không nhích; console không lỗi. Bộ kiểm tra chung vẫn 44/44 đạt.
 
 **Kiểm tra card stack (02/12/2026):** Playwright ở 375px và 1280px, có và không có giảm chuyển động. Kết quả 56/56 đạt: ban đầu đang chồng, thứ tự lớp và độ mờ đúng; sau khi cuộn tới thì xòe (hàng ngang cách đều 18px ở 1280px, cột dọc ở 375px); hover nhấc đúng 6px; alt đúng `mo_ta`; lightbox mở đúng ảnh; bộ 5 ảnh thiên văn lật được; không tràn ngang; console không lỗi.

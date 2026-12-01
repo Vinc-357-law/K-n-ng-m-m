@@ -35,7 +35,7 @@
       <nav class="nav" aria-label="Điều hướng chính">
         <ul class="nav__list">
           <li><a href="#gioi-thieu">Giới thiệu</a></li>
-          <li><a href="#swot">SWOT</a></li>
+          <li><a href="#swot">Chi tiết</a></li>
           <li><a href="#muc-tieu">Mục tiêu</a></li>
           <li><a href="#du-an">Dự án</a></li>
           <li><a href="#thiet-ke">Thiết kế</a></li>
@@ -64,7 +64,7 @@
         <p class="hero__major" id="hero-major"></p>
         <p class="hero__tagline" id="hero-tagline"></p>
         <div class="hero__actions" id="hero-actions">
-          <a class="btn btn--primary btn--down" href="#gioi-thieu" id="btn-detail">Chi tiết <span class="btn__arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--primary btn--glow btn--magnetic btn--down" href="#gioi-thieu" id="btn-detail">Chi tiết <span class="btn__arrow" aria-hidden="true">↓</span></a>
           <a class="btn btn--ghost" href="#lien-he" id="btn-contact">Liên hệ</a>
         </div>
         <div class="notice" id="hero-notice" hidden></div>
@@ -168,7 +168,7 @@
           </div>
           <!-- Bẫy spam: người thật không thấy ô này -->
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn--primary" type="submit">Gửi lời nhắn</button>
+          <button class="btn btn--primary btn--submit" type="submit"><span class="btn__label">Gửi lời nhắn</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -177,6 +177,7 @@
 
   <footer class="site-footer">
     <div class="container">
+      <ul class="footer-links" id="footer-links" hidden></ul>
       <p id="footer-text"></p>
     </div>
   </footer>

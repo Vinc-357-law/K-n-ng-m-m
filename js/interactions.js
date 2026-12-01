@@ -14,6 +14,66 @@ function graphemes(text) {
   return [...s];
 }
 
+/**
+ * Khối nền trượt theo phần tử đang chọn (menu, tab SWOT, chip lọc).
+ * Trả về hàm place() để gọi lại mỗi khi phần tử chọn thay đổi.
+ */
+function createIndicator(container, className, getActive) {
+  const isList = container.tagName === 'UL' || container.tagName === 'OL';
+  const ind = document.createElement(isList ? 'li' : 'span');
+  ind.className = `indicator ${className}`;
+  ind.setAttribute('aria-hidden', 'true');
+  container.append(ind);
+
+  let visible = false;
+  const place = (instant = false) => {
+    const a = getActive();
+    if (!a || !a.offsetParent) {
+      ind.style.opacity = '0';
+      visible = false;
+      return;
+    }
+    // Lần đầu hiện hoặc đổi kích thước: đặt ngay, không trượt từ góc
+    const jump = instant || !visible || prefersReduced();
+    if (jump) ind.style.transition = 'none';
+    ind.style.width = `${a.offsetWidth}px`;
+    ind.style.height = `${a.offsetHeight}px`;
+    ind.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+    if (jump) {
+      void ind.offsetWidth;
+      ind.style.transition = '';
+    }
+    ind.style.opacity = '1';
+    visible = true;
+  };
+
+  if ('ResizeObserver' in window) new ResizeObserver(() => place(true)).observe(container);
+  document.fonts?.ready.then(() => place(true));
+  place(true);
+  return place;
+}
+
+/** Nút nam châm: nhích nhẹ theo con trỏ (chỉ trên máy có chuột). */
+function initMagnetic() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.btn--magnetic').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      if (prefersReduced()) return;
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      btn.style.translate = `${(x * 14).toFixed(1)}px ${(y * 10).toFixed(1)}px`;
+      btn.style.setProperty('--mx', `${(x * 6).toFixed(1)}px`);
+      btn.style.setProperty('--my', `${(y * 6).toFixed(1)}px`);
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.translate = '';
+      btn.style.removeProperty('--mx');
+      btn.style.removeProperty('--my');
+    });
+  });
+}
+
 /* =========================================================
    1. Theme sáng/tối, lưu vào localStorage
    ========================================================= */
@@ -130,6 +190,8 @@ function initSwotTabs() {
   if (!tablist) return;
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   if (!tabs.length) return;
+  const placeIndicator = createIndicator(tablist, 'swot__indicator',
+    () => tablist.querySelector('[aria-selected="true"]'));
 
   const activate = (tab, focus) => {
     tabs.forEach((t) => {
@@ -147,6 +209,7 @@ function initSwotTabs() {
         panel.hidden = true;
       }
     });
+    placeIndicator();
     if (focus) tab.focus();
   };
 
@@ -181,6 +244,8 @@ function initProjectFilters() {
   const items = [...document.querySelectorAll('#project-list > li')];
   const status = document.getElementById('project-status');
   if (!bar || bar.hidden || !items.length) return;
+  const placeIndicator = createIndicator(bar, 'filters__indicator',
+    () => bar.querySelector('.chip[aria-pressed="true"]'));
 
   bar.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
@@ -188,6 +253,7 @@ function initProjectFilters() {
     const filter = chip.dataset.filter;
 
     bar.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    placeIndicator();
 
     let shown = 0;
     items.forEach((li) => {
@@ -239,12 +305,15 @@ function initScrollSpy() {
   const navList = document.querySelector('.nav__list');
   const links = [...document.querySelectorAll('.nav__list a')];
   const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const placeIndicator = createIndicator(navList, 'nav__indicator',
+    () => navList.querySelector('a[aria-current="true"]'));
 
   const setActive = (id) => {
     links.forEach((a) => a.removeAttribute('aria-current'));
     const a = byId.get(id);
+    if (a) a.setAttribute('aria-current', 'true');
+    placeIndicator(); // không có mục nào (đang ở hero) thì khối nền ẩn đi
     if (!a) return;
-    a.setAttribute('aria-current', 'true');
     // Trên điện thoại menu cuộn ngang: đưa mục đang chọn vào giữa
     if (navList.scrollWidth > navList.clientWidth) {
       navList.scrollTo({
@@ -413,8 +482,14 @@ function initContactForm() {
       return;
     }
 
+    const label = submit.querySelector('.btn__label');
+    const defaultLabel = label?.textContent || 'Gửi lời nhắn';
     submit.disabled = true;
+    submit.classList.remove('is-done');
+    submit.classList.add('is-loading');
+    submit.setAttribute('aria-busy', 'true');
     setStatus('Đang gửi…');
+    let sent = false;
     try {
       const res = await fetch(form.action, {
         method: 'POST',
@@ -422,6 +497,7 @@ function initContactForm() {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
+        sent = true;
         form.reset();
         fields.forEach((f) => f.removeAttribute('aria-invalid'));
         setStatus('Cảm ơn bạn! Lời nhắn đã được gửi.', 'ok');
@@ -434,6 +510,16 @@ function initContactForm() {
       setStatus('Không kết nối được. Kiểm tra mạng hoặc gửi email trực tiếp nhé.', 'error');
     } finally {
       submit.disabled = false;
+      submit.classList.remove('is-loading');
+      submit.removeAttribute('aria-busy');
+      if (sent && label) {
+        label.textContent = 'Đã gửi ✓';
+        submit.classList.add('is-done');
+        setTimeout(() => {
+          label.textContent = defaultLabel;
+          submit.classList.remove('is-done');
+        }, 3000);
+      }
     }
   });
 }
@@ -451,4 +537,5 @@ export function initInteractions() {
   initCardStack();
   initLightbox();
   initContactForm();
+  initMagnetic();
 }

@@ -3,6 +3,9 @@
 *.mov
 *.webm
 
+# Ảnh gốc người dùng gửi (đã xử lý vào assets/), không đưa lên repo
+*.jfif
+
 # File hệ điều hành
 .DS_Store
 Thumbs.db

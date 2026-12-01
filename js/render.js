@@ -328,7 +328,7 @@ function renderProjects(d) {
             target: '_blank',
             rel: 'noopener noreferrer',
             'aria-label': ten ? `Xem dự án ${ten} (mở tab mới)` : 'Xem dự án (mở tab mới)',
-          }, 'Xem dự án ↗'),
+          }, 'Xem dự án', el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
         ),
       ),
     ));
@@ -421,6 +421,21 @@ function renderContact(d) {
 function renderFooter(d) {
   const ten = str(d.ten);
   $('#footer-text').textContent = `© ${new Date().getFullYear()}${ten ? ` · ${ten}` : ''} · Làm bằng HTML, CSS và JavaScript`;
+
+  // Biểu tượng GitHub ở chân trang, lấy từ lien_he.github
+  const github = profileUrl(d.lien_he?.github, 'https://github.com/');
+  if (github) {
+    const ul = $('#footer-links');
+    ul.append(el('li', {},
+      el('a', {
+        href: github,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': 'GitHub (mở tab mới)',
+      }, icon('github'), el('span', { text: 'GitHub' })),
+    ));
+    ul.hidden = false;
+  }
 }
 
 /** Đánh số 01, 02… cho các section đang hiện. */

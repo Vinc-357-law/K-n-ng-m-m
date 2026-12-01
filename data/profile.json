@@ -106,5 +106,5 @@
     { "anh": "", "mo_ta": "Banner cho lớp cấp 3" },
     { "anh": "", "mo_ta": "Quảng cáo đồ ăn cho lớp C3" }
   ],
-  "lien_he": {"email": "", "linkedin": "", "github": "", "formspree_endpoint": ""}
+  "lien_he": {"email": "", "linkedin": "", "github": "https://github.com/Vinc-357-law", "formspree_endpoint": ""}
 }
