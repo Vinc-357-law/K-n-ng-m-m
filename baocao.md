@@ -34,7 +34,7 @@
 | 02/12/2026 | Kiểm tra tự động bằng Playwright ở 375px và 1280px | 40/40 kiểm tra đạt, console không lỗi |
 | 02/12/2026 | Sửa hiển thị mobile sau khi xem ảnh chụp | Tên to hơn, nhãn ngành và tab SWOT không gãy dòng |
 | 02/12/2026 | Push nhánh `main` lên GitHub | Hoàn thành |
-| 02/12/2026 | Bật GitHub Pages | Chưa xong: máy không có `gh`, cần bật thủ công trong Settings → Pages (xem mục 6) |
+| 02/12/2026 | Bật GitHub Pages | Chủ repo bật thủ công trong Settings → Pages vì máy không có `gh` |
 
 ## 4. Quyết định thiết kế
 
@@ -87,7 +87,6 @@
 
 ## 6. Việc còn lại
 
-- **Bật GitHub Pages:** vào https://github.com/Vinc-357-law/K-n-ng-m-m/settings/pages, mục **Build and deployment**, chọn **Source: Deploy from a branch**, **Branch: `main`**, thư mục **`/ (root)`**, bấm **Save**. Khoảng 1 đến 2 phút sau trang chạy ở https://vinc-357-law.github.io/K-n-ng-m-m/.
 - Thêm ảnh vào `assets/` rồi ghi đường dẫn vào `profile.json`:
   - chứng nhận DSC UIT (cho điểm mạnh và dự án)
   - ảnh chụp portfolio
