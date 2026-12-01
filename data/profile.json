@@ -24,7 +24,7 @@
       },
       {
         "y": "Xây dựng portfolio web và app",
-        "bang_chung": "Portfolio cá nhân trình bày các sản phẩm web và app.",
+        "bang_chung": "Portfolio cá nhân, nơi tôi gom lại các web và app đã làm.",
         "anh": ""
       },
       {
@@ -36,7 +36,7 @@
     "weaknesses": [
       {
         "y": "Khả năng truyền đạt trong trò chuyện chưa tốt",
-        "cach_cai_thien": "Tạo chatbot để luyện nói chuyện, giải các case tình huống và tham gia trại thiên văn để giao lưu với mọi người.",
+        "cach_cai_thien": "Tạo chatbot để tập nói chuyện, giải các case tình huống, và đi trại thiên văn để làm quen với mọi người.",
         "anh": "assets/swot/trai-thien-van-giao-luu.jpg"
       }
     ],
@@ -69,7 +69,7 @@
     },
     {
       "ten": "Google I/O Extended HCMC 2026 × AI Riser Vietnam",
-      "mo_ta": "Tham gia sự kiện về AI do Google Developer Group Ho Chi Minh City tổ chức, gặp gỡ cộng đồng lập trình viên và sinh viên quan tâm đến AI.",
+      "mo_ta": "Một sự kiện về AI do Google Developer Group TP.HCM tổ chức. Tôi được gặp rất nhiều bạn lập trình viên và sinh viên cũng mê AI giống tôi.",
       "link": "",
       "anh": "assets/du-an/google-ai-riser-2026.jpg",
       "tags": ["AI", "Sự kiện"]
@@ -90,7 +90,7 @@
     },
     {
       "ten": "Nhiếp ảnh thiên văn",
-      "mo_ta": "Chụp bầu trời đêm ở trại thiên văn: trời sao, mây và khu cắm trại cùng kính thiên văn.",
+      "mo_ta": "Mấy tấm tôi chụp ở trại thiên văn: trời sao, mây, và lều trại cạnh kính thiên văn.",
       "link": "",
       "anh": "assets/du-an/nhiep-anh-thien-van.jpg",
       "bo_anh": [
