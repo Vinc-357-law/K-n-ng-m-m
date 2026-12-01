@@ -1,0 +1,16 @@
+# Video tư liệu tham khảo, không đưa lên repo
+*.mp4
+*.mov
+*.webm
+
+# File hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor và công cụ
+.vscode/
+.idea/
+node_modules/
+*.log
+__pycache__/

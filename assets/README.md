@@ -1,0 +1,51 @@
+# Hướng dẫn đặt ảnh
+
+Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm ảnh: bạn đặt file vào đây rồi ghi **đường dẫn** vào `data/profile.json`.
+
+## Thư mục nào dùng cho phần nào
+
+| Thư mục | Dùng cho | Trường trong `profile.json` |
+|---|---|---|
+| `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động) | `swot.strengths[].anh` |
+| `assets/du-an/` | Ảnh đại diện dự án và thành tích | `du_an[].anh` |
+| `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva | `thiet_ke[].anh` |
+| `assets/mau/` | Ảnh mẫu cho bản thử `?data=mau`. Có thể xóa khi đã có ảnh thật | — |
+
+## Ví dụ
+
+Đặt file `assets/du-an/website-clb.jpg`, rồi trong `profile.json`:
+
+```json
+"du_an": [
+  {
+    "ten": "Website câu lạc bộ",
+    "mo_ta": "Trang giới thiệu hoạt động của CLB.",
+    "link": "https://example.com",
+    "anh": "assets/du-an/website-clb.jpg",
+    "tags": ["Web", "Nhóm"]
+  }
+]
+```
+
+Đường dẫn viết **tương đối**, không có dấu `/` ở đầu (viết `assets/...`, không viết `/assets/...`), để chạy được cả trên máy lẫn GitHub Pages.
+
+## Quy tắc đặt tên file
+
+- Chữ thường, không dấu, không khoảng trắng, nối bằng gạch ngang: `giay-khen-2025.jpg`.
+- GitHub Pages phân biệt hoa thường: `Anh.JPG` và `anh.jpg` là hai file khác nhau.
+
+## Kích thước gợi ý
+
+| Loại ảnh | Kích thước | Tỉ lệ |
+|---|---|---|
+| Ảnh dự án | 1200 × 750 px | 16:10 |
+| Ảnh minh chứng SWOT | 1200 × 800 px | 3:2 |
+| Thiết kế Canva | Giữ nguyên tỉ lệ khi xuất, cạnh dài khoảng 1600 px | Tùy thiết kế |
+
+- Định dạng: `.jpg` cho ảnh chụp, `.png` cho thiết kế có chữ, `.webp` nếu muốn nhẹ hơn.
+- Mỗi ảnh nên dưới 500 KB. Có thể nén bằng https://squoosh.app.
+- Xuất từ Canva: **Chia sẻ → Tải xuống → PNG hoặc JPG**.
+
+## Ảnh trống
+
+Trường `anh` để trống (`""`) thì trang không hiện khung ảnh. Không cần xóa trường đó.

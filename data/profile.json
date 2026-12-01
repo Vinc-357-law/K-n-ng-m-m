@@ -1,0 +1,16 @@
+{
+  "ten": "",
+  "nganh": "",
+  "cau_dinh_vi": "",
+  "gioi_thieu": "",
+  "swot": {
+    "strengths": [{"y": "", "bang_chung": "", "anh": ""}],
+    "weaknesses": [{"y": "", "cach_cai_thien": ""}],
+    "opportunities": [""],
+    "threats": [""]
+  },
+  "muc_tieu": {"ngan_han": [""], "dai_han": [""]},
+  "du_an": [{"ten": "", "mo_ta": "", "link": "", "anh": "", "tags": [""]}],
+  "thiet_ke": [{"anh": "", "mo_ta": ""}],
+  "lien_he": {"email": "", "linkedin": "", "github": "", "formspree_endpoint": ""}
+}
