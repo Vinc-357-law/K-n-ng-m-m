@@ -108,4 +108,5 @@
 | `append()` của DOM in giá trị `false` thành chữ "false" khi thiếu sở thích | Lọc bỏ phần trống trước khi `append`. Thêm "false" vào danh sách chữ cần dò khi kiểm tra |
 | Trên màn hình 375px, tab "Điểm mạnh" và "Thách thức" gãy hai dòng, nhãn ngành gãy dòng | Thu nhỏ vòng chữ cái và khoảng đệm trên mobile, không cho nhãn tab xuống dòng |
 | Không có `gh` để bật GitHub Pages bằng lệnh | Chủ repo bật thủ công trong Settings → Pages |
+| Đã bật Pages nhưng trang vẫn 404, không có lần build nào | Nguồn Pages đang là "GitHub Actions" nên cần workflow. Thêm `.github/workflows/pages.yml` theo mẫu Static HTML của GitHub. Mỗi lần push lên `main` tự deploy, khoảng 1 phút. Đã kiểm tra lại trang thật: 40/40 đạt |
 | Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
