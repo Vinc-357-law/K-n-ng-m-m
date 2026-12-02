@@ -62,6 +62,7 @@
 | 02/12/2026 | Đặt khung ảnh hẳn lên đĩa, ngay cạnh nhãn (phương án B) | Mép chồng khung từ 0.6 xuống khoảng 0.4 bán kính đĩa, nhãn "Gia Hân" vẫn lộ. Điện thoại cũng đổi theo cùng tỉ lệ. Cột chữ canh trái, lùi vào tối đa 40px: khoảng cách ảnh → chữ 51–91px ở mọi màn hình. Mã QR trên bìa vở giữ nguyên theo ý chủ trang |
 | 02/12/2026 | Đổi dòng chân trang thành "© 2026 · Le DG Han mèo méo meo mèo meo" | Thêm trường tùy chọn `chan_trang` trong `profile.json`. Có thì thay phần sau "© năm", trống thì quay về mặc định (tên · Làm bằng HTML…). Giống nhau ở bản VI và EN |
 | 02/12/2026 | Thêm sản phẩm Canva: banner "Happy International Men's Day" cho lớp 12A1 | Ảnh `assets/thiet-ke/banner-mens-day-12a1.jpg` 1600×960, 210 KB. Đứng đầu section Thiết kế (ảnh ngang nên chiếm 2 cột) và vào bộ ảnh thẻ "Thiết kế Canva", giờ là 4 ảnh. Lấp ô "banner cho lớp cấp 3" mà mô tả đã nhắc từ trước nhưng chưa có ảnh. Cả VI và EN |
+| 02/12/2026 | Thay banner Men's Day bằng bản đã sửa chính tả | Bản đầu ghi nhầm "Internaltional". Chủ trang sửa trong Canva và gửi lại, ảnh được thay ở cùng đường dẫn (1600×960, 194 KB) nên dữ liệu không đổi |
 
 ## 4. Quyết định thiết kế
 
