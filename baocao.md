@@ -75,6 +75,7 @@
 | 02/12/2026 | Gắn ảnh minh chứng cho điểm mạnh "Xây dựng portfolio web và app" | Dùng ảnh trang chủ TìmTrọ Sinh Viên (`assets/du-an/web-timtro-1.jpg`), cùng file với bài dự án "Web và app" nên không tải thêm |
 | 02/12/2026 | Hàng ♡ 💬 ➤ ⊡ trong ô nội dung bài dự án | Theo ảnh chủ trang gửi: đặt ngay dưới hashtag, bookmark canh phải, như Instagram bản máy tính. Hàng dưới ảnh vẫn giữ. Hai hàng chung trạng thái: thả tim hay lưu ở hàng nào thì hàng kia đổi theo, chuyển dự án thì cả hai theo đúng dự án đang xem. Đã kiểm tra ở 375 và 1280px, console không lỗi |
 | 02/12/2026 | Bỏ section Thiết kế | Cả 4 sản phẩm (poster menu, video quảng cáo, bìa vở Emil & Ada, banner Men's Day) đã nằm trong bài "Thiết kế Canva" ở Dự án & thành tích, credit @sadomunow vẫn giữ ở đó. Gỡ section, mục menu, `renderDesigns`, CSS gallery và hiệu ứng cuộn của nó, khóa dịch `designs.*`, dữ liệu `thiet_ke`. Ảnh và video trong `assets/thiet-ke/` giữ nguyên. Menu còn 5 mục, số section tự đánh lại 01 → 05 |
+| 02/12/2026 | Dọn file thừa đợt 2: rà toàn bộ repo | Rà 23 ảnh/video trong `assets/` (đều đang dùng), 101 khoá dịch (đều dùng, 6 khoá qua ghép động), mọi class/id/biến CSS, 14 `@keyframes`, hàm JS. Chỉ còn sót sau khi bỏ section Thiết kế: class `.empty-state` không dùng (`styles.css`), chú thích lightbox còn nhắc "Thiết kế" (`index.html`), dòng `assets/thiet-ke/` trong `assets/README.md` còn trỏ tới trường `thiet_ke` đã gỡ, dòng "Ô Thiết kế so le" ở mục 5. Đã gỡ hoặc sửa cả bốn |
 
 ## 4. Quyết định thiết kế
 
@@ -129,7 +130,7 @@
 | Đường kẻ dưới tiêu đề | Kẻ mảnh màu nhấn nhạt dần, vẽ dài ra theo độ cuộn: bắt đầu khi tiêu đề vào gần đáy màn hình, vẽ xong khi tiêu đề lên tới khoảng giữa (scroll-driven) |
 | Hero lùi xa khi cuộn | Cuộn khỏi hero thì tên, câu định vị và nút trôi lên chậm hơn trang (parallax, tụt lại 26vh), thu nhỏ còn 90% và mờ hẳn khi hero đi qua 85% (scroll-driven) |
 | Khối nội dung hiện theo cuộn | Mọi khối `.reveal` trượt lên 32px và rõ dần đúng theo độ cuộn, xong trong 30vh đầu tiên kể từ lúc chạm đáy màn hình. Cuộn ngược thì lùi lại (scroll-driven) |
-| Ô Thiết kế so le | Mỗi ô nổi lên 56px, phóng từ 94%, cột sau chậm hơn cột trước 3–4vh nên hàng ô lên theo hình bậc thang. Ảnh nền mờ trong khung (cả khung bài dự án) trôi ngược chiều cuộn, tạo chiều sâu (scroll-driven) |
+| Ảnh nền mờ trôi | Ảnh nền mờ trong khung bài dự án trôi ngược chiều cuộn, tạo chiều sâu; ảnh chính đứng yên (scroll-driven) |
 | Nút viền, nút liên hệ | Màu nhấn dâng từ dưới lên khi rê chuột |
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |

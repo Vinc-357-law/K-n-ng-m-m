@@ -10,7 +10,7 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 | `assets/ve-toi/` | Ảnh cá nhân cho phần "Về tôi", đặt vào 3 khung KUNST bên trái (dùng 3 ảnh đầu; ô khung gần vuông nên ảnh được cắt quanh phần trên-giữa). `mo_ta` được ghi lên lề giấy dưới khung | `anh_ve_toi[]` với `{ "anh", "mo_ta" }` |
 | `assets/trang-tri/` | Ảnh trang trí của giao diện (khung KUNST đã tách nền). Không ghi vào `profile.json` | — |
 | `assets/du-an/` | Ảnh đại diện dự án và thành tích. Muốn một dự án có nhiều ảnh thì thêm `bo_anh` | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "mo_ta" }` |
-| `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva. Có video (MP4) thì thêm `video`, khi đó `anh` là ảnh bìa | `thiet_ke[].anh`, `thiet_ke[].video` (tùy chọn) |
+| `assets/thiet-ke/` | Ảnh và video thiết kế xuất từ Canva, dùng trong bài dự án "Thiết kế Canva". Mục có video (MP4) thì thêm `video`, khi đó `anh` là ảnh bìa | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "video", "mo_ta" }` (`video` tùy chọn) |
 
 ## Ví dụ
 
