@@ -63,24 +63,33 @@ function hideSection(id) {
 
 /**
  * Nút ảnh bấm để phóng to. group: nhóm ảnh trong lightbox.
- * set (tùy chọn): bộ ảnh [{ src, caption }] riêng của nút này, lightbox sẽ lật trong bộ đó.
+ * set (tùy chọn): bộ ảnh [{ src, caption, video? }] riêng của nút này, lightbox sẽ lật trong bộ đó.
+ * video (tùy chọn): đường dẫn video; khi đó src là ảnh bìa, bấm vào thì lightbox phát video.
  */
-function mediaButton(src, caption, group, set = null) {
+function mediaButton(src, caption, group, set = null, video = '') {
   const url = safeUrl(src);
   if (!url) return null;
+  const videoUrl = safeUrl(video);
   const hasSet = Array.isArray(set) && set.length > 1;
   const label = hasSet
     ? (caption ? t('media.setNamed', { n: set.length, caption }) : t('media.set', { n: set.length }))
-    : (caption ? t('media.zoomNamed', { caption }) : t('media.zoom'));
+    : videoUrl
+      ? (caption ? t('media.playNamed', { caption }) : t('media.play'))
+      : (caption ? t('media.zoomNamed', { caption }) : t('media.zoom'));
   const btn = el(
     'button',
     {
       type: 'button',
-      class: 'media-btn',
+      class: `media-btn${videoUrl ? ' media-btn--video' : ''}`,
       'aria-label': label,
-      dataset: { lightbox: group, src: url, caption: caption || '', ...(hasSet ? { set: JSON.stringify(set) } : {}) },
+      dataset: {
+        lightbox: group, src: url, caption: caption || '',
+        ...(videoUrl ? { video: videoUrl } : {}),
+        ...(hasSet ? { set: JSON.stringify(set) } : {}),
+      },
     },
     el('img', { src: url, alt: caption || '', loading: 'lazy', decoding: 'async' }),
+    videoUrl && el('span', { class: 'media-btn__play', 'aria-hidden': 'true' }),
     hasSet && el('span', { class: 'media-btn__count', 'aria-hidden': 'true', text: t('media.count', { n: set.length }) }),
   );
   // Gõ sai tên file ảnh: bỏ khung ảnh thay vì hiện ảnh vỡ
@@ -109,10 +118,11 @@ function indexCardStack(stack) {
   }
 }
 
-/** Ảnh trong JSON: nhận cả chuỗi đường dẫn lẫn { anh, mo_ta }. */
+/** Ảnh trong JSON: nhận cả chuỗi đường dẫn lẫn { anh, mo_ta, video? }. Có video thì anh là ảnh bìa. */
 function photo(x, fallbackCaption = '') {
   const o = typeof x === 'string' ? { anh: x } : (x || {});
-  return { src: safeUrl(o.anh), caption: str(o.mo_ta) || fallbackCaption };
+  const video = safeUrl(o.video);
+  return { src: safeUrl(o.anh), caption: str(o.mo_ta) || fallbackCaption, ...(video ? { video } : {}) };
 }
 
 /** Đoạn văn nhiều dòng: tách theo dòng trống thành nhiều <p>. */
@@ -217,7 +227,7 @@ function swotStrength(item) {
   const y = str(item.y);
   const bc = str(item.bang_chung);
   return el('article', { class: 'card' },
-    mediaButton(item.anh, y || bc, 'swot'),
+    mediaButton(item.anh, y || bc, 'swot', null, item.video),
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
       bc && el('span', { class: 'swot-item__label', text: t('swot.evidence') }),
@@ -327,7 +337,7 @@ function renderProjects(d) {
     listEl.append(el('li', { dataset: { tags: JSON.stringify(tags) } },
       el('article', { class: 'card' },
         cover
-          ? mediaButton(cover.src, cover.caption, 'du-an', set)
+          ? mediaButton(cover.src, cover.caption, 'du-an', set, cover.video)
           // Chưa có ảnh: bìa chữ kiểu tạp chí để lưới thẻ đều nhau
           : el('div', { class: 'card__cover', 'aria-hidden': 'true' },
             el('span', { class: 'card__cover-mark', text: ten ? [...ten][0] : '✦' }),
@@ -367,7 +377,7 @@ function renderDesigns(d) {
   $('#design-gallery').append(...items.map((x, i) =>
     el('li', { class: 'reveal', style: `--delay:${(i % 4) * 0.07}s` },
       el('figure', {},
-        mediaButton(x.anh, str(x.mo_ta), 'thiet-ke'),
+        mediaButton(x.anh, str(x.mo_ta), 'thiet-ke', null, x.video),
         str(x.mo_ta) && el('figcaption', { text: str(x.mo_ta) }),
       ),
     ),

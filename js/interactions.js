@@ -418,17 +418,43 @@ function initLightbox() {
   let index = 0;
   let opener = null;
 
-  // items: [{ src, caption }]
+  const video = document.getElementById('lightbox-video');
+
+  /** Dừng video và gỡ nguồn, để chuyển mục hay đóng hộp xong không còn tiếng chạy ngầm. */
+  const stopVideo = () => {
+    if (!video || video.hidden) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.hidden = true;
+  };
+
+  // items: [{ src, caption, video? }]. Có video thì src là ảnh bìa (poster).
   const show = (i) => {
     index = (i + items.length) % items.length;
     const item = items[index];
-    img.src = item.src;
-    img.alt = item.caption || '';
+    stopVideo();
+    let shown = img;
+    if (item.video && video) {
+      img.hidden = true;
+      img.removeAttribute('src');
+      video.poster = item.src;
+      video.src = item.video;
+      video.setAttribute('aria-label', item.caption || '');
+      video.hidden = false;
+      shown = video;
+      // Người xem vừa bấm nên được phép phát có tiếng. Giảm chuyển động thì không tự phát.
+      if (!prefersReduced()) video.play().catch(() => { /* trình duyệt chặn tự phát: người xem bấm ▶ */ });
+    } else {
+      img.hidden = false;
+      img.src = item.src;
+      img.alt = item.caption || '';
+    }
     caption.textContent = item.caption || '';
     count.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
-    img.classList.remove('is-entering');
-    void img.offsetWidth;
-    img.classList.add('is-entering');
+    shown.classList.remove('is-entering');
+    void shown.offsetWidth;
+    shown.classList.add('is-entering');
   };
 
   document.addEventListener('click', (e) => {
@@ -444,7 +470,7 @@ function initLightbox() {
       const btns = [...document.querySelectorAll(`.media-btn[data-lightbox="${group}"]`)]
         .filter((b) => !b.closest('[hidden]'));
       start = Math.max(0, btns.indexOf(btn));
-      items = btns.map((b) => ({ src: b.dataset.src, caption: b.dataset.caption || '' }));
+      items = btns.map((b) => ({ src: b.dataset.src, caption: b.dataset.caption || '', ...(b.dataset.video ? { video: b.dataset.video } : {}) }));
     }
     if (!items.length) return;
     opener = btn;
@@ -453,6 +479,8 @@ function initLightbox() {
     next.hidden = !multi;
     show(start);
     dialog.showModal();
+    // Chrome có thể đặt focus mặc định vào thẻ video dù đang ẩn: chuyển về nút Đóng
+    if (document.activeElement === video && video.hidden) dialog.querySelector('[data-lb="close"]')?.focus();
     document.documentElement.style.overflow = 'hidden';
   });
 
@@ -466,12 +494,15 @@ function initLightbox() {
 
   dialog.addEventListener('keydown', (e) => {
     if (items.length < 2) return;
+    if (e.target === video && !video.hidden) return; // phím ← → trên video đang phát dùng để tua
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
   });
 
   dialog.addEventListener('close', () => {
     document.documentElement.style.overflow = '';
+    stopVideo();
+    img.hidden = false;
     img.removeAttribute('src');
     opener?.focus();
   });

@@ -48,6 +48,8 @@
 | 02/12/2026 | Rà và sửa bố cục ở 375px và 1280px | SWOT không còn hố trống cạnh thẻ có ảnh; dự án chưa có ảnh có bìa chữ để lưới thẻ đều; câu định vị cân dòng |
 | 02/12/2026 | Viết lại một số câu theo giọng tự nhiên | Mô tả thẻ Google AI Riser, Nhiếp ảnh thiên văn, bằng chứng "Xây dựng portfolio", cách cải thiện điểm yếu. Chữ gốc của chủ trang giữ nguyên |
 | 02/12/2026 | Làm bản hai ngôn ngữ Tiếng Việt và English, thêm nút VI / EN | Xem mục 4 và 5 |
+| 02/12/2026 | Thêm sản phẩm Canva "Bếp nhà Mr. Khánh": poster menu và video quảng cáo 25 giây | Section Thiết kế lần đầu hiện lên (bản in + bản video). Thẻ dự án "Thiết kế Canva" có ảnh bìa và bộ 2 mục (ảnh + video). Điểm mạnh Canva có ảnh minh chứng. Hai số điện thoại trên poster đã được che |
+| 02/12/2026 | Đổi tên hiển thị thành "Gia Hân" | Chủ trang tự sửa trong `profile.json` |
 
 ## 4. Quyết định thiết kế
 
@@ -71,7 +73,8 @@
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
 - **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Hồ sơ không có các trường này vẫn chạy bình thường.
-- **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên.
+- **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận và số điện thoại trên poster menu được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên ở máy; `.gitignore` chặn mọi ảnh gốc thả ở thư mục gốc để bản chưa che không lên repo.
+- **Video sản phẩm:** đặt trong `assets/thiet-ke/`, MP4 H.264 (trình duyệt nào cũng phát được), khoảng 1.9 MB. Trong JSON, mục nào có `video` thì `anh` là ảnh bìa. Trang chỉ tải video khi người xem bấm (`preload="none"`), không tự phát lặp để giữ nhịp tĩnh của phong cách B.
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
 - **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
@@ -105,6 +108,7 @@
 | Đã bỏ theo phong cách B | 3 quả cầu trôi và vòng tròn xoay ở hero, con trỏ nhấp nháy, mũi tên nhún ở nút "Chi tiết", nút liên hệ lơ lửng |
 | Card stack ảnh "Về tôi" | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
 | Bộ ảnh trong thẻ dự án | Thẻ có `bo_anh` hiện nhãn "N ảnh" ở góc ảnh bìa. Bấm vào thì lightbox lật trong đúng bộ ảnh đó |
+| Video trong lightbox | Ảnh bìa có nút ▶. Bấm thì lightbox phát video có tiếng và thanh điều khiển (bật giảm chuyển động thì không tự phát, người xem tự bấm ▶). Lật sang mục khác hoặc đóng hộp thì video dừng và gỡ nguồn, không còn tiếng chạy ngầm. Phím ← → trên video dùng để tua |
 
 **Kiểm tra (02/12/2026):** chạy `python -m http.server` và dùng Playwright mở trang ở 375px và 1280px với hồ sơ của Hân, hồ sơ mẫu, hồ sơ trống và JSON sai cú pháp. Kết quả 40/40 đạt:
 
@@ -121,9 +125,7 @@
 - Thêm ảnh còn thiếu:
   - ảnh chụp portfolio (cho điểm mạnh và dự án Portfolio)
   - banner lớp cấp 3
-  - quảng cáo đồ ăn lớp C3
-
-  Phần Thiết kế đang ẩn vì chưa có ảnh.
+  - tấm sticker trang trí (`sticker.png`), đã duyệt phương án, chờ ảnh
 - Bổ sung liên hệ còn thiếu: email, LinkedIn. GitHub đã có.
 - Nếu muốn có form: tạo form trên https://formspree.io, dán endpoint vào `formspree_endpoint`.
 - Nếu có link portfolio thật, điền vào `du_an[].link`.
@@ -146,6 +148,9 @@
 | SWOT ở 1280px: thẻ có ảnh cao gấp đôi thẻ chữ, cột bên cạnh trống một khoảng lớn | Thẻ có ảnh chiếm 2 hàng lưới, phần cao thừa dồn xuống hàng 2 để hai thẻ chữ xếp sát nhau |
 | Dự án: thẻ chưa có ảnh thấp lùn, lưới thẻ lởm chởm | Thêm bìa chữ cùng tỉ lệ 16:10 với ảnh, các thẻ trong một hàng cao bằng nhau |
 | Sau khi đồng bộ thời lượng, khối trượt của menu chậm hơn (0.7s) và lệch 2.7px khi test đo | Khối trượt là phản hồi khi bấm nên dùng mức nhanh 0.3s |
+| Poster menu có 2 số điện thoại | Pixel hóa ô số điện thoại, giữ dòng "Liên hệ thông qua". Kiểm tra 12 khung hình video: video không hiện số điện thoại |
+| Mở lightbox thì Chrome đặt focus vào thẻ video dù đang ẩn, phím ← → không lật ảnh | Chỉ nhường phím ← → cho video khi video đang hiện; nếu focus rơi vào video ẩn thì chuyển về nút Đóng |
+| Chromium của Playwright không phát được H.264, server thử `python -m http.server` không hỗ trợ tua (HTTP Range) | Kiểm tra video bằng Edge; khi trích khung hình thì tải video thành blob trước. GitHub Pages hỗ trợ tua bình thường |
 | Hai phiên Claude cùng sửa một thư mục, dễ ghi đè lên nhau | Hai phiên nhắn nhau chia rõ file và hàm của mỗi bên. Mỗi bên chỉ commit phần của mình, kiểm tra chung trước khi commit |
 | Đổi ngôn ngữ xong trang nhảy lệch 130–400px so với chỗ đang đọc, vì chữ tiếng Anh dài ngắn khác tiếng Việt | Nhớ section đang đọc và khoảng cách tới mép trên của nó, thay vì nhớ số pixel. Sau khi sửa: lệch 0px |
 | Bản mẫu chưa có bản dịch, gọi file dịch sẽ báo lỗi 404 trong console | Bản mẫu không gọi file dịch: giao diện tiếng Anh, nội dung mẫu giữ tiếng Việt |
@@ -153,6 +158,8 @@
 **Kiểm tra hai ngôn ngữ (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 34/34 đạt: mặc định tiếng Việt; bấm EN thì URL có `?lang=en`, `<html lang="en">`, menu, tiêu đề, tab SWOT, chip lọc và dòng số báo đều tiếng Anh; quét toàn trang tiếng Anh không sót chữ Việt (trừ tên riêng); lọc theo thẻ đã dịch vẫn đúng; ảnh vẫn hiện; giữ đúng chỗ đang đọc; vào lại trang vẫn nhớ EN; bấm VI về tiếng Việt; bản mẫu tiếng Anh và chế độ giảm chuyển động chạy đúng; console sạch. Bộ kiểm tra chung 44/44 và bộ kiểm tra nút 14/14 vẫn đạt.
 
 **Kiểm tra nút (02/12/2026):** Playwright ở 375px và 1280px. Kết quả 14/14 đạt: khối trượt khớp mục đang chọn (lệch dưới 1px) ở menu, tab SWOT và chip lọc; menu đúng thứ tự; link GitHub đúng; nút "Chi tiết" nhích theo chuột; bật giảm chuyển động thì viền không quay, nút không nhích; console không lỗi. Bộ kiểm tra chung vẫn 44/44 đạt.
+
+**Kiểm tra video Canva (02/12/2026):** Edge ở 375px và 1280px, có và không có giảm chuyển động, cả bản VI và EN. Bộ mới 42/42 đạt: section Thiết kế hiện 2 mục; nút ▶ và nhãn đọc màn hình đúng; video không tải trước khi bấm; bấm thì phát (giảm chuyển động thì không tự phát); lật sang ảnh hoặc đóng hộp thì video dừng và gỡ nguồn; thẻ dự án lật ảnh → video; bản EN đúng chữ; console không lỗi. Chạy lại các bộ cũ: card stack 56/56, phong cách B 48/48, chung 44/44, nút 14/14, song ngữ 34/34.
 
 **Kiểm tra phong cách B (02/12/2026):** Playwright ở 375px và 1280px, có và không có giảm chuyển động. Bộ mới 48/48 đạt: chỉ còn tối đa 1 animation lặp (dải chữ chạy); câu định vị hiện đủ; dòng số báo và nhãn section đúng; serif nghiêng đúng 4 chỗ; viền sáng chạy đúng 1 vòng (tắt khi giảm chuyển động); đường kẻ chạy ra hết; không tràn ngang; console không lỗi. Chạy lại các bộ cũ: card stack 56/56, chung 44/44, nút 14/14.
 

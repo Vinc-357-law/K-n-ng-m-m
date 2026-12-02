@@ -186,6 +186,8 @@
   <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn" data-i18n-aria="lightbox.label">
     <figure class="lightbox__figure">
       <img class="lightbox__img" id="lightbox-img" alt="">
+      <!-- Mục có video: phát ở đây thay cho ảnh. Chỉ tải khi mở (preload none) -->
+      <video class="lightbox__img lightbox__video" id="lightbox-video" controls playsinline preload="none" hidden></video>
       <figcaption class="lightbox__caption">
         <span id="lightbox-caption"></span>
         <span class="lightbox__count" id="lightbox-count"></span>

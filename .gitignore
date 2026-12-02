@@ -1,10 +1,17 @@
 # Video tư liệu tham khảo, không đưa lên repo
 *.mp4
+# ...trừ video sản phẩm đặt trong assets/ (đã nén, dùng trên trang)
+!assets/**/*.mp4
 *.mov
 *.webm
 
 # Ảnh gốc người dùng gửi (đã xử lý vào assets/), không đưa lên repo
 *.jfif
+# Ảnh gốc thả ở thư mục gốc (có thể còn thông tin cá nhân chưa che); bản đã xử lý nằm trong assets/
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
 
 # File hệ điều hành
 .DS_Store

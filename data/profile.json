@@ -1,5 +1,5 @@
 {
-  "ten": "Hân",
+  "ten": "Gia Hân",
   "nganh": "Sinh viên năm 2 · Quản trị kinh doanh",
   "cau_dinh_vi": "Tôi mạnh ở việc làm sản phẩm với AI và hướng đến vị trí Business Analyst trong mảng kinh tế – AI.",
   "gioi_thieu": "Tôi là người hướng nội, không có tham vọng lớn, nhưng mong được cống hiến cho xã hội. Tôi muốn làm điều gì đó có ích cho cộng đồng, đặc biệt trong công nghệ, khoa học và kinh tế.\n\nNgoài giờ học, tôi thiết kế trên Canva, chụp ảnh đồ ăn, nghe nhạc và ngắm sao.",
@@ -30,7 +30,7 @@
       {
         "y": "Thiết kế trực quan bằng Canva",
         "bang_chung": "Banner cho lớp cấp 3 và quảng cáo đồ ăn cho lớp C3.",
-        "anh": ""
+        "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg"
       }
     ],
     "weaknesses": [
@@ -85,7 +85,10 @@
       "ten": "Thiết kế Canva",
       "mo_ta": "Banner cho lớp cấp 3 và quảng cáo đồ ăn cho lớp C3.",
       "link": "",
-      "anh": "",
+      "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg",
+      "bo_anh": [
+        { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Video quảng cáo đồ ăn cho lớp C3" }
+      ],
       "tags": ["Thiết kế"]
     },
     {
@@ -104,7 +107,8 @@
   ],
   "thiet_ke": [
     { "anh": "", "mo_ta": "Banner cho lớp cấp 3" },
-    { "anh": "", "mo_ta": "Quảng cáo đồ ăn cho lớp C3" }
+    { "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản in" },
+    { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản video" }
   ],
   "lien_he": {"email": "", "linkedin": "", "github": "https://github.com/Vinc-357-law", "formspree_endpoint": ""}
 }

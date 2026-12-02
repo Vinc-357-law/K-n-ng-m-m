@@ -73,6 +73,9 @@
     {
       "ten": "Canva designs",
       "mo_ta": "A banner for my high school class and a food ad for class C3.",
+      "bo_anh": [
+        { "mo_ta": "Food ad video for class C3" }
+      ],
       "tags": ["Design"]
     },
     {
@@ -89,6 +92,7 @@
   ],
   "thiet_ke": [
     { "mo_ta": "Banner for my high school class" },
-    { "mo_ta": "Food ad for class C3" }
+    { "mo_ta": "Food ad for class C3 · print" },
+    { "mo_ta": "Food ad for class C3 · video" }
   ]
 }

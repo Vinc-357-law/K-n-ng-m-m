@@ -1281,3 +1281,45 @@ main:focus { outline: none; }
   border-radius: var(--radius-pill);
   background: var(--accent);
 }
+
+/* ---------- Video sản phẩm: nút ▶ trên ảnh bìa, trình phát trong lightbox ---------- */
+.media-btn--video { cursor: pointer; }
+.media-btn__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(245, 235, 221, .5);
+  border-radius: 50%;
+  background: rgba(26, 11, 14, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast);
+  pointer-events: none;
+}
+.media-btn__play::before {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #F5EBDD;
+  transform: translate(-40%, -50%);
+}
+.media-btn--video:hover .media-btn__play,
+.media-btn--video:focus-visible .media-btn__play {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Co theo tỉ lệ video (lấy từ ảnh bìa khi chưa tải video), không thừa dải đen */
+.lightbox__video {
+  width: auto;
+  height: auto;
+  min-width: min(280px, 100%);
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+}
