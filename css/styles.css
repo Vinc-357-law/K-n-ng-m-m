@@ -914,7 +914,7 @@ main:focus { outline: none; }
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.card__body { padding: 20px; }
+.card__body { padding: 20px; flex: 1 1 auto; display: flex; flex-direction: column; }
 .card h3 { font-size: 1.1rem; font-weight: 600; }
 .card p { color: var(--muted); margin-top: 8px; }
 
@@ -1084,37 +1084,265 @@ main:focus { outline: none; }
   background: var(--surface);
 }
 
-/* ---------- 11. Dự án: bộ lọc và lưới thẻ ---------- */
-.filters { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.chip {
+/* ---------- 11. Dự án: bài đăng kiểu Instagram ----------
+   Khung bài trắng bên trái (avatar, ảnh vuông, hàng biểu tượng), ô nội dung trắng bên phải.
+   Hai khối luôn trắng ở cả giao diện sáng lẫn tối, nên dùng bộ màu riêng --ig-*.
+   Điện thoại: khung ảnh trên, ô chữ dưới, mũi tên đè hai bên mép ảnh. Từ 900px: hai cột, mũi tên ra ngoài. */
+.ig {
+  --ig-bg: #FFFFFF;
+  --ig-text: #262626;
+  --ig-muted: #737373;
+  --ig-line: #EAE3DF;
+  --ig-accent: #9F1D35;
+  --ig-head: 58px;   /* cao phần đầu khung bài: dùng để đặt mũi tên giữa ảnh trên điện thoại */
+  --ig-inset: 14px;  /* lề trắng hai bên ảnh, giống khung mẫu */
   position: relative;
-  z-index: 1;
-  min-height: 38px;
-  padding: 6px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted);
-  font-size: .875rem;
-  font-weight: 500;
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  max-width: 460px;
+  margin-inline: auto;
+  color: var(--ig-text);
+}
+.ig :focus-visible { outline-color: var(--ig-accent); }
+.ig__arrow:focus-visible { outline-color: var(--accent); }
+
+.ig__post,
+.ig__info {
+  min-width: 0;
+  border-radius: 22px;
+  background: var(--ig-bg);
+  box-shadow: 0 30px 60px -32px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .05);
+}
+.ig__post { overflow: hidden; }
+
+.ig__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--ig-head);
+  padding: 0 16px;
+}
+/* Avatar có viền gradient như vòng tin Instagram, màu theo bảng màu trang */
+.ig__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #F0A6A0, #9F1D35, #E9C46A, #F0A6A0);
+}
+.ig__avatar > * {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ig-bg);
+  border-radius: 50%;
+  object-fit: cover;
+  background: #F4EBE1;
+  color: var(--ig-accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .95rem;
+}
+.ig__user { font-size: .9rem; font-weight: 600; }
+.ig__more { margin-left: auto; font-size: .55rem; letter-spacing: .12em; }
+
+/* Ảnh vuông có lề trắng hai bên; mỗi dự án (.ig__slide) và mỗi ảnh trong dự án (.ig__photo) chồng lên nhau */
+.ig__media {
+  position: relative;
+  aspect-ratio: 1;
+  margin-inline: var(--ig-inset);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  touch-action: pan-y;  /* vuốt ngang để JS lật ảnh, vuốt dọc vẫn cuộn trang */
+}
+.ig__slide,
+.ig__photo { position: absolute; inset: 0; }
+.ig__photo .media-btn { height: 100%; background: #111; }
+.ig__photo .media-btn img { height: 100%; aspect-ratio: auto; }
+.ig .media-btn__count { display: none; }  /* đã có chấm chỉ số bên dưới */
+.ig__photo.card__cover { height: auto; border: 0; }
+
+.ig__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 4px;
+}
+.ig__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ig-text);
+}
+.ig__icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ig__like { cursor: pointer; transition: color var(--dur-fast); }
+.ig__like:hover { color: var(--ig-muted); }
+.ig__like[aria-pressed="true"] { color: #ED4956; }
+.ig__like[aria-pressed="true"] svg { fill: currentColor; }
+.ig__save { margin-left: auto; }
+
+/* Chấm chỉ số ảnh: nằm giữa hàng biểu tượng như Instagram */
+.ig__dots {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 4px);
+  display: flex;
+  transform: translate(-50%, -50%);
+}
+.ig__dot {
+  width: 14px;
+  height: 14px;
+  padding: 4px;  /* chấm 6px, vùng bấm 14px */
+  border: 0;
+  border-radius: 50%;
+  background: #C7C7C7;
+  background-clip: content-box;
   cursor: pointer;
-  transition: color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast), scale var(--dur-fast) var(--ease);
 }
-.chip:hover { color: var(--text); border-color: var(--accent); }
-.chip:active { transform: scale(.95); }
-.chip[aria-pressed="true"] { border-color: transparent; color: var(--on-accent); }
+.ig__dot:hover { background-color: #9B9B9B; }
+.ig__dot[aria-current="true"] { background-color: var(--ig-accent); scale: 1.15; }
 
-/* Viên màu trượt theo chip đang chọn */
-.filters__indicator {
-  z-index: 0;
+/* Chú thích ảnh đang xem: giữ chỗ 2 dòng để khung không nhảy khi đổi ảnh */
+.ig__caption {
+  display: -webkit-box;
+  min-height: calc(2 * 1.45em + 18px);
+  padding: 4px 16px 14px;
+  overflow: hidden;
+  color: var(--ig-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Ô nội dung trắng */
+.ig__info {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 18px;
+}
+/* Các ô chữ chồng cùng một ô lưới: khung cao bằng ô dài nhất nên không nhảy khi chuyển dự án */
+.ig__panels { flex: 1 1 auto; display: grid; }
+.ig__panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .2s, visibility 0s linear .2s;
+}
+.ig__panel.is-active { visibility: visible; opacity: 1; transition: none; }
+.ig__kicker {
+  color: var(--ig-accent);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.ig__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ig__desc { margin-top: 12px; color: #4A4A4A; line-height: 1.65; }
+.ig__tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; }
+.ig__tags li { color: var(--ig-accent); font-size: .9rem; font-weight: 500; }
+.ig__link { color: var(--ig-accent); }
+
+/* Vạch tiến độ: mỗi dự án một vạch, bấm để nhảy tới */
+.ig__foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ig-line); }
+.ig__steps { display: flex; gap: 6px; }
+.ig__step {
+  flex: 1 1 0;
+  height: 16px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ig__step::before {
+  content: "";
+  display: block;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  box-shadow: 0 8px 20px -10px var(--accent);
+  background: var(--ig-line);
+  transition: background-color var(--dur-fast);
+}
+.ig__step:hover::before { background: #CDBDB7; }
+.ig__step[aria-current="true"]::before { background: var(--ig-accent); }
+
+/* Mũi tên tròn trắng. Điện thoại: đè hai bên mép ảnh, canh giữa ảnh theo chiều dọc */
+.ig__arrow {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--ig-head) + 50cqi - var(--ig-inset));
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #262626;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: scale var(--dur-fast) var(--ease), background-color var(--dur-fast);
+}
+.ig__arrow--prev { left: calc(var(--ig-inset) + 8px); }
+.ig__arrow--next { right: calc(var(--ig-inset) + 8px); }
+.ig__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ig__arrow:hover { scale: 1.08; }
+.ig__arrow:active { scale: .94; }
+
+@media (min-width: 900px) {
+  .ig {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1060px;
+    padding-inline: 64px;  /* chỗ cho mũi tên bên ngoài */
+  }
+  .ig__info { padding: 32px 32px 22px; }
+  .ig__arrow { top: 50%; width: 46px; height: 46px; }
+  .ig__arrow--prev { left: 0; }
+  .ig__arrow--next { right: 0; }
 }
 
-.cards { display: grid; gap: 20px; align-items: stretch; }
-
-/* Bìa chữ cho dự án chưa có ảnh: cùng chiều cao với khung ảnh bìa (.media-btn--fit) để lưới đều */
+/* Bìa chữ cho dự án chưa có ảnh */
 .card__cover {
   position: relative;
   display: grid;
@@ -1143,11 +1371,6 @@ main:focus { outline: none; }
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.cards > li { display: flex; }
-.cards > li > .card { display: flex; flex-direction: column; width: 100%; transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast); }
-.cards > li > .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.cards > li.is-entering { animation: panelIn var(--dur-slow) var(--ease) both; }
-.card__body { flex: 1 1 auto; display: flex; flex-direction: column; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .tag {
@@ -1413,7 +1636,6 @@ main:focus { outline: none; }
   /* Thẻ có ảnh cao gấp đôi: cho chiếm 2 hàng để thẻ chữ xếp gọn ở cột bên cạnh, không để hố trống */
   .swot__grid > .card:has(> .media-btn) { grid-row: span 2; }
   .swot__grid:has(> .card > .media-btn) { grid-template-rows: auto 1fr; }  /* phần cao thừa dồn xuống hàng 2 */
-  .cards { grid-template-columns: repeat(2, 1fr); }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .contact-form { padding: 32px; }
   .lightbox { padding: 56px 72px 28px; }
@@ -1422,7 +1644,6 @@ main:focus { outline: none; }
 @media (min-width: 1024px) {
   .section { padding: 112px 0; }
   .goals { grid-template-columns: repeat(2, 1fr); gap: 56px; }
-  .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .gallery { grid-template-columns: repeat(4, 1fr); }
   .swot__tab { padding: 16px 18px; }
   .swot__letter { width: 46px; height: 46px; font-size: 1.1rem; }
@@ -1609,17 +1830,16 @@ main:focus { outline: none; }
       animation-range: cover 4px cover 20px;
     }
 
-    /* 6. Thẻ dự án và ô Thiết kế: nổi lên so le theo cột (--lag) */
-    .cards > li,
+    /* 6. Ô Thiết kế: nổi lên so le theo cột (--lag) */
     .gallery > li {
       animation: sd-card linear both;
       animation-timeline: view();
       animation-range: cover var(--lag, 0vh) cover calc(32vh + var(--lag, 0vh));
     }
-    /* Lúc đổi bộ lọc, .cards > li.is-entering (độ ưu tiên cao hơn) vẫn chạy panelIn theo thời gian như cũ */
 
     /* Ảnh nền mờ trong khung trôi ngược chiều cuộn (ảnh chính đứng yên, sản phẩm vẫn hiện trọn) */
     .card,
+    .ig__media,
     .gallery > li { view-timeline: --media block; }
     .media-btn__bg {
       animation: sd-drift linear both;
@@ -1632,14 +1852,10 @@ main:focus { outline: none; }
   }
 
   @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
-    .cards > li:nth-child(2n),
     .gallery > li:nth-child(3n + 2) { --lag: 4vh; }
     .gallery > li:nth-child(3n) { --lag: 8vh; }
   }
   @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .cards > li:nth-child(n) { --lag: 0vh; }
-    .cards > li:nth-child(3n + 2) { --lag: 4vh; }
-    .cards > li:nth-child(3n) { --lag: 8vh; }
     .gallery > li:nth-child(n) { --lag: 0vh; }
     .gallery > li:nth-child(4n + 2) { --lag: 3vh; }
     .gallery > li:nth-child(4n + 3) { --lag: 6vh; }

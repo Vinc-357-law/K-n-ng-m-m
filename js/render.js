@@ -345,56 +345,128 @@ function renderGoals(d) {
   ));
 }
 
+/** Biểu tượng nét mảnh kiểu Instagram (SVG 24×24, màu theo chữ). Khác bộ ICONS tô đặc của phần Liên hệ. */
+const IG_ICONS = {
+  heart: 'M12 20.3s-7.6-4.6-9.4-9.3C1.3 7.6 3.5 4.3 7 4.3c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.5 0 5.7 3.3 4.4 6.7-1.8 4.7-9.4 9.3-9.4 9.3z',
+  comment: 'M20.7 16.4a9 9 0 1 0-3.3 3.3L21.5 21z',
+  send: 'M21.5 2.5 2.5 9.3l7.3 3.4 3.4 7.3zM21.5 2.5 9.8 12.7',
+  bookmark: 'M19 21l-7-5.6L5 21V3h14z',
+  prev: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
+};
+function igIcon(name) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', IG_ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+/** Số hai chữ số: 1 → "01". */
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/**
+ * Dự án dạng bài đăng Instagram: khung bài (avatar, ảnh, hàng biểu tượng) bên trái,
+ * ô nội dung trắng bên phải, mũi tên hai bên để chuyển dự án.
+ * Mỗi dự án là một .ig__slide (ảnh) và một .ig__panel (chữ) cùng chỉ số; interactions.js bật/tắt và tạo hiệu ứng.
+ */
 function renderProjects(d) {
   const projects = list(d.du_an);
   if (!projects.length) return hideSection('du-an');
 
-  const allTags = [];
-  const listEl = $('#project-list');
+  const root = $('#project-ig');
+  const n = projects.length;
+  const owner = str(d.ten);
+  const avatarSrc = list(d.anh_ve_toi).map((x) => photo(x).src).find(Boolean) || '';
+  const avatar = () => el('span', { class: 'ig__avatar', 'aria-hidden': 'true' },
+    avatarSrc
+      ? el('img', { src: avatarSrc, alt: '', loading: 'lazy', decoding: 'async' })
+      : el('span', { text: owner ? [...owner][0] : '✦' }));
 
-  projects.forEach((p) => {
+  const slides = [];
+  const panels = [];
+  const steps = [];
+
+  projects.forEach((p, i) => {
     const ten = str(p.ten);
     const tags = list(p.tags).map(str);
-    tags.forEach((tag) => { if (!allTags.includes(tag)) allTags.push(tag); });
-
     const link = safeUrl(p.link);
+    const label = t('projects.counter', { i: i + 1, n });
+    const hidden = i > 0;
+
     // Ảnh bìa + bộ ảnh thêm (bo_anh). Bìa trống thì lấy ảnh đầu của bộ làm bìa.
-    const set = [p.anh, ...list(p.bo_anh)].map((x, i) => photo(x, i === 0 ? ten : '')).filter((x) => x.src);
-    const cover = set[0];
-    listEl.append(el('li', { dataset: { tags: JSON.stringify(tags) } },
-      el('article', { class: 'card' },
-        cover
-          ? mediaButton(cover.src, cover.caption, 'du-an', set, cover.video, true)
-          // Chưa có ảnh: bìa chữ kiểu tạp chí để lưới thẻ đều nhau
-          : el('div', { class: 'card__cover', 'aria-hidden': 'true' },
-            el('span', { class: 'card__cover-mark', text: ten ? [...ten][0] : '✦' }),
-            tags[0] && el('span', { class: 'card__cover-tag', text: tags[0] })),
-        el('div', { class: 'card__body' },
-          ten && el('h3', { text: ten }),
-          str(p.mo_ta) && el('p', { text: str(p.mo_ta) }),
-          tags.length > 0 && el('ul', { class: 'tags', 'aria-label': t('projects.tags') },
-            tags.map((tag) => el('li', { class: 'tag', text: tag }))),
-          link && el('a', {
-            class: 'card__link',
-            href: link,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            'aria-label': ten ? t('projects.viewNamed', { name: ten }) : t('projects.viewPlain'),
-          }, t('projects.view'), el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
-        ),
-      ),
+    const set = [p.anh, ...list(p.bo_anh)].map((x, j) => photo(x, j === 0 ? ten : '')).filter((x) => x.src);
+    const media = set.length
+      ? set.map((ph, j) => {
+        const btn = mediaButton(ph.src, ph.caption, 'du-an', set, ph.video, true);
+        if (btn && set.length > 1) btn.dataset.start = String(j); // lightbox mở đúng ảnh đang xem
+        return el('div', { class: 'ig__photo', hidden: j > 0 }, btn);
+      })
+      // Chưa có ảnh: bìa chữ kiểu tạp chí
+      : [el('div', { class: 'ig__photo card__cover', 'aria-hidden': 'true' },
+        el('span', { class: 'card__cover-mark', text: ten ? [...ten][0] : '✦' }),
+        tags[0] && el('span', { class: 'card__cover-tag', text: tags[0] }))];
+
+    slides.push(el('div', {
+      class: 'ig__slide', role: 'group', 'aria-roledescription': t('projects.slide'), 'aria-label': ten ? `${label}: ${ten}` : label, hidden,
+    }, media));
+
+    panels.push(el('div', { class: `ig__panel${hidden ? '' : ' is-active'}`, inert: hidden },
+      el('p', { class: 'ig__kicker', text: `${t('projects.kicker')} ${pad2(i + 1)} / ${pad2(n)}` }),
+      ten && el('h3', { class: 'ig__title', text: ten }),
+      str(p.mo_ta) && el('p', { class: 'ig__desc', text: str(p.mo_ta) }),
+      tags.length > 0 && el('ul', { class: 'ig__tags', 'aria-label': t('projects.tags') },
+        // Hashtag kiểu Instagram: bỏ khoảng trắng, viết hoa đầu mỗi chữ cho dễ đọc ("Sự kiện" → #SựKiện)
+        tags.map((tag) => el('li', { text: `#${tag.split(/\s+/).map((w) => w.charAt(0).toLocaleUpperCase() + w.slice(1)).join('')}` }))),
+      link && el('a', {
+        class: 'card__link ig__link',
+        href: link,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': ten ? t('projects.viewNamed', { name: ten }) : t('projects.viewPlain'),
+      }, t('projects.view'), el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
     ));
+
+    steps.push(el('button', {
+      type: 'button', class: 'ig__step', 'aria-current': hidden ? null : 'true',
+      'aria-label': t('projects.goto', { i: i + 1, name: ten || label }),
+    }));
   });
 
-  const filters = $('#project-filters');
-  if (allTags.length < 2) {
-    filters.hidden = true; // một thẻ hoặc không thẻ thì lọc không có ý nghĩa
-    return;
-  }
-  filters.append(
-    el('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', dataset: { filter: '*' }, text: t('projects.all') }),
-    ...allTags.map((tag) => el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', dataset: { filter: tag }, text: tag })),
+  const many = n > 1;
+  const arrow = (dir) => many && el('button', {
+    type: 'button', class: `ig__arrow ig__arrow--${dir}`, dataset: { ig: dir }, 'aria-label': t(`projects.${dir}`),
+  }, igIcon(dir));
+
+  root.setAttribute('role', 'region');
+  root.setAttribute('aria-roledescription', t('projects.carousel'));
+  root.setAttribute('aria-label', t('projects.title'));
+  root.append(
+    arrow('prev'),
+    el('article', { class: 'ig__post' },
+      el('header', { class: 'ig__head' },
+        avatar(),
+        el('span', { class: 'ig__user', text: owner || t('projects.title') }),
+        el('span', { class: 'ig__more', 'aria-hidden': 'true', text: '•••' })),
+      el('div', { class: 'ig__media' }, slides),
+      el('div', { class: 'ig__actions' },
+        el('button', { type: 'button', class: 'ig__icon ig__like', 'aria-pressed': 'false', 'aria-label': t('projects.like') }, igIcon('heart')),
+        el('span', { class: 'ig__icon' }, igIcon('comment')),
+        el('span', { class: 'ig__icon' }, igIcon('send')),
+        el('div', { class: 'ig__dots', 'aria-label': t('projects.photos') }),
+        el('span', { class: 'ig__icon ig__save' }, igIcon('bookmark'))),
+      el('p', { class: 'ig__caption' })),
+    el('div', { class: 'ig__info' },
+      el('div', { class: 'ig__panels' }, panels),
+      many && el('div', { class: 'ig__foot' },
+        el('div', { class: 'ig__steps', role: 'group', 'aria-label': t('projects.title') }, steps))),
+    arrow('next'),
   );
+  root.hidden = false;
 }
 
 function renderDesigns(d) {

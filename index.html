@@ -136,9 +136,10 @@
           <span class="section__index"></span>
           <h2 id="h-du-an" data-i18n="projects.title">Dự án &amp; thành tích</h2>
         </header>
-        <div class="filters reveal" id="project-filters" role="group" aria-label="Lọc dự án theo thẻ" data-i18n-aria="projects.filterLabel"></div>
+        <!-- Bài đăng kiểu Instagram: khung ảnh bên trái, ô nội dung trắng bên phải, mũi tên chuyển dự án.
+             render.js dựng nội dung, interactions.js (initProjectPosts) lo chuyển bài. -->
+        <div class="ig reveal" id="project-ig" hidden></div>
         <p class="visually-hidden" id="project-status" aria-live="polite"></p>
-        <ul class="cards" id="project-list"></ul>
       </div>
     </section>
 

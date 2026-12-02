@@ -67,6 +67,7 @@
 | 02/12/2026 | Dọn file thừa: gỡ bản mẫu `?data=mau` | Xoá `data/profile.mau.json`, 10 ảnh SVG trong `assets/mau/`, 3 file `.gitkeep` ở thư mục đã có ảnh. Gỡ code đi kèm: logic chọn bản mẫu và nhãn "Đang xem dữ liệu mẫu" (`main.js`), link "Mở bản mẫu" khi hồ sơ trống (`render.js`), 3 chuỗi dịch × 2 ngôn ngữ (`i18n.js`), khối `.demo-badge` (`styles.css`), dòng `assets/mau/` trong `assets/README.md`. Ảnh/video gốc ở máy (đã nằm trong `.gitignore`) giữ nguyên theo ý chủ trang |
 | 02/12/2026 | Chuyển hiệu ứng cuộn sang Scroll-driven Animation (phương án B) | CSS `animation-timeline: scroll()` / `view()`: chuyển động chạy theo thanh cuộn, cuộn ngược thì lùi. Gồm thanh tiến độ, hero parallax, gạch tiêu đề, khối nội dung, timeline Mục tiêu, thẻ dự án và ô Thiết kế so le, nền ảnh trôi. Đĩa than giữ nguyên. Xem mục 4 và 5 |
 | 02/12/2026 | Bổ sung thách thức cá nhân của chủ trang, xếp đúng ô SWOT (phương án A) | Chủ trang nêu 4 điều: cạnh tranh khi đi làm, giao tiếp, chuyên môn, ngoại ngữ. "Cạnh tranh" là yếu tố bên ngoài nên vào Thách thức, gộp với ý cũ "nhiều người cũng biết dùng AI" và đặt đầu danh sách. Ba ý còn lại là kỹ năng của bản thân (yếu tố bên trong) nên vào Điểm yếu: giao tiếp đã có sẵn, thêm "Kỹ năng chuyên môn cho công việc BA còn mỏng" và "Ngoại ngữ chưa đủ để dùng khi đi làm", kèm cách cải thiện. Cả VI và EN |
+| 02/12/2026 | "Dự án & thành tích" thành bài đăng kiểu Instagram | Thay lưới thẻ và bộ lọc. Khung bài trắng bên trái (avatar, ảnh vuông, ♡ 💬 ➤ ⊡, chấm chỉ số ảnh), ô nội dung trắng bên phải (số dự án, tên, mô tả, hashtag, link, vạch tiến độ). Mũi tên ‹ › chuyển dự án. Khung vẽ bằng CSS, không dùng ảnh khung mẫu (ảnh mẫu có nền ô caro in sẵn). Xem mục 4 và 5 |
 
 ## 4. Quyết định thiết kế
 
@@ -102,7 +103,8 @@
   - **Mốc chạy:** đo bằng vh từ lúc mép trên phần tử chạm đáy màn hình (`animation-range: cover 0% cover 30vh`), không đo bằng % chiều cao phần tử. Nhờ vậy khối cao như SWOT cũng rõ hẳn khi mép trên còn ở 2/3 dưới màn hình, chứ không mờ suốt lúc đang đọc. Khối cuối trang (Liên hệ) vẫn chạy hết khi cuộn chạm đáy, đã đo ở 375, 1280, 1700px.
   - **Timeline Mục tiêu:** thu "màn hình" của timeline về một dải mỏng ở 58–60% chiều cao (`view-timeline-inset: 58% 40%`), nên đường màu luôn đổ tới ngang tầm mắt, chấm mốc sáng đúng lúc đường màu chạm tới.
   - **Ảnh trong thẻ:** `.card` và nút ảnh có `overflow: hidden`, tức là "khung cuộn" riêng, nên `view()` ẩn danh sẽ bám nhầm vào khung đó. Ảnh nền mờ dùng timeline có tên `--media` khai báo trên chính thẻ. Chỉ nền mờ trôi ±4% (nền phóng 1.2 lần nên dư 10%, không lộ mép nhòe); ảnh chính đứng yên nên sản phẩm vẫn hiện trọn.
-  - **Tương thích:** bọc trong `@supports (animation-timeline: view())`. Chrome/Edge 115+, Safari 26+ chạy bản mới; Firefox giữ nguyên hiệu ứng IntersectionObserver cũ. Bộ lọc dự án vẫn dùng hiệu ứng `panelIn` theo thời gian (class `is-entering` có độ ưu tiên cao hơn).
+  - **Tương thích:** bọc trong `@supports (animation-timeline: view())`. Chrome/Edge 115+, Safari 26+ chạy bản mới; Firefox giữ nguyên hiệu ứng IntersectionObserver cũ.
+- **Dự án dạng bài đăng Instagram:** chủ trang gửi khung bài Instagram và ảnh chụp màn hình bài Instagram trên máy tính (ảnh trái, ô chữ trắng phải). Khung vẽ lại bằng CSS vì ảnh mẫu là JPG có nền ô caro in sẵn, đặt lên trang sẽ lộ ô caro. Khung bài và ô chữ luôn **trắng** ở cả giao diện sáng lẫn tối, dùng bộ màu riêng `--ig-*` (chữ `#262626`, chữ phụ `#737373`, nhấn đỏ rượu `#9F1D35`). Avatar là ảnh đầu tiên của `anh_ve_toi`, viền gradient như vòng tin Instagram nhưng theo màu trang. Ảnh vuông có lề trắng hai bên như khung mẫu, hiện trọn (nền mờ lấp chỗ trống). Bỏ bộ lọc theo thẻ vì xem từng bài một thì lọc không cần nữa; thẻ thành hashtag (`Sự kiện` → `#SựKiện`). Dự án chưa có ảnh dùng bìa chữ cũ. Ô chữ của mọi dự án chồng cùng một ô lưới nên khung cao bằng ô dài nhất, không nhảy khi chuyển. Điện thoại: khung trên, ô chữ dưới, mũi tên đè hai bên mép ảnh (đặt giữa ảnh bằng đơn vị `cqi`). Từ 900px: hai cột 420px + phần còn lại, mũi tên ra ngoài.
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
 - **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
@@ -115,11 +117,11 @@
 | Tên bay tán loạn rồi ghép lại | Tách tên thành từng ký tự (giữ nguyên dấu tiếng Việt bằng `Intl.Segmenter`), mỗi ký tự bay từ vị trí ngẫu nhiên về chỗ |
 | Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện. Vệt sáng chạy quanh viền (`conic-gradient` theo `@property --angle`) chạy đúng 1 vòng khi phần mở đầu hero xong, rê chuột hoặc focus thì chạy lại (Web Animations API). Trên máy có chuột, nút nhích theo con trỏ tối đa 7px |
 | Nhịp mở đầu hero | Tên ghép lại → câu định vị hiện dần → viền nút "Chi tiết" chạy một vòng. Ba bước nối tiếp, không chồng lên nhau |
-| Khối trượt | Menu, tab SWOT và chip lọc dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.3s. Tự đặt lại khi đổi kích thước màn hình |
+| Khối trượt | Menu, tab SWOT và nút VI / EN dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.3s. Tự đặt lại khi đổi kích thước màn hình |
 | Đường kẻ dưới tiêu đề | Kẻ mảnh màu nhấn nhạt dần, vẽ dài ra theo độ cuộn: bắt đầu khi tiêu đề vào gần đáy màn hình, vẽ xong khi tiêu đề lên tới khoảng giữa (scroll-driven) |
 | Hero lùi xa khi cuộn | Cuộn khỏi hero thì tên, câu định vị và nút trôi lên chậm hơn trang (parallax, tụt lại 26vh), thu nhỏ còn 90% và mờ hẳn khi hero đi qua 85% (scroll-driven) |
 | Khối nội dung hiện theo cuộn | Mọi khối `.reveal` trượt lên 32px và rõ dần đúng theo độ cuộn, xong trong 30vh đầu tiên kể từ lúc chạm đáy màn hình. Cuộn ngược thì lùi lại (scroll-driven) |
-| Thẻ dự án, ô Thiết kế so le | Mỗi thẻ nổi lên 56px, phóng từ 94%, cột sau chậm hơn cột trước 3–4vh nên hàng thẻ lên theo hình bậc thang. Ảnh nền mờ trong khung trôi ngược chiều cuộn, tạo chiều sâu (scroll-driven) |
+| Ô Thiết kế so le | Mỗi ô nổi lên 56px, phóng từ 94%, cột sau chậm hơn cột trước 3–4vh nên hàng ô lên theo hình bậc thang. Ảnh nền mờ trong khung (cả khung bài dự án) trôi ngược chiều cuộn, tạo chiều sâu (scroll-driven) |
 | Nút viền, nút liên hệ | Màu nhấn dâng từ dưới lên khi rê chuột |
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
@@ -130,7 +132,7 @@
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
 | Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục (48 giây một vòng), rê chuột vào thì dừng. Đây là animation lặp duy nhất còn lại trên trang |
 | Mục tiêu dạng timeline | Hai cột ngắn hạn và dài hạn. Đường dọc đổ màu từ trên xuống theo độ cuộn, tới mốc nào thì chấm mốc đó sáng lên và nảy nhẹ; cuộn ngược thì rút lại (scroll-driven) |
-| Lọc dự án | Chip lọc tự sinh từ các thẻ, đếm số dự án đang hiện cho trình đọc màn hình |
+| Dự án dạng bài Instagram | Mũi tên ‹ › (hoặc phím ← → khi đang ở trong khung, hoặc bấm vạch tiến độ) chuyển dự án, quay vòng từ cuối về đầu. Ảnh cũ trượt ra, ảnh mới trượt vào (0.52s); ô chữ cũ mờ đi, ô mới trượt nhẹ 28px và hiện dần. Chấm giữa hàng biểu tượng lật ảnh trong cùng dự án, chú thích ảnh hiện dưới hàng biểu tượng; quay lại dự án vẫn đúng ảnh đang xem. Điện thoại vuốt ảnh: lật hết ảnh trong bài rồi sang dự án kế, vừa vuốt thì không mở ảnh lớn. ♡ bấm thì đỏ và nảy (chỉ trang trí, không lưu). Bấm nhanh liên tục không kẹt bài. Trình đọc màn hình nghe "Dự án 2/5: tên". Giảm chuyển động: đổi bài ngay, không trượt |
 | Xem ảnh lớn | Bấm ảnh để phóng to, chuyển ảnh bằng ← →, Esc hoặc bấm nền để đóng, trả focus về ảnh vừa bấm |
 | Menu theo vị trí cuộn | Mục đang xem được tô màu. Thanh tiến độ cuộn ở trên cùng chạy bằng CSS `scroll(root)`, không cần JS nghe sự kiện cuộn (trình duyệt cũ vẫn dùng JS) |
 | Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu. Mặt trời xoay lặn xuống, mặt trăng mọc lên |
@@ -140,7 +142,7 @@
 | Đã bỏ theo phong cách B | 3 quả cầu trôi và vòng tròn xoay ở hero, con trỏ nhấp nháy, mũi tên nhún ở nút "Chi tiết", nút liên hệ lơ lửng |
 | Khung KUNST + đĩa than "Về tôi" (thay card stack từ 02/12) | Khi khối ảnh hiện 30% trong màn hình: 3 khung rơi vào chỗ (mờ → rõ, trồi lên 28px, mỗi khung trễ 80ms), đồng thời đĩa lăn từ ngoài mép trái màn hình vào (1.1s, quay theo chiều kim đồng hồ) cho tới khi tâm đĩa nằm đúng mép màn hình. Lăn xong thì đĩa tự quay 60°/s (6 giây một vòng). Khi cuộn: đĩa quay thêm 0.45°/px (xuống quay tới, lên quay lui), phần quay thêm nhả dần 12% mỗi khung hình nên chậm êm về tốc độ phát. Ra khỏi màn hình thì dừng vòng `requestAnimationFrame`. Rê chuột hoặc focus vào khung: khung lẻ dạt trái, khung chẵn dạt phải 18px, nhấc 6px, nghiêng còn 40%, phóng 4%, bóng đậm hơn và nổi lên trên. Rê vào khung giữa thì đĩa trượt ra thêm. Bấm khung mở ảnh lớn. Bật giảm chuyển động: hiện sẵn trạng thái cuối, đĩa không quay |
 | Card stack ảnh "Về tôi" (đã thay) | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
-| Bộ ảnh trong thẻ dự án | Thẻ có `bo_anh` hiện nhãn "N ảnh" ở góc ảnh bìa. Bấm vào thì lightbox lật trong đúng bộ ảnh đó |
+| Bộ ảnh trong bài dự án | Dự án có `bo_anh` hiện chấm chỉ số dưới ảnh. Bấm ảnh thì lightbox mở đúng ảnh đang xem và lật trong bộ ảnh đó |
 | Video trong lightbox | Ảnh bìa có nút ▶. Bấm thì lightbox phát video có tiếng và thanh điều khiển (bật giảm chuyển động thì không tự phát, người xem tự bấm ▶). Lật sang mục khác hoặc đóng hộp thì video dừng và gỡ nguồn, không còn tiếng chạy ngầm. Phím ← → trên video dùng để tua |
 
 **Kiểm tra (02/12/2026):** chạy `python -m http.server` và dùng Playwright mở trang ở 375px và 1280px với hồ sơ của Hân, hồ sơ mẫu, hồ sơ trống và JSON sai cú pháp. Kết quả 40/40 đạt:
@@ -163,6 +165,13 @@
 - đổi bộ lọc dự án rồi về "Tất cả": thẻ không bị kẹt mờ
 - không tràn ngang; console không lỗi
 - giảm chuyển động: mọi khối rõ sẵn, hero đứng yên, timeline tô sẵn
+
+**Kiểm tra bài đăng Instagram (02/12/2026):** Playwright + Edge ở 375 và 1280px, giao diện tối, sáng và bản tiếng Anh:
+
+- mũi tên tới, lui và quay vòng (1 → 5) đổi đúng ảnh và chữ; luôn chỉ còn 1 bài và 1 ô chữ hiện sau khi chuyển, kể cả bấm liền 5 lần
+- chấm thứ 3 ở dự án Nhiếp ảnh: hiện đúng ảnh và chú thích, bấm ảnh thì lightbox mở ở "3 / 5"
+- phím → khi đang ở trong khung, ♡ bật/tắt, vuốt trái/phải (lật ảnh trong bài rồi mới sang dự án, quay lại vẫn đúng ảnh), vuốt xong không mở lightbox
+- giảm chuyển động: đổi bài ngay; không tràn ngang; không có chữ `undefined`/`null`; console không lỗi
 
 ## 6. Việc còn lại
 

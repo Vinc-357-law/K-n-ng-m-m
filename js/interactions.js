@@ -1,5 +1,5 @@
 // interactions.js: các tương tác của trang.
-// Tab SWOT, lọc dự án, chữ bay và câu hiện dần ở hero, hiện dần khi cuộn,
+// Tab SWOT, bài đăng dự án, chữ bay và câu hiện dần ở hero, hiện dần khi cuộn,
 // menu theo vị trí cuộn, đổi sáng/tối, xem ảnh lớn, gửi form.
 
 import { t, getLang, switchLang } from './i18n.js';
@@ -271,45 +271,189 @@ function initSwotTabs() {
 }
 
 /* =========================================================
-   5. Lọc dự án theo thẻ
+   5. Dự án dạng bài đăng Instagram
+   Mũi tên ‹ › (hoặc phím ← → khi đang ở trong khung, vạch tiến độ dưới ô chữ) chuyển dự án:
+   ảnh trượt ngang, ô chữ bên phải mờ ra rồi hiện lại. Chấm giữa hàng biểu tượng chuyển ảnh
+   trong cùng dự án. Trên điện thoại vuốt ảnh: hết ảnh trong bài thì sang dự án kế.
    ========================================================= */
-function initProjectFilters() {
-  const bar = document.getElementById('project-filters');
-  const items = [...document.querySelectorAll('#project-list > li')];
+function initProjectPosts() {
+  const root = document.getElementById('project-ig');
+  if (!root || root.hidden) return;
+  const slides = [...root.querySelectorAll('.ig__slide')];
+  const panels = [...root.querySelectorAll('.ig__panel')];
+  const steps = [...root.querySelectorAll('.ig__step')];
+  const media = root.querySelector('.ig__media');
+  const dotsBox = root.querySelector('.ig__dots');
+  const caption = root.querySelector('.ig__caption');
+  const like = root.querySelector('.ig__like');
   const status = document.getElementById('project-status');
-  if (!bar || bar.hidden || !items.length) return;
-  const placeIndicator = createIndicator(bar, 'filters__indicator',
-    () => bar.querySelector('.chip[aria-pressed="true"]'));
+  const n = slides.length;
+  if (!n) return;
 
-  bar.addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    const filter = chip.dataset.filter;
+  let current = 0;
+  const photoIdx = new Array(n).fill(0); // ảnh đang xem của từng dự án, quay lại bài vẫn đúng ảnh đó
+  const liked = new Set();
+  const photosOf = (i) => [...slides[i].querySelectorAll(':scope > .ig__photo')];
 
-    bar.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    placeIndicator();
+  slides[0].classList.add('is-current');
+  slides.forEach((_, i) => photosOf(i)[0]?.classList.add('is-current'));
 
-    let shown = 0;
-    items.forEach((li) => {
-      const tags = JSON.parse(li.dataset.tags || '[]');
-      const match = filter === '*' || tags.includes(filter);
-      if (match) {
-        shown += 1;
-        if (li.hidden) {
-          li.hidden = false;
-          li.classList.remove('is-entering');
-          void li.offsetWidth;
-          li.classList.add('is-entering');
-        }
-      } else {
-        li.hidden = true;
-      }
+  /**
+   * Trượt ngang: `out` ra một phía, `inn` vào từ phía kia (dir 1: sang phải/tới, -1: lui).
+   * `out` chỉ bị ẩn nếu lúc trượt xong nó không được chọn lại (bấm nhanh qua lại).
+   */
+  function swap(out, inn, dir) {
+    [out, inn].forEach((x) => x.getAnimations().forEach((a) => a.finish()));
+    inn.hidden = false;
+    if (prefersReduced()) { out.hidden = true; return; }
+    const opts = { duration: 520, easing: EASE };
+    inn.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: 'none' }], opts);
+    const anim = out.animate([{ transform: 'none' }, { transform: `translateX(${-dir * 100}%)` }], { ...opts, fill: 'forwards' });
+    anim.finished.then(() => {
+      if (!out.classList.contains('is-current')) out.hidden = true;
+      anim.cancel();
+    }).catch(() => { /* bị huỷ giữa chừng: không cần làm gì */ });
+  }
+
+  const titleOf = (i) => panels[i]?.querySelector('.ig__title')?.textContent || '';
+
+  /** Chú thích ảnh đang xem; bỏ qua nếu chỉ lặp lại tên dự án. */
+  function syncCaption() {
+    const btn = photosOf(current)[photoIdx[current]]?.querySelector('.media-btn');
+    const text = btn?.dataset.caption || '';
+    caption.textContent = text && text !== titleOf(current) ? text : '';
+  }
+
+  function syncDots() {
+    dotsBox.querySelectorAll('.ig__dot').forEach((b, j) => {
+      if (j === photoIdx[current]) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
     });
+  }
 
-    status.textContent = filter === '*'
-      ? t('projects.statusAll', { n: shown })
-      : t('projects.statusTag', { n: shown, tag: filter });
+  function buildDots() {
+    const count = photosOf(current).length;
+    dotsBox.replaceChildren(...(count > 1 ? Array.from({ length: count }, (_, j) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ig__dot';
+      b.dataset.photo = String(j);
+      b.setAttribute('aria-label', t('projects.photo', { i: j + 1, n: count }));
+      return b;
+    }) : []));
+    dotsBox.hidden = count < 2;
+    syncDots();
+  }
+
+  function showPhoto(j, dir) {
+    const photos = photosOf(current);
+    const k = photoIdx[current];
+    if (photos.length < 2 || j === k || j < 0 || j >= photos.length) return;
+    photoIdx[current] = j;
+    photos[k].classList.remove('is-current');
+    photos[j].classList.add('is-current');
+    swap(photos[k], photos[j], dir ?? (j > k ? 1 : -1));
+    syncDots();
+    syncCaption();
+  }
+
+  function goTo(target, dir) {
+    const next = ((target % n) + n) % n;
+    if (next === current) return;
+    const prev = current;
+    // Đang đứng trên phần sắp ẩn (nút ảnh, link): chuyển focus sang bài mới để không rơi về đầu trang
+    const focusWasInside = slides[prev].contains(document.activeElement) || panels[prev].contains(document.activeElement);
+    current = next;
+
+    slides[prev].classList.remove('is-current');
+    slides[next].classList.add('is-current');
+    swap(slides[prev], slides[next], dir);
+
+    panels[prev].classList.remove('is-active');
+    panels[prev].inert = true;
+    const panel = panels[next];
+    panel.classList.add('is-active');
+    panel.inert = false;
+    if (!prefersReduced()) {
+      panel.getAnimations().forEach((a) => a.cancel());
+      panel.animate(
+        [{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 460, delay: 90, easing: EASE, fill: 'backwards' },
+      );
+    }
+
+    steps.forEach((s, i) => {
+      if (i === next) s.setAttribute('aria-current', 'true');
+      else s.removeAttribute('aria-current');
+    });
+    like.setAttribute('aria-pressed', String(liked.has(next)));
+    buildDots();
+    syncCaption();
+    status.textContent = t('projects.status', { i: next + 1, n, name: titleOf(next) });
+
+    if (focusWasInside) {
+      (slides[next].querySelector('.ig__photo.is-current .media-btn') || root.querySelector('.ig__arrow--next'))?.focus({ preventScroll: true });
+    }
+  }
+
+  root.addEventListener('click', (e) => {
+    const arrow = e.target.closest('[data-ig]');
+    if (arrow) { goTo(current + (arrow.dataset.ig === 'next' ? 1 : -1), arrow.dataset.ig === 'next' ? 1 : -1); return; }
+    const step = e.target.closest('.ig__step');
+    if (step) { const i = steps.indexOf(step); goTo(i, i > current ? 1 : -1); return; }
+    const dot = e.target.closest('.ig__dot');
+    if (dot) { showPhoto(Number(dot.dataset.photo)); return; }
+    if (e.target.closest('.ig__like')) {
+      const on = !liked.has(current);
+      if (on) liked.add(current); else liked.delete(current);
+      like.setAttribute('aria-pressed', String(on));
+      if (on && !prefersReduced()) {
+        like.animate([{ scale: 1 }, { scale: 1.35 }, { scale: .92 }, { scale: 1 }], { duration: 450, easing: 'ease-out' });
+      }
+    }
   });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.target.matches('input, textarea, video')) return;
+    e.preventDefault();
+    const dir = e.key === 'ArrowRight' ? 1 : -1;
+    goTo(current + dir, dir);
+  });
+
+  // Vuốt trên màn hình cảm ứng: lật ảnh trong bài trước, hết ảnh thì sang dự án kế bên
+  let sx = null;
+  let sy = 0;
+  let swiped = false;
+  media.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    sx = e.clientX;
+    sy = e.clientY;
+    swiped = false;
+  });
+  media.addEventListener('pointercancel', () => { sx = null; });
+  media.addEventListener('pointerup', (e) => {
+    if (sx == null) return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    swiped = true;
+    const dir = dx < 0 ? 1 : -1;
+    const k = photoIdx[current] + dir;
+    if (k >= 0 && k < photosOf(current).length) showPhoto(k, dir);
+    else if (n > 1) goTo(current + dir, dir);
+  });
+  // Vừa vuốt xong thì đừng mở ảnh lớn
+  media.addEventListener('click', (e) => {
+    if (!swiped) return;
+    swiped = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  buildDots();
+  syncCaption();
 }
 
 /* =========================================================
@@ -518,6 +662,8 @@ function initLightbox() {
     if (btn.dataset.set) {
       // Nút có bộ ảnh riêng (thẻ dự án nhiều ảnh): lật trong bộ đó
       try { items = JSON.parse(btn.dataset.set); } catch { items = []; }
+      // Bài dự án nhiều ảnh: mở đúng ảnh đang xem trong khung (data-start)
+      start = Math.min(Math.max(0, Number(btn.dataset.start) || 0), Math.max(0, items.length - 1));
     } else {
       // Chỉ lấy ảnh đang hiển thị trong cùng nhóm (bỏ thẻ bị lọc, tab đang ẩn)
       const group = btn.dataset.lightbox;
@@ -674,7 +820,7 @@ export function initInteractions({ quiet = false } = {}) {
   const taglineDone = revealTagline(Math.max(200, nameDone - 200));
   initGlow(taglineDone);
   initSwotTabs();
-  initProjectFilters();
+  initProjectPosts();
   initReveal();
   initScrollSpy();
   initKunst();
