@@ -948,6 +948,48 @@ main:focus { outline: none; }
   background: var(--accent);
 }
 
+/* Ô có nguồn: cả ô là link, mở trang nguồn. Chỉ gợi ý nhẹ khi rê chuột / focus. */
+.swot-list li.has-link {
+  padding: 0;
+  transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast);
+}
+.swot-list li.has-link::before { display: none; }
+.swot-link {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.swot-link::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  margin-top: .6em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.swot-link__text { flex: 1 1 auto; }
+.swot-link__arrow {
+  flex: 0 0 auto;
+  color: var(--accent);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease);
+}
+.swot-list li.has-link:hover,
+.swot-list li.has-link:focus-within {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.swot-list li.has-link:hover .swot-link__arrow,
+.swot-link:focus-visible .swot-link__arrow { opacity: 1; transform: none; }
+.swot-list li.has-link:active { transform: scale(.99); }
+
 /* Nút ảnh mở lightbox */
 .media-btn {
   display: block;

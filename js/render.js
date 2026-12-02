@@ -255,6 +255,27 @@ function swotWeakness(item) {
   );
 }
 
+/**
+ * Một ý trong Cơ hội / Thách thức. Nhận chuỗi, hoặc { y, link }:
+ * có link thì cả ô bấm được, mở trang nguồn trong tab mới (không hiện tên nguồn).
+ */
+function swotPoint(item) {
+  const text = typeof item === 'string' ? str(item) : str(item?.y);
+  const link = typeof item === 'object' ? safeUrl(item?.link) : '';
+  if (!link) return el('li', {}, el('span', { text }));
+  return el('li', { class: 'has-link' },
+    el('a', {
+      class: 'swot-link',
+      href: link,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      title: t('swot.sourceHint'),
+      'aria-label': t('swot.sourceLabel', { text }),
+    },
+    el('span', { class: 'swot-link__text', text }),
+    el('span', { class: 'swot-link__arrow', 'aria-hidden': 'true', text: '↗' })));
+}
+
 function renderSwot(d) {
   const swot = d.swot || {};
   const tabs = $('#swot-tabs');
@@ -286,7 +307,7 @@ function renderSwot(d) {
     let body;
     if (m.key === 'strengths') body = el('div', { class: 'swot__grid' }, items.map(swotStrength));
     else if (m.key === 'weaknesses') body = el('div', { class: 'swot__grid' }, items.map(swotWeakness));
-    else body = el('ul', { class: 'swot-list' }, items.map((t) => el('li', {}, el('span', { text: str(t) }))));
+    else body = el('ul', { class: 'swot-list' }, items.map(swotPoint));
 
     panels.append(el('div', {
       role: 'tabpanel',

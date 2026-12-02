@@ -63,6 +63,7 @@
 | 02/12/2026 | Đổi dòng chân trang thành "© 2026 · Le DG Han mèo méo meo mèo meo" | Thêm trường tùy chọn `chan_trang` trong `profile.json`. Có thì thay phần sau "© năm", trống thì quay về mặc định (tên · Làm bằng HTML…). Giống nhau ở bản VI và EN |
 | 02/12/2026 | Thêm sản phẩm Canva: banner "Happy International Men's Day" cho lớp 12A1 | Ảnh `assets/thiet-ke/banner-mens-day-12a1.jpg` 1600×960, 210 KB. Đứng đầu section Thiết kế (ảnh ngang nên chiếm 2 cột) và vào bộ ảnh thẻ "Thiết kế Canva", giờ là 4 ảnh. Lấp ô "banner cho lớp cấp 3" mà mô tả đã nhắc từ trước nhưng chưa có ảnh. Cả VI và EN |
 | 02/12/2026 | Thay banner Men's Day bằng bản đã sửa chính tả | Bản đầu ghi nhầm "Internaltional". Chủ trang sửa trong Canva và gửi lại, ảnh được thay ở cùng đường dẫn (1600×960, 194 KB) nên dữ liệu không đổi |
+| 02/12/2026 | Thêm 4 cơ hội và 4 thách thức về AI và kinh tế, lấy từ nguồn trên mạng | Cơ hội: kinh tế số Việt Nam 2025 (e-Conomy SEA), khoảng trống giữa "dùng AI" và "nhân rộng AI" (McKinsey 2025), thiếu nhân lực AI và dữ liệu, Luật Trí tuệ nhân tạo. Thách thức: người mới vào nghề bị ảnh hưởng trước (Stanford 2026), 40% việc làm chịu tác động của AI (IMF), kỹ năng con người lên giá (WEF 2025), Luật Bảo vệ dữ liệu cá nhân. Không ghi tên nguồn ra chữ: bấm vào ô là mở trang nguồn trong tab mới. Rê chuột thì ô sáng viền và hiện ↗. Bản EN ưu tiên nguồn tiếng Anh |
 
 ## 4. Quyết định thiết kế
 
@@ -85,7 +86,7 @@
 - **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
-- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Trường `chan_trang` (chuỗi) đặt dòng chữ ở chân trang. Hồ sơ không có các trường này vẫn chạy bình thường.
+- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Trường `chan_trang` (chuỗi) đặt dòng chữ ở chân trang. Mỗi ý trong Cơ hội và Thách thức nhận chuỗi hoặc `{ "y", "link" }`: có `link` thì cả ô bấm được, mở nguồn trong tab mới. Hồ sơ không có các trường này vẫn chạy bình thường.
 - **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận và số điện thoại trên poster menu được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên ở máy; `.gitignore` chặn mọi ảnh gốc thả ở thư mục gốc để bản chưa che không lên repo.
 - **Video sản phẩm:** đặt trong `assets/thiet-ke/`, MP4 H.264 (trình duyệt nào cũng phát được), khoảng 1.9 MB. Trong JSON, mục nào có `video` thì `anh` là ảnh bìa. Trang chỉ tải video khi người xem bấm (`preload="none"`), không tự phát lặp để giữ nhịp tĩnh của phong cách B.
 - **Ảnh hiện trọn trong thẻ:** trước đây mọi ảnh bị ép về khung 16:10 và cắt cho vừa (`object-fit: cover`), nên poster menu dọc chỉ còn một dải giữa, giấy chứng nhận mất mép. Thẻ SWOT và thẻ dự án giờ dùng kiểu `media-btn--fit`: khung cao `clamp(240px, 42vw, 320px)`, ảnh `contain` để thấy toàn bộ sản phẩm. Phía sau là bản sao của chính ảnh, làm mờ 22px và tối đi một chút, để ảnh dọc không bị hai dải trống (cùng file nên không tải thêm). Rê chuột không phóng ảnh chính nữa (sẽ cắt mép), chỉ nền mờ nhích nhẹ. Bìa chữ của dự án chưa có ảnh cao bằng khung này để lưới thẻ đều. Gallery Thiết kế và card stack "Về tôi" giữ nguyên.
@@ -112,6 +113,7 @@
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
 | Nhấn nút | Mọi nút lún nhẹ (thu nhỏ 3–5%) khi bấm |
+| Ô Cơ hội / Thách thức có nguồn | Cả ô là link mở trang nguồn trong tab mới. Không hiện tên nguồn. Rê chuột hoặc focus bằng bàn phím thì ô sáng viền, nhích lên và hiện ↗. Trình đọc màn hình đọc kèm "(mở nguồn trong tab mới)" |
 | Nút VI / EN | Ở thanh trên cùng, cạnh nút sáng/tối. Khối màu trượt sang ngôn ngữ vừa chọn rồi trang tải lại bằng ngôn ngữ đó, đúng chỗ đang đọc |
 | Câu định vị hiện dần | Từng chữ hiện mờ dần, nổi nhẹ lên, cả câu xong trong khoảng 1 giây (trước đây là gõ từng ký tự, mất khoảng 7 giây). Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |

@@ -50,6 +50,8 @@ const DICT = {
     'swot.opportunities': 'Cơ hội',
     'swot.threats': 'Thách thức',
     'swot.improve': 'Tôi đang làm gì để cải thiện',
+    'swot.sourceHint': 'Bấm để đọc nguồn',
+    'swot.sourceLabel': '{text} (mở nguồn trong tab mới)',
 
     'goals.title': 'Mục tiêu',
     'goals.short': 'Ngắn hạn',
@@ -157,6 +159,8 @@ const DICT = {
     'swot.opportunities': 'Opportunities',
     'swot.threats': 'Threats',
     'swot.improve': "What I'm doing about it",
+    'swot.sourceHint': 'Click to read the source',
+    'swot.sourceLabel': '{text} (opens the source in a new tab)',
 
     'goals.title': 'Where I want to go',
     'goals.short': 'Soon',

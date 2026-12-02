@@ -36,10 +36,35 @@
       }
     ],
     "opportunities": [
-      "Companies need people who get business and can actually use AI."
+      "Companies need people who get business and can actually use AI.",
+      {
+        "y": "Vietnam's digital economy is set to reach about $39 billion in 2025, up 17%, and Vietnamese people lead Southeast Asia in how ready they are to use AI.",
+        "link": "https://vir.com.vn/vietnams-digital-economy-to-touch-39-billion-in-2025-141430.html"
+      },
+      {
+        "y": "88% of companies already use AI somewhere, but only about a third have rolled it out across the whole company. Closing that gap takes people who know the business, which is what a BA does."
+      },
+      {
+        "y": "Vietnam is short of about 150,000 to 200,000 tech workers, mostly in AI and data."
+      },
+      {
+        "y": "Vietnam's AI Law took effect on 1 March 2026. Companies will need people who understand both the law and AI, and I've already built a model that looks up legal provisions at DSC."
+      }
     ],
     "threats": [
-      "Lots of people can use AI now, so I need real products to show what I can do."
+      "Lots of people can use AI now, so I need real products to show what I can do.",
+      {
+        "y": "Newcomers get hit first. In the US, 22- to 25-year-olds in jobs AI can easily do are 19% less employed than those in jobs AI touches less, mostly because companies are hiring fewer of them."
+      },
+      {
+        "y": "About 40% of jobs worldwide are exposed to AI, and AI could widen the gap between rich and poor."
+      },
+      {
+        "y": "AI and data are the fastest-growing skills, but what employers want most is still analytical thinking, flexibility and working well with people. That's the communication weakness I'm working on."
+      },
+      {
+        "y": "Building AI products means being careful with data: breaking Vietnam's personal data law can cost a company up to 5% of its revenue."
+      }
     ]
   },
   "muc_tieu": {
