@@ -50,6 +50,8 @@
 | 02/12/2026 | Làm bản hai ngôn ngữ Tiếng Việt và English, thêm nút VI / EN | Xem mục 4 và 5 |
 | 02/12/2026 | Thêm sản phẩm Canva "Bếp nhà Mr. Khánh": poster menu và video quảng cáo 25 giây | Section Thiết kế lần đầu hiện lên (bản in + bản video). Thẻ dự án "Thiết kế Canva" có ảnh bìa và bộ 2 mục (ảnh + video). Điểm mạnh Canva có ảnh minh chứng. Hai số điện thoại trên poster đã được che |
 | 02/12/2026 | Đổi tên hiển thị thành "Gia Hân" | Chủ trang tự sửa trong `profile.json` |
+| 02/12/2026 | Bỏ nhãn "BẰNG CHỨNG" ở thẻ Điểm mạnh, viết lại câu mô tả | Ảnh đi kèm là minh chứng; câu dưới tiêu đề kể tự nhiên. Sửa cả bản VI và EN |
+| 02/12/2026 | Ảnh trong thẻ SWOT và thẻ dự án hiện trọn, không cắt | Khung cao cố định 240–320px, ảnh `object-fit: contain`, phần trống hai bên lấp bằng chính ảnh làm mờ. Xem mục 4 |
 
 ## 4. Quyết định thiết kế
 
@@ -75,6 +77,7 @@
 - **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Hồ sơ không có các trường này vẫn chạy bình thường.
 - **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận và số điện thoại trên poster menu được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên ở máy; `.gitignore` chặn mọi ảnh gốc thả ở thư mục gốc để bản chưa che không lên repo.
 - **Video sản phẩm:** đặt trong `assets/thiet-ke/`, MP4 H.264 (trình duyệt nào cũng phát được), khoảng 1.9 MB. Trong JSON, mục nào có `video` thì `anh` là ảnh bìa. Trang chỉ tải video khi người xem bấm (`preload="none"`), không tự phát lặp để giữ nhịp tĩnh của phong cách B.
+- **Ảnh hiện trọn trong thẻ:** trước đây mọi ảnh bị ép về khung 16:10 và cắt cho vừa (`object-fit: cover`), nên poster menu dọc chỉ còn một dải giữa, giấy chứng nhận mất mép. Thẻ SWOT và thẻ dự án giờ dùng kiểu `media-btn--fit`: khung cao `clamp(240px, 42vw, 320px)`, ảnh `contain` để thấy toàn bộ sản phẩm. Phía sau là bản sao của chính ảnh, làm mờ 22px và tối đi một chút, để ảnh dọc không bị hai dải trống (cùng file nên không tải thêm). Rê chuột không phóng ảnh chính nữa (sẽ cắt mép), chỉ nền mờ nhích nhẹ. Bìa chữ của dự án chưa có ảnh cao bằng khung này để lưới thẻ đều. Gallery Thiết kế và card stack "Về tôi" giữ nguyên.
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
 - **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
@@ -146,7 +149,8 @@
 | Card stack: chú thích ảnh ở 1280px bị cắt "…" vì thẻ chỉ rộng khoảng 150px | Cho chú thích xuống tối đa 2 dòng, chừa thêm khoảng trống dưới hàng thẻ |
 | Ảnh mới ở định dạng `.jfif`, 1–2 MB mỗi ảnh | Chuyển sang `.jpg`, cạnh dài tối đa 1600px, mỗi ảnh 68–303 KB. Thêm `*.jfif` vào `.gitignore` để ảnh gốc không lên repo |
 | SWOT ở 1280px: thẻ có ảnh cao gấp đôi thẻ chữ, cột bên cạnh trống một khoảng lớn | Thẻ có ảnh chiếm 2 hàng lưới, phần cao thừa dồn xuống hàng 2 để hai thẻ chữ xếp sát nhau |
-| Dự án: thẻ chưa có ảnh thấp lùn, lưới thẻ lởm chởm | Thêm bìa chữ cùng tỉ lệ 16:10 với ảnh, các thẻ trong một hàng cao bằng nhau |
+| Dự án: thẻ chưa có ảnh thấp lùn, lưới thẻ lởm chởm | Thêm bìa chữ cùng tỉ lệ 16:10 với ảnh, các thẻ trong một hàng cao bằng nhau (sau này đổi sang cùng chiều cao với khung ảnh hiện trọn) |
+| Ảnh poster dọc và giấy chứng nhận bị phóng to, không thấy toàn sản phẩm | Khung 16:10 + `cover` cắt ảnh. Đổi sang khung cao cố định + `contain` + nền mờ từ chính ảnh. Đã chụp kiểm tra bằng Edge: poster menu hiện đủ từ tiêu đề tới chân, nhãn "N ảnh" vẫn nằm trên |
 | Sau khi đồng bộ thời lượng, khối trượt của menu chậm hơn (0.7s) và lệch 2.7px khi test đo | Khối trượt là phản hồi khi bấm nên dùng mức nhanh 0.3s |
 | Poster menu có 2 số điện thoại | Pixel hóa ô số điện thoại, giữ dòng "Liên hệ thông qua". Kiểm tra 12 khung hình video: video không hiện số điện thoại |
 | Mở lightbox thì Chrome đặt focus vào thẻ video dù đang ẩn, phím ← → không lật ảnh | Chỉ nhường phím ← → cho video khi video đang hiện; nếu focus rơi vào video ẩn thì chuyển về nút Đóng |

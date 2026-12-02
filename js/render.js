@@ -65,8 +65,10 @@ function hideSection(id) {
  * Nút ảnh bấm để phóng to. group: nhóm ảnh trong lightbox.
  * set (tùy chọn): bộ ảnh [{ src, caption, video? }] riêng của nút này, lightbox sẽ lật trong bộ đó.
  * video (tùy chọn): đường dẫn video; khi đó src là ảnh bìa, bấm vào thì lightbox phát video.
+ * fit: hiện trọn ảnh (không cắt) trong khung cố định, phần trống lấp bằng chính ảnh đó làm mờ.
+ * Dùng cho thẻ SWOT và thẻ dự án, nơi ảnh dọc/ngang lẫn lộn và cần thấy toàn bộ sản phẩm.
  */
-function mediaButton(src, caption, group, set = null, video = '') {
+function mediaButton(src, caption, group, set = null, video = '', fit = false) {
   const url = safeUrl(src);
   if (!url) return null;
   const videoUrl = safeUrl(video);
@@ -80,7 +82,7 @@ function mediaButton(src, caption, group, set = null, video = '') {
     'button',
     {
       type: 'button',
-      class: `media-btn${videoUrl ? ' media-btn--video' : ''}`,
+      class: `media-btn${videoUrl ? ' media-btn--video' : ''}${fit ? ' media-btn--fit' : ''}`,
       'aria-label': label,
       dataset: {
         lightbox: group, src: url, caption: caption || '',
@@ -89,6 +91,8 @@ function mediaButton(src, caption, group, set = null, video = '') {
       },
     },
     el('img', { src: url, alt: caption || '', loading: 'lazy', decoding: 'async' }),
+    // Cùng file ảnh nên trình duyệt không tải thêm; chỉ để trang trí nền
+    fit && el('img', { class: 'media-btn__bg', src: url, alt: '', 'aria-hidden': 'true', loading: 'lazy', decoding: 'async' }),
     videoUrl && el('span', { class: 'media-btn__play', 'aria-hidden': 'true' }),
     hasSet && el('span', { class: 'media-btn__count', 'aria-hidden': 'true', text: t('media.count', { n: set.length }) }),
   );
@@ -227,11 +231,10 @@ function swotStrength(item) {
   const y = str(item.y);
   const bc = str(item.bang_chung);
   return el('article', { class: 'card' },
-    mediaButton(item.anh, y || bc, 'swot', null, item.video),
+    mediaButton(item.anh, y || bc, 'swot', null, item.video, true),
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
-      bc && el('span', { class: 'swot-item__label', text: t('swot.evidence') }),
-      bc && el('p', { text: bc }),
+      bc && el('p', { text: bc }), // ảnh đi kèm đã là minh chứng, không cần nhãn riêng
     ),
   );
 }
@@ -240,7 +243,7 @@ function swotWeakness(item) {
   const y = str(item.y);
   const fix = str(item.cach_cai_thien);
   return el('article', { class: 'card' },
-    mediaButton(item.anh, fix || y, 'swot'), // ảnh tùy chọn: minh chứng cho việc đang cải thiện
+    mediaButton(item.anh, fix || y, 'swot', null, '', true), // ảnh tùy chọn: minh chứng cho việc đang cải thiện
     el('div', { class: 'card__body' },
       y && el('h3', { text: y }),
       fix && el('span', { class: 'swot-item__label', text: t('swot.improve') }),
@@ -337,7 +340,7 @@ function renderProjects(d) {
     listEl.append(el('li', { dataset: { tags: JSON.stringify(tags) } },
       el('article', { class: 'card' },
         cover
-          ? mediaButton(cover.src, cover.caption, 'du-an', set, cover.video)
+          ? mediaButton(cover.src, cover.caption, 'du-an', set, cover.video, true)
           // Chưa có ảnh: bìa chữ kiểu tạp chí để lưới thẻ đều nhau
           : el('div', { class: 'card__cover', 'aria-hidden': 'true' },
             el('span', { class: 'card__cover-mark', text: ten ? [...ten][0] : '✦' }),

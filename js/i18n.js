@@ -50,7 +50,6 @@ const DICT = {
     'swot.weaknesses': 'Điểm yếu',
     'swot.opportunities': 'Cơ hội',
     'swot.threats': 'Thách thức',
-    'swot.evidence': 'Bằng chứng',
     'swot.improve': 'Tôi đang làm gì để cải thiện',
 
     'goals.title': 'Mục tiêu',
@@ -159,7 +158,6 @@ const DICT = {
     'swot.weaknesses': 'Weaknesses',
     'swot.opportunities': 'Opportunities',
     'swot.threats': 'Threats',
-    'swot.evidence': 'Proof',
     'swot.improve': "What I'm doing about it",
 
     'goals.title': 'Where I want to go',

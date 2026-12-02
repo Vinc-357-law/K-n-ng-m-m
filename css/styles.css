@@ -798,6 +798,28 @@ main:focus { outline: none; }
 .media-btn:hover img { transform: scale(1.05); }
 .media-btn:focus-visible { outline-offset: -3px; }
 
+/* Thẻ SWOT và thẻ dự án: hiện trọn ảnh (giấy chứng nhận, menu dọc…) thay vì cắt cho vừa khung.
+   Khung cao cố định để lưới thẻ đều; phần trống hai bên lấp bằng chính ảnh làm mờ. */
+.media-btn--fit { isolation: isolate; }
+.media-btn--fit img {
+  aspect-ratio: auto;
+  height: clamp(240px, 42vw, 320px);
+  object-fit: contain;
+}
+.media-btn--fit .media-btn__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) saturate(1.2) brightness(.8);
+  transform: scale(1.2);  /* che viền mờ nhạt ở mép do blur */
+}
+/* Không phóng ảnh chính khi rê chuột (sẽ cắt mép); cho nền nhích nhẹ để vẫn có phản hồi */
+.media-btn--fit:hover img:not(.media-btn__bg) { transform: none; }
+.media-btn--fit:hover .media-btn__bg { transform: scale(1.28); }
+
 /* ---------- 10. Mục tiêu: timeline ---------- */
 .goals { display: grid; gap: 40px; }
 .goals__col h3 {
@@ -881,12 +903,12 @@ main:focus { outline: none; }
 
 .cards { display: grid; gap: 20px; align-items: stretch; }
 
-/* Bìa chữ cho dự án chưa có ảnh: cùng tỉ lệ 16:10 với ảnh bìa để lưới đều */
+/* Bìa chữ cho dự án chưa có ảnh: cùng chiều cao với khung ảnh bìa (.media-btn--fit) để lưới đều */
 .card__cover {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
+  height: clamp(240px, 42vw, 320px);
   overflow: hidden;
   background:
     repeating-linear-gradient(135deg, transparent 0 14px, var(--accent-soft) 14px 15px),
