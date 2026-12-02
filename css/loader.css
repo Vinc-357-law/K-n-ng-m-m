@@ -1,0 +1,113 @@
+/* loader.css: màn mở đầu "lên khuôn số báo".
+   Chỉ hiện khi <html> có class has-loader (script đầu trang gắn vào).
+   Tắt JavaScript thì class không có, màn này không bao giờ che trang. */
+
+.loader { display: none; }
+
+html.has-loader { overflow: hidden; }
+
+html.has-loader .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  background: var(--bg-deep);
+  color: var(--text);
+  cursor: pointer;          /* bấm để vào trang luôn */
+  will-change: transform;
+}
+
+/* Mép dưới của rèm: một đường màu nhấn, thấy rõ lúc rèm kéo lên */
+.loader::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: .5;
+}
+
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(var(--container), 100% - 40px);
+  margin-inline: auto;
+  padding-block: calc(var(--header-h) - 28px) 40px;
+  /* Chữ hiện khi JS đã gán đúng ngôn ngữ, tránh nháy tiếng Việt → tiếng Anh */
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+.loader.is-ready .loader__inner { opacity: 1; }
+
+.loader__kicker,
+.loader__foot {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.loader__count {
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(6rem, 26vw, 15rem);
+  line-height: .85;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+.loader__pct {
+  font-size: .32em;
+  vertical-align: top;
+  margin-left: .08em;
+  color: var(--accent);
+}
+
+.loader__bar {
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.loader__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: box-shadow .25s var(--ease), filter .25s var(--ease);
+}
+/* Đủ 100%: thanh sáng lên một nhịp trước khi rèm kéo lên */
+.loader.is-done .loader__bar span {
+  box-shadow: 0 0 14px 1px var(--accent);
+  filter: brightness(1.25);
+}
+
+.loader__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+.loader__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(.4em);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+/* Tên "lên khuôn" đúng lúc dữ liệu tải xong */
+.loader__name.is-set { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__inner,
+  .loader__name { transition: none; }
+}

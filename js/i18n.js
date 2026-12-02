@@ -29,6 +29,7 @@ const DICT = {
     'hero.kicker': 'Số 01 · {date}',
     'hero.detail': 'Chi tiết',
     'hero.contact': 'Liên hệ',
+    'loader.status': 'Đang lên khuôn…',
 
     'kicker.about': 'Về tôi',
     'kicker.swot': 'SWOT',
@@ -148,6 +149,7 @@ const DICT = {
     'hero.kicker': 'No. 01 · {date}',
     'hero.detail': 'Details',
     'hero.contact': 'Contact',
+    'loader.status': 'Going to press…',
 
     'kicker.about': 'About',
     'kicker.swot': 'SWOT',
