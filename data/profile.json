@@ -88,7 +88,8 @@
       "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg",
       "bo_anh": [
         { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Video quảng cáo đồ ăn cho lớp C3" },
-        { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat (minh họa nhân vật: @sadomunow)" }
+        { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat (minh họa nhân vật: @sadomunow)" },
+        { "anh": "assets/thiet-ke/banner-mens-day-12a1.jpg", "mo_ta": "Banner Ngày Quốc tế Nam giới cho lớp 12A1 (cấp 3)" }
       ],
       "tags": ["Thiết kế"]
     },
@@ -107,7 +108,7 @@
     }
   ],
   "thiet_ke": [
-    { "anh": "", "mo_ta": "Banner cho lớp cấp 3" },
+    { "anh": "assets/thiet-ke/banner-mens-day-12a1.jpg", "mo_ta": "Banner Ngày Quốc tế Nam giới cho lớp 12A1 (cấp 3)" },
     { "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản in" },
     { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản video" },
     { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat · minh họa nhân vật @sadomunow" }

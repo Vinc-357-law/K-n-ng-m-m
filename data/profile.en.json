@@ -75,7 +75,8 @@
       "mo_ta": "A banner and a food ad for my high school class, and an Emil & Ada notebook cover.",
       "bo_anh": [
         { "mo_ta": "Food ad video for my high school class" },
-        { "mo_ta": "Emil & Ada · Sleepy Cat notebook cover (character art by @sadomunow)" }
+        { "mo_ta": "Emil & Ada · Sleepy Cat notebook cover (character art by @sadomunow)" },
+        { "mo_ta": "International Men's Day banner for my high school class (12A1)" }
       ],
       "tags": ["Design"]
     },
@@ -92,7 +93,7 @@
     }
   ],
   "thiet_ke": [
-    { "mo_ta": "Banner for my high school class" },
+    { "mo_ta": "International Men's Day banner for my high school class (12A1)" },
     { "mo_ta": "Food ad for my high school class · print" },
     { "mo_ta": "Food ad for my high school class · video" },
     { "mo_ta": "Emil & Ada · Sleepy Cat notebook cover · character art by @sadomunow" }
