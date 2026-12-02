@@ -26,7 +26,7 @@
       },
       {
         "y": "Design in Canva",
-        "bang_chung": "I made a banner for my high school class and a food ad for class C3."
+        "bang_chung": "I made a banner and a food ad for my high school class."
       }
     ],
     "weaknesses": [
@@ -72,9 +72,9 @@
     },
     {
       "ten": "Canva designs",
-      "mo_ta": "A banner for my high school class and a food ad for class C3.",
+      "mo_ta": "A banner and a food ad for my high school class.",
       "bo_anh": [
-        { "mo_ta": "Food ad video for class C3" }
+        { "mo_ta": "Food ad video for my high school class" }
       ],
       "tags": ["Design"]
     },
@@ -92,7 +92,7 @@
   ],
   "thiet_ke": [
     { "mo_ta": "Banner for my high school class" },
-    { "mo_ta": "Food ad for class C3 · print" },
-    { "mo_ta": "Food ad for class C3 · video" }
+    { "mo_ta": "Food ad for my high school class · print" },
+    { "mo_ta": "Food ad for my high school class · video" }
   ]
 }
