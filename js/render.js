@@ -455,7 +455,10 @@ function renderContact(d) {
 
 function renderFooter(d) {
   const ten = str(d.ten);
-  $('#footer-text').textContent = `© ${new Date().getFullYear()}${ten ? ` · ${ten}` : ''} · ${t('footer.made')}`;
+  // chan_trang (tùy chọn) thay cả phần sau "© năm"; trống thì dùng mặc định: tên · Làm bằng HTML…
+  const custom = str(d.chan_trang);
+  $('#footer-text').textContent = `© ${new Date().getFullYear()} · `
+    + (custom || `${ten ? `${ten} · ` : ''}${t('footer.made')}`);
 
   // Biểu tượng GitHub ở chân trang, lấy từ lien_he.github
   const github = profileUrl(d.lien_he?.github, 'https://github.com/');

@@ -112,5 +112,6 @@
     { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản video" },
     { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat · minh họa nhân vật @sadomunow" }
   ],
-  "lien_he": {"email": "", "linkedin": "", "github": "https://github.com/Vinc-357-law", "formspree_endpoint": ""}
+  "lien_he": {"email": "", "linkedin": "", "github": "https://github.com/Vinc-357-law", "formspree_endpoint": ""},
+  "chan_trang": "Le DG Han mèo méo meo mèo meo"
 }
