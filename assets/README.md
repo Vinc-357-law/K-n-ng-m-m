@@ -11,7 +11,6 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 | `assets/trang-tri/` | Ảnh trang trí của giao diện (khung KUNST đã tách nền). Không ghi vào `profile.json` | — |
 | `assets/du-an/` | Ảnh đại diện dự án và thành tích. Muốn một dự án có nhiều ảnh thì thêm `bo_anh` | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "mo_ta" }` |
 | `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva. Có video (MP4) thì thêm `video`, khi đó `anh` là ảnh bìa | `thiet_ke[].anh`, `thiet_ke[].video` (tùy chọn) |
-| `assets/mau/` | Ảnh mẫu cho bản thử `?data=mau`. Có thể xóa khi đã có ảnh thật | — |
 
 ## Ví dụ
 

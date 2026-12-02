@@ -529,7 +529,6 @@ function renderEmptyNotice() {
     el('p', {}, el('strong', { text: t('empty.title') })),
     el('p', {}, t('empty.fill1'), el('code', { text: 'data/profile.json' }),
       t('empty.fill2'), el('code', { text: 'assets/' }), '.'),
-    el('p', {}, t('empty.demo'), el('a', { href: '?data=mau', text: t('empty.demoLink') }), '.'),
   );
   box.hidden = false;
 }

@@ -64,6 +64,7 @@
 | 02/12/2026 | Thêm sản phẩm Canva: banner "Happy International Men's Day" cho lớp 12A1 | Ảnh `assets/thiet-ke/banner-mens-day-12a1.jpg` 1600×960, 210 KB. Đứng đầu section Thiết kế (ảnh ngang nên chiếm 2 cột) và vào bộ ảnh thẻ "Thiết kế Canva", giờ là 4 ảnh. Lấp ô "banner cho lớp cấp 3" mà mô tả đã nhắc từ trước nhưng chưa có ảnh. Cả VI và EN |
 | 02/12/2026 | Thay banner Men's Day bằng bản đã sửa chính tả | Bản đầu ghi nhầm "Internaltional". Chủ trang sửa trong Canva và gửi lại, ảnh được thay ở cùng đường dẫn (1600×960, 194 KB) nên dữ liệu không đổi |
 | 02/12/2026 | Thêm 4 cơ hội và 4 thách thức về AI và kinh tế, lấy từ nguồn trên mạng | Cơ hội: kinh tế số Việt Nam 2025 (e-Conomy SEA), khoảng trống giữa "dùng AI" và "nhân rộng AI" (McKinsey 2025), thiếu nhân lực AI và dữ liệu, Luật Trí tuệ nhân tạo. Thách thức: người mới vào nghề bị ảnh hưởng trước (Stanford 2026), 40% việc làm chịu tác động của AI (IMF), kỹ năng con người lên giá (WEF 2025), Luật Bảo vệ dữ liệu cá nhân. Không ghi tên nguồn ra chữ: bấm vào ô là mở trang nguồn trong tab mới. Rê chuột thì ô sáng viền và hiện ↗. Bản EN ưu tiên nguồn tiếng Anh |
+| 02/12/2026 | Dọn file thừa: gỡ bản mẫu `?data=mau` | Xoá `data/profile.mau.json`, 10 ảnh SVG trong `assets/mau/`, 3 file `.gitkeep` ở thư mục đã có ảnh. Gỡ code đi kèm: logic chọn bản mẫu và nhãn "Đang xem dữ liệu mẫu" (`main.js`), link "Mở bản mẫu" khi hồ sơ trống (`render.js`), 3 chuỗi dịch × 2 ngôn ngữ (`i18n.js`), khối `.demo-badge` (`styles.css`), dòng `assets/mau/` trong `assets/README.md`. Ảnh/video gốc ở máy (đã nằm trong `.gitignore`) giữ nguyên theo ý chủ trang |
 
 ## 4. Quyết định thiết kế
 
@@ -98,7 +99,7 @@
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
 - **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
-- **Dữ liệu mẫu tách riêng:** `profile.json` là hồ sơ thật. Bản mẫu `profile.mau.json` xem qua `?data=mau`, có nhãn "Đang xem dữ liệu mẫu" để không nhầm.
+- **Một nguồn dữ liệu:** trang chỉ đọc `profile.json` (và `profile.en.json` cho bản tiếng Anh). Bản mẫu `profile.mau.json` + `?data=mau` dùng lúc dựng khung đã gỡ bỏ ngày 02/12/2026 vì hồ sơ thật đã đủ. Hồ sơ trống vẫn hiện hướng dẫn điền `profile.json`.
 
 ## 5. Tính năng động
 

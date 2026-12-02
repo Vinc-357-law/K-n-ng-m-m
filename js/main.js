@@ -8,11 +8,9 @@ setLang(detectLang());
 applyStatic();
 initTheme();
 
-// ?data=mau để xem bản mẫu (data/profile.mau.json)
-const isDemo = new URLSearchParams(location.search).get('data') === 'mau';
-const file = isDemo ? 'data/profile.mau.json' : 'data/profile.json';
-// Bản dịch: chỉ chứa chữ, ghép lên bản tiếng Việt. Bản mẫu không có bản dịch.
-const translationFile = isDemo ? null : 'data/profile.en.json';
+const file = 'data/profile.json';
+// Bản dịch: chỉ chứa chữ, ghép lên bản tiếng Việt.
+const translationFile = 'data/profile.en.json';
 
 async function loadJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -26,7 +24,7 @@ async function loadJson(path) {
 
 async function loadProfile() {
   const base = await loadJson(file);
-  if (getLang() === 'vi' || !translationFile) return base;
+  if (getLang() === 'vi') return base;
   try {
     return mergeProfile(base, await loadJson(translationFile));
   } catch (err) {
@@ -36,22 +34,11 @@ async function loadProfile() {
   }
 }
 
-function showDemoBadge() {
-  const a = document.createElement('a');
-  a.className = 'demo-badge';
-  const url = new URL(location.href);
-  url.searchParams.delete('data');
-  a.href = url.pathname + url.search;
-  a.textContent = t('demo.badge');
-  document.body.append(a);
-}
-
 async function start() {
   // Vừa đổi ngôn ngữ: không chạy lại hiệu ứng mở đầu, quay về đúng chỗ đang đọc
   const switched = takeLangSwitch();
   try {
     render(await loadProfile());
-    if (isDemo) showDemoBadge();
   } catch (err) {
     console.warn(err);
     renderLoadError(err.message, location.protocol === 'file:');
