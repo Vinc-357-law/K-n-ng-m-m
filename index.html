@@ -80,15 +80,23 @@
     <section class="section" id="gioi-thieu" data-kicker="Về tôi" data-i18n-kicker="kicker.about" aria-labelledby="h-gioi-thieu">
       <div class="container">
         <div class="about-layout">
-          <div class="about-layout__text">
-            <header class="section__head reveal">
-              <span class="section__index"></span>
-              <h2 id="h-gioi-thieu" data-i18n="about.title">Về tôi</h2>
-            </header>
-            <div class="about reveal" id="about-body"></div>
+          <header class="section__head about-layout__head reveal">
+            <span class="section__index"></span>
+            <h2 id="h-gioi-thieu" data-i18n="about.title">Về tôi</h2>
+          </header>
+          <!-- Ảnh trong khung KUNST + đĩa than: đĩa trượt ra khi cuộn tới, quay theo thanh cuộn -->
+          <div class="kunst" id="about-photos" hidden>
+            <div class="vinyl" aria-hidden="true">
+              <div class="vinyl__disc">
+                <div class="vinyl__label">
+                  <span class="vinyl__name"></span>
+                  <span class="vinyl__side">Side A · 33⅓</span>
+                </div>
+              </div>
+            </div>
+            <ul class="kunst__list" aria-label="Ảnh về tôi" data-i18n-aria="about.photos"></ul>
           </div>
-          <!-- Card stack: thẻ ảnh chồng lên nhau, xòe ra khi cuộn tới -->
-          <ul class="card-stack" id="about-photos" aria-label="Ảnh về tôi" data-i18n-aria="about.photos" hidden></ul>
+          <div class="about reveal" id="about-body"></div>
         </div>
       </div>
     </section>

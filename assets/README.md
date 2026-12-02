@@ -7,7 +7,8 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 | Thư mục | Dùng cho | Trường trong `profile.json` |
 |---|---|---|
 | `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động), hoặc ảnh cho thấy bạn đang cải thiện điểm yếu | `swot.strengths[].anh`, `swot.weaknesses[].anh` (tùy chọn) |
-| `assets/ve-toi/` | Ảnh cá nhân cho phần "Về tôi" (card stack bên phải, nên 3 ảnh dọc tỉ lệ 3:4) | `anh_ve_toi[]` với `{ "anh", "mo_ta" }` |
+| `assets/ve-toi/` | Ảnh cá nhân cho phần "Về tôi", đặt vào 3 khung KUNST bên trái (dùng 3 ảnh đầu; ô khung gần vuông nên ảnh được cắt quanh phần trên-giữa). `mo_ta` được ghi lên lề giấy dưới khung | `anh_ve_toi[]` với `{ "anh", "mo_ta" }` |
+| `assets/trang-tri/` | Ảnh trang trí của giao diện (khung KUNST đã tách nền). Không ghi vào `profile.json` | — |
 | `assets/du-an/` | Ảnh đại diện dự án và thành tích. Muốn một dự án có nhiều ảnh thì thêm `bo_anh` | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "mo_ta" }` |
 | `assets/thiet-ke/` | Ảnh thiết kế xuất từ Canva. Có video (MP4) thì thêm `video`, khi đó `anh` là ảnh bìa | `thiet_ke[].anh`, `thiet_ke[].video` (tùy chọn) |
 | `assets/mau/` | Ảnh mẫu cho bản thử `?data=mau`. Có thể xóa khi đã có ảnh thật | — |

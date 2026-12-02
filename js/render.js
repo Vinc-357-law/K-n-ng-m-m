@@ -98,11 +98,11 @@ function mediaButton(src, caption, group, set = null, video = '', fit = false) {
   );
   // Gõ sai tên file ảnh: bỏ khung ảnh thay vì hiện ảnh vỡ
   btn.querySelector('img').addEventListener('error', () => {
-    const stackItem = btn.closest('.card-stack__item');
-    if (stackItem) {
-      const stack = stackItem.parentElement;
-      stackItem.remove();
-      indexCardStack(stack);
+    const frame = btn.closest('.kunst__item');
+    if (frame) {
+      const box = frame.closest('.kunst');
+      frame.remove();
+      indexKunst(box);
       return;
     }
     const fig = btn.closest('#design-gallery > li');
@@ -111,16 +111,17 @@ function mediaButton(src, caption, group, set = null, video = '', fit = false) {
   return btn;
 }
 
-/** Đánh lại chỉ số --i, --n cho card stack (khi dựng hoặc khi bỏ một ảnh lỗi). */
-function indexCardStack(stack) {
-  const items = [...stack.children];
-  stack.style.setProperty('--n', items.length);
+/** Đánh lại chỉ số --i cho khung ảnh "Về tôi" (khi dựng hoặc khi bỏ một ảnh lỗi). Vị trí từng khung nằm trong CSS theo --i. */
+function indexKunst(box) {
+  const items = [...box.querySelectorAll('.kunst__item')];
   items.forEach((li, i) => li.style.setProperty('--i', i));
   if (!items.length) {
-    stack.hidden = true;
-    stack.closest('.about-layout')?.classList.remove('has-photos');
+    box.hidden = true;
+    box.closest('.about-layout')?.classList.remove('has-photos');
   }
 }
+
+const KUNST_MAX = 3; // bố cục có chỗ cho 3 khung
 
 /** Ảnh trong JSON: nhận cả chuỗi đường dẫn lẫn { anh, mo_ta, video? }. Có video thì anh là ảnh bìa. */
 function photo(x, fallbackCaption = '') {
@@ -194,16 +195,18 @@ function renderAbout(d) {
   const photos = list(d.anh_ve_toi).map((x) => photo(x)).filter((p) => p.src);
   if (!ps.length && !suMenh && !soThich.length && !photos.length) return hideSection('gioi-thieu');
 
-  // Ảnh bên phải, chữ bên trái. Chú thích chỉ để nhìn: trình đọc màn hình đã đọc mô tả qua nút ảnh.
+  // Ảnh bên trái trong khung KUNST, chữ bên phải. Chú thích viết lên lề giấy dưới khung,
+  // chỉ để nhìn: trình đọc màn hình đã đọc mô tả qua nút ảnh.
   if (photos.length) {
-    const stack = $('#about-photos');
-    stack.append(...photos.map((p, i) =>
-      el('li', { class: 'card-stack__item' },
-        el('div', { class: 'card-stack__frame' }, mediaButton(p.src, p.caption, 've-toi')),
-        p.caption && el('p', { class: 'card-stack__caption', 'aria-hidden': 'true', text: t('about.photoCaption', { n: i + 1, caption: p.caption }) }),
+    const box = $('#about-photos');
+    box.querySelector('.kunst__list').append(...photos.slice(0, KUNST_MAX).map((p) =>
+      el('li', { class: 'kunst__item' },
+        mediaButton(p.src, p.caption, 've-toi'),
+        p.caption && el('p', { class: 'kunst__caption', 'aria-hidden': 'true', text: p.caption }),
       )));
-    indexCardStack(stack);
-    stack.hidden = false;
+    box.querySelector('.vinyl__name').textContent = str(d.ten);
+    indexKunst(box);
+    box.hidden = false;
     $('.about-layout').classList.add('has-photos');
   }
 

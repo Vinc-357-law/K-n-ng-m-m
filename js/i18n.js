@@ -41,7 +41,6 @@ const DICT = {
     'about.photos': 'Ảnh về tôi',
     'about.mission': 'Sứ mệnh',
     'about.hobbies': 'Sở thích',
-    'about.photoCaption': 'Hình {n} · {caption}',
 
     'swot.title': 'Phân tích SWOT',
     'swot.lead': 'Chọn từng mục để xem chi tiết.',
@@ -149,7 +148,6 @@ const DICT = {
     'about.photos': 'Photos of me',
     'about.mission': 'Mission',
     'about.hobbies': 'Hobbies',
-    'about.photoCaption': 'Photo {n} · {caption}',
 
     'swot.title': 'My SWOT',
     'swot.lead': 'Click a tab to see more.',

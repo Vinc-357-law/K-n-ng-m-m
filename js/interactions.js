@@ -378,27 +378,61 @@ function initScrollSpy() {
 }
 
 /* =========================================================
-   7b. Card stack ảnh "Về tôi": xòe ra khi cuộn tới
-   Vị trí chồng và xòe nằm hết trong CSS (.card-stack, .is-fanned).
-   JS chỉ quyết định lúc nào xòe.
+   7b. Khung ảnh KUNST + đĩa than ở "Về tôi"
+   - Cuộn tới: các khung rơi vào chỗ, đĩa trượt ra khỏi bìa (CSS theo .is-in).
+   - Đang cuộn qua: đĩa quay theo thanh cuộn (xuống thì quay tới, lên thì quay lui),
+     có quán tính nhẹ. Không cuộn thì đĩa đứng yên, không có vòng lặp chạy mãi.
+   Vị trí khung, góc nghiêng, hover trái/phải nằm hết trong CSS.
    ========================================================= */
-function initCardStack() {
-  const stack = document.getElementById('about-photos');
-  if (!stack || stack.hidden) return;
-  const fan = () => stack.classList.add('is-fanned');
+const VINYL_DEG_PER_PX = 0.45; // cuộn 800px ≈ 1 vòng
+const VINYL_EASE = 0.12;       // mỗi khung hình đuổi 12% quãng còn lại → dừng êm
 
-  // Giảm chuyển động hoặc trình duyệt cũ: hiện luôn trạng thái đã xòe, không animation
-  if (prefersReduced() || !('IntersectionObserver' in window)) { fan(); return; }
+function initKunst() {
+  const box = document.getElementById('about-photos');
+  if (!box || box.hidden) return;
+  const show = () => box.classList.add('is-in');
 
-  // Quan sát chính card stack (không phải cả section): section "Về tôi" trên điện thoại
-  // cao hơn 3 lần màn hình nên ngưỡng 0.3 của section sẽ không bao giờ đạt.
+  // Giảm chuyển động hoặc trình duyệt cũ: hiện luôn trạng thái cuối, đĩa không quay
+  if (prefersReduced() || !('IntersectionObserver' in window)) { show(); return; }
+
+  // Quan sát chính khối ảnh (không phải cả section): section trên điện thoại cao hơn
+  // 3 lần màn hình nên ngưỡng 0.3 của section sẽ không bao giờ đạt.
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
-      fan();
+      show();
       io.disconnect();
     }
   }, { threshold: 0.3 });
-  io.observe(stack);
+  io.observe(box);
+
+  const disc = box.querySelector('.vinyl__disc');
+  if (!disc) return;
+  let target = 0;
+  let current = 0;
+  let lastY = window.scrollY;
+  let visible = false;
+  let raf = 0;
+
+  const step = () => {
+    current += (target - current) * VINYL_EASE;
+    if (Math.abs(target - current) < 0.05) current = target;
+    disc.style.transform = `rotate(${current.toFixed(2)}deg)`;
+    raf = current === target ? 0 : requestAnimationFrame(step);
+  };
+
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    lastY = window.scrollY;
+  }).observe(box);
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (visible) {
+      target += (y - lastY) * VINYL_DEG_PER_PX;
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+    lastY = y;
+  }, { passive: true });
 }
 
 /* =========================================================
@@ -623,7 +657,7 @@ export function initInteractions({ quiet = false } = {}) {
   initProjectFilters();
   initReveal();
   initScrollSpy();
-  initCardStack();
+  initKunst();
   initLightbox();
   initContactForm();
   initMagnetic();

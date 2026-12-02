@@ -12,6 +12,8 @@
 /*.jpg
 /*.jpeg
 /*.webp
+# Thư mục ảnh gốc chủ trang thả vào (khung KUNST gốc...); bản đã xử lý nằm trong assets/
+/Ảnh/
 
 # File hệ điều hành
 .DS_Store

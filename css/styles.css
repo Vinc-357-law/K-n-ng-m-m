@@ -557,123 +557,252 @@ main:focus { outline: none; }
 .hobbies .tags { margin-top: 0; gap: 8px; }
 .tag--lg { padding: 6px 14px; font-size: .875rem; font-weight: 500; }
 
-/* Bố cục: chữ bên trái, ảnh bên phải (từ 1024px). Không có ảnh thì giữ khung hẹp dễ đọc. */
-.about-layout { display: grid; gap: 56px; }
-.about-layout:not(.has-photos) { max-width: 780px; margin-inline: auto; }
-
-/* ---------- 8b. Card stack ảnh "Về tôi" ----------
-   Ban đầu: các thẻ chồng lên nhau, thẻ --i = 0 nằm trên cùng.
-   Khi cuộn tới (JS thêm .is-fanned): xòe ra, mỗi thẻ trễ 80ms so với thẻ trước.
-   Vị trí chồng tính bằng % kích thước của chính thẻ, nên không cần JS đo đạc.
-   Nhấc khi hover dùng thuộc tính `translate` riêng, cộng dồn với `transform` mà không ghi đè. */
-.card-stack {
-  --gap: 52px;                      /* chừa chỗ cho chú thích dưới thẻ */
-  --mid: calc((var(--n, 1) - 1) / 2);
-  --stack-ease: cubic-bezier(.2, .8, .2, 1);
-  --stack-dur: .7s;
-  --shadow-strong: 0 28px 50px -18px rgba(0, 0, 0, .75);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap);
-  padding-bottom: 32px;
+/* Bố cục "Về tôi":
+   - Điện thoại: tiêu đề → ảnh → chữ.
+   - Từ 1024px: ảnh bên trái chiếm cả chiều cao, tiêu đề và chữ bên phải.
+   Không có ảnh thì giữ khung hẹp dễ đọc. */
+.about-layout {
+  display: grid;
+  grid-template-areas: "head" "photos" "body";
 }
-[data-theme="light"] .card-stack { --shadow-strong: 0 28px 50px -20px rgba(42, 18, 22, .45); }
+.about-layout__head { grid-area: head; }   /* .section__head đã có lề dưới 36px */
+.about-layout .about { grid-area: body; }
+.about-layout:not(.has-photos) { max-width: 780px; margin-inline: auto; grid-template-areas: "head" "body"; }
 
-.card-stack__item {
-  --delay: calc(var(--i, 0) * 80ms);
+/* ---------- 8b. Khung ảnh KUNST + đĩa than ----------
+   Khung giấy là ảnh PNG đã tách nền (assets/trang-tri/khung-kunst.png, 515×678),
+   ô cửa sổ trong suốt; ảnh của chủ trang nằm phía sau đúng vị trí ô.
+   Vị trí, góc nghiêng từng khung đặt bằng biến theo thứ tự (--x, --y, --rot).
+   Các thuộc tính translate / rotate / scale riêng dùng cho bố cục và hover,
+   còn transform dùng cho lúc khung rơi vào chỗ, nên không ghi đè nhau. */
+.kunst {
+  --frame-w: 34%;
+  --frame-ratio: 515 / 678;
+  --vinyl-w: 44%;
+  --vinyl-out: 0 -38%;          /* đĩa trượt lên khỏi khung giữa (điện thoại) */
+  --vinyl-more: 0 -46%;
+  --frame-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, .5));
+  --frame-shadow-up: drop-shadow(0 24px 26px rgba(0, 0, 0, .6));
+  grid-area: photos;
   position: relative;
-  z-index: calc(var(--n, 1) - var(--i, 0));
-  width: min(78%, 320px);
-  transition:
-    transform var(--stack-dur) var(--stack-ease) var(--delay),
-    opacity var(--stack-dur) var(--stack-ease) var(--delay),
-    translate var(--dur-fast) var(--stack-ease);
+  width: min(100%, 520px);
+  margin: 0 auto 40px;
+  aspect-ratio: 16 / 12;
 }
-
-.card-stack__frame {
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  transition: box-shadow var(--dur-fast) var(--stack-ease);
+[data-theme="light"] .kunst {
+  --frame-shadow: drop-shadow(0 14px 16px rgba(42, 18, 22, .28));
+  --frame-shadow-up: drop-shadow(0 22px 24px rgba(42, 18, 22, .36));
 }
-.card-stack__frame .media-btn { border-radius: 9px; }
-.card-stack__frame .media-btn img { aspect-ratio: 3 / 4; }
+.kunst[hidden] { display: none; }
 
-.card-stack__caption {
+.kunst__list { position: absolute; inset: 0; }
+
+/* Điện thoại: 3 khung xếp ngang chồng mép */
+.kunst__item:nth-child(1) { --x: 4%;  --y: 32%; --rot: -7deg; --dx: -14px; }
+.kunst__item:nth-child(2) { --x: 33%; --y: 22%; --rot: 3deg;  --dx: 14px; }
+.kunst__item:nth-child(3) { --x: 62%; --y: 34%; --rot: 8deg;  --dx: -14px; }
+
+.kunst__item {
+  container: kunst-frame / inline-size;
   position: absolute;
-  top: 100%;
-  left: 0; right: 0;
-  margin-top: 10px;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.4;
-  text-align: center;
-  text-wrap: balance;
+  left: var(--x);
+  top: var(--y);
+  z-index: calc(var(--i, 0) + 1);   /* khung sau đè lên khung trước, như ảnh mẫu */
+  width: var(--frame-w);
+  aspect-ratio: var(--frame-ratio);
+  rotate: var(--rot);
+  filter: var(--frame-shadow);
+  /* trước khi cuộn tới: nằm thấp hơn và mờ */
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-slow) var(--ease) calc(var(--i, 0) * 80ms),
+    transform var(--dur-slow) var(--ease) calc(var(--i, 0) * 80ms),
+    translate var(--dur-fast) var(--ease),
+    rotate var(--dur-fast) var(--ease),
+    scale var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease);
+}
+.kunst.is-in .kunst__item { opacity: 1; transform: none; }
+
+/* Nút ảnh phủ cả khung; ảnh nằm đúng ô cửa sổ, giấy đè lên trên */
+.kunst .media-btn {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+.kunst .media-btn img {
+  position: absolute;
+  /* ô cửa sổ: trái 4.66%, trên 16.81%, rộng 87.86%, cao 66.84%; nới thêm chút để mép ảnh nằm dưới giấy */
+  left: 4.2%;
+  top: 16.4%;
+  width: 88.8%;
+  height: 67.6%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+.kunst .media-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/trang-tri/khung-kunst.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.kunst .media-btn:focus-visible { outline-offset: 4px; }
+
+/* Chú thích viết lên lề giấy dưới khung, như chữ ghi tay trên ảnh lấy liền */
+.kunst__caption {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 85%;
+  bottom: 3%;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  transition: opacity var(--dur-slow) var(--stack-ease) calc(var(--delay) + .45s);
+  overflow: hidden;
+  align-content: center;
+  color: #3B2F27;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 5.4cqi;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+/* khung quá nhỏ (điện thoại) thì chữ sẽ li ti: ẩn, mô tả vẫn có trong lightbox */
+@container kunst-frame (max-width: 180px) {
+  .kunst__caption { display: none; }
 }
 
-/* Trạng thái chồng (mobile: chồng tại vị trí thẻ đầu, phía trên cột) */
-.card-stack:not(.is-fanned) .card-stack__item {
-  transform:
-    translateY(calc(var(--i) * (-100% - var(--gap))))
-    translateY(calc(var(--i) * -8px))
-    rotate(calc(var(--i) * 2deg))
-    scale(calc(1 - var(--i) * .03));
-  opacity: calc(1 - var(--i) * .22);
+/* Rê chuột hoặc focus: khung dạt sang trái/phải (lẻ trái, chẵn phải), đứng thẳng lại một phần và nhấc lên */
+.kunst__item:focus-within {
+  z-index: 5;
+  translate: var(--dx) -6px;
+  rotate: calc(var(--rot) * .4);
+  scale: 1.04;
+  filter: var(--frame-shadow-up);
 }
-.card-stack:not(.is-fanned) .card-stack__item:not(:first-child) { pointer-events: none; }
-.card-stack:not(.is-fanned) .card-stack__item:first-child .card-stack__frame { box-shadow: var(--shadow-strong); }
-.card-stack:not(.is-fanned) .card-stack__caption { opacity: 0; transition-delay: 0s; }
-
-/* Trạng thái xòe trên mobile: cột dọc so le trái phải, nghiêng nhẹ như sổ ảnh */
-.card-stack.is-fanned .card-stack__item { transform: translateX(var(--zig, 0)) rotate(var(--tilt, 0deg)); }
-.card-stack__item:nth-child(odd)  { --zig: -8%; --tilt: -1.5deg; }
-.card-stack__item:nth-child(even) { --zig: 8%;  --tilt: 1.5deg; }
-
-/* Hover: thẻ trên cùng khi đang chồng, hoặc bất kỳ thẻ nào khi đã xòe. Bàn phím cũng được nhấc. */
-.card-stack:not(.is-fanned) .card-stack__item:first-child:focus-within,
-.card-stack.is-fanned .card-stack__item:focus-within { translate: 0 -6px; }
 @media (hover: hover) {
-  .card-stack:not(.is-fanned) .card-stack__item:first-child:hover,
-  .card-stack.is-fanned .card-stack__item:hover { translate: 0 -6px; }
-  .card-stack:not(.is-fanned) .card-stack__item:first-child:hover .card-stack__frame,
-  .card-stack.is-fanned .card-stack__item:hover .card-stack__frame { box-shadow: var(--shadow-strong); }
+  .kunst__item:hover {
+    z-index: 5;
+    translate: var(--dx) -6px;
+    rotate: calc(var(--rot) * .4);
+    scale: 1.04;
+    filter: var(--frame-shadow-up);
+  }
 }
 
-/* Từ 768px: xòe thành hàng ngang, chồng ở giữa hàng */
-@media (min-width: 768px) {
-  .card-stack {
-    --gap: 18px;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    padding-bottom: 56px;             /* chú thích tối đa 2 dòng */
-  }
-  .card-stack__item { flex: 1 1 0; width: auto; max-width: 220px; min-width: 0; }
-  .card-stack:not(.is-fanned) .card-stack__item {
-    transform:
-      translateX(calc((var(--mid) - var(--i)) * (100% + var(--gap))))
-      translateY(calc(var(--i) * -8px))
-      rotate(calc(var(--i) * 2deg))
-      scale(calc(1 - var(--i) * .03));
-  }
-  .card-stack.is-fanned .card-stack__item { transform: none; }
+/* Đĩa than: vẽ bằng CSS, nằm sau khung giữa.
+   .vinyl trượt ra (translate), .vinyl__disc quay theo thanh cuộn (JS đặt transform).
+   Vệt sáng nằm trên .vinyl nên đứng yên khi đĩa quay, giống ánh đèn phản chiếu thật. */
+.vinyl {
+  container-type: inline-size;
+  position: absolute;
+  left: 28%;
+  top: 22.5%;
+  z-index: 0;
+  width: var(--vinyl-w);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    translate 1s var(--ease) .35s,
+    opacity var(--dur-slow) var(--ease) .2s;
+}
+.kunst.is-in .vinyl { opacity: 1; translate: var(--vinyl-out); }
+@media (hover: hover) {
+  .kunst.is-in:has(.kunst__item:nth-child(2):hover) .vinyl { translate: var(--vinyl-more); transition-delay: 0s; }
+}
+.kunst.is-in:has(.kunst__item:nth-child(2):focus-within) .vinyl { translate: var(--vinyl-more); transition-delay: 0s; }
+
+.vinyl__disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* mép đĩa sáng nhẹ */
+    radial-gradient(circle, transparent 0 69%, rgba(255, 255, 255, .06) 69.5% 70%, transparent 70.5%),
+    /* rãnh nhạc: vòng mảnh lặp lại */
+    repeating-radial-gradient(circle, #141216 0 1px, #1E1B20 1.4px 2.4px),
+    #141216;
+  box-shadow:
+    0 22px 40px -14px rgba(0, 0, 0, .75),
+    inset 0 0 0 2px #0B0A0C;
+  will-change: transform;
+}
+.vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg,
+    transparent 0 6%, rgba(255, 255, 255, .13) 11%, transparent 17% 50%,
+    rgba(255, 255, 255, .09) 61%, transparent 67%);
+  pointer-events: none;
 }
 
+/* Nhãn giữa đĩa: màu rượu vang, tên chủ trang. Chữ quay theo đĩa nên nhìn rõ đĩa đang quay. */
+.vinyl__label {
+  position: absolute;
+  inset: 32%;
+  display: grid;
+  place-content: center;
+  gap: 2cqi;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #1A0B0E 0 5%, transparent 5.5%),   /* lỗ trục */
+    radial-gradient(circle at 35% 30%, #B3304A, #7E1528 70%);
+  color: #F5EBDD;
+  text-align: center;
+}
+.vinyl__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 4.6cqi;
+  line-height: 1;
+  white-space: nowrap;
+  translate: 0 -3cqi;
+}
+.vinyl__side {
+  font-size: 2.2cqi;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .8;
+  translate: 0 3cqi;
+}
+
+/* Từ 1024px: cột ảnh bên trái, 3 khung xếp chéo dọc như ảnh mẫu, đĩa trượt sang trái */
 @media (min-width: 1024px) {
   .about-layout.has-photos {
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "photos head" "photos body";
+    column-gap: 64px;
+    align-items: start;
   }
+  .about-layout.has-photos .about-layout__head { align-self: end; }
+  .about-layout.has-photos .kunst { align-self: center; }
+
+  .kunst {
+    --frame-w: 47%;
+    --vinyl-w: 62%;
+    --vinyl-out: -52% 0;
+    --vinyl-more: -60% 0;
+    width: min(100%, 440px);
+    margin-bottom: 0;
+    aspect-ratio: 10 / 16;
+  }
+  .kunst__item:nth-child(1) { --x: 30%; --y: 1%;    --rot: 12deg; --dx: -18px; }
+  .kunst__item:nth-child(2) { --x: 44%; --y: 30.5%; --rot: -6deg; --dx: 18px; }
+  .kunst__item:nth-child(3) { --x: 33%; --y: 60%;   --rot: 9deg;  --dx: -18px; }
+  .vinyl { left: 36.5%; top: 30.5%; }
 }
 
 /* ---------- 9. SWOT ---------- */
