@@ -3,6 +3,7 @@ import { render, renderLoadError } from './render.js';
 import { initTheme, initInteractions } from './interactions.js';
 import { detectLang, setLang, getLang, applyStatic, mergeProfile, takeLangSwitch, restoreReading, t } from './i18n.js';
 import { initLoader } from './loader.js';
+import { initStickers } from './stickers.js';
 import { initMusic } from './music.js';
 
 // Ngôn ngữ phải có trước mọi thứ khác: nhãn nút sáng/tối cũng cần dịch.
@@ -47,6 +48,8 @@ async function start() {
     const profile = await loadProfile();
     loader.setName(profile?.ten);
     render(profile);
+    // Sau render: cần các khung (khung ảnh, bài đăng...) đã có trên trang. Lỗi trang trí không được làm hỏng trang.
+    try { initStickers(); } catch (err) { console.warn(err); }
   } catch (err) {
     console.warn(err);
     renderLoadError(err.message, location.protocol === 'file:');

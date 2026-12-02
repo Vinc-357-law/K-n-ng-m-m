@@ -1,0 +1,84 @@
+/* Sticker scrapbook dán đè lên mép và góc các khung (danh sách và vị trí: js/stickers.js).
+   - Vị trí là biến CSS do JS đặt: --top/--right/--bottom/--left/--rot (từ 1024px) và bản -sm (màn nhỏ).
+   - Màn nhỏ: sticker nhỏ lại (62% ở điện thoại, 80% ở máy tính bảng); mục không có vị trí -sm thì ẩn (.sticker--lg).
+   - Chỉ để trang trí: không nhận chuột nên không chặn nút hay ảnh bên dưới. */
+.has-stickers { position: relative; }
+
+.sticker {
+  position: absolute;
+  z-index: 4;
+  top: var(--top-sm, auto);
+  right: var(--right-sm, auto);
+  bottom: var(--bottom-sm, auto);
+  left: var(--left-sm, auto);
+  display: block;
+  width: calc(var(--w) * var(--k, .62));
+  max-width: none;
+  height: auto;
+  rotate: var(--rot-sm, var(--rot, 0deg));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* bóng sát (mép giấy dày) + bóng loang (sticker hơi nhấc khỏi mặt khung) */
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3)) drop-shadow(0 8px 12px rgb(0 0 0 / .35));
+  transition: transform .4s var(--ease);
+}
+.sticker--lg { display: none; }
+
+@media (min-width: 640px) { .sticker { --k: .8; } }
+@media (min-width: 1024px) {
+  .sticker {
+    top: var(--top, auto);
+    right: var(--right, auto);
+    bottom: var(--bottom, auto);
+    left: var(--left, auto);
+    width: var(--w);
+    rotate: var(--rot, 0deg);
+  }
+  .sticker--lg { display: block; }
+}
+
+/* Rê chuột vào khung: sticker trên khung đó nhích lên và nghiêng thêm, như bị chạm vào.
+   Dùng transform để không đụng tới rotate/scale/translate mà hiệu ứng dán đang giữ. */
+.has-stickers:not(.hero):hover > .sticker,
+.kunst__item:hover > .sticker {
+  transform: translateY(-4px) rotate(4deg);
+}
+
+@keyframes stk-press {
+  0%   { opacity: 0; scale: 1.45; translate: 0 -26px; }
+  55%  { opacity: 1; scale: .95; translate: 0 0; }
+  78%  { scale: 1.03; }
+  100% { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes stk-drop {
+  from { opacity: 0; scale: 1.5; }
+  60%  { opacity: 1; scale: .95; }
+  to   { opacity: 1; scale: 1; }
+}
+@keyframes stk-float { to { translate: 0 calc(var(--depth, .5) * -45vh); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: ẩn sau rèm mở đầu, rèm vén xong (html bỏ .has-loader) thì lần lượt "đập" xuống */
+  html.has-loader .sticker--hero { opacity: 0; }
+  html:not(.has-loader) .sticker--hero {
+    animation: stk-drop .8s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 250ms);
+  }
+
+  /* Trình duyệt có scroll-driven animation: sticker hạ xuống và ép vào khung theo độ cuộn,
+     cuộn ngược thì nhấc lên. Hero: thêm trôi lên nhanh hơn trang khi cuộn đi (timeline --hero ở styles.css). */
+  @supports (animation-timeline: view()) {
+    .sticker:not(.sticker--hero) {
+      animation: stk-press linear both;
+      animation-timeline: view();
+      animation-range: cover 3vh cover 30vh;
+    }
+    html:not(.has-loader) .sticker--hero {
+      animation: stk-drop .8s var(--ease) both, stk-float linear both;
+      animation-delay: calc(var(--i, 0) * 140ms + 250ms), 0s;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}

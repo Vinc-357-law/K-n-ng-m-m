@@ -9,6 +9,7 @@ Mọi ảnh của trang nằm trong thư mục `assets/`. Trang không tự tìm
 | `assets/swot/` | Ảnh minh chứng cho điểm mạnh (giấy khen, chứng chỉ, ảnh hoạt động), hoặc ảnh cho thấy bạn đang cải thiện điểm yếu | `swot.strengths[].anh`, `swot.weaknesses[].anh` (tùy chọn) |
 | `assets/ve-toi/` | Ảnh cá nhân cho phần "Về tôi", đặt vào 3 khung KUNST bên trái (dùng 3 ảnh đầu; ô khung gần vuông nên ảnh được cắt quanh phần trên-giữa). `mo_ta` được ghi lên lề giấy dưới khung | `anh_ve_toi[]` với `{ "anh", "mo_ta" }` |
 | `assets/trang-tri/` | Ảnh trang trí của giao diện (khung KUNST đã tách nền). Không ghi vào `profile.json` | — |
+| `assets/trang-tri/sticker/` | 22 sticker scrapbook tách từ tấm sticker (PNG nền trong suốt). Vị trí dán khai trong `js/stickers.js`, không ghi vào `profile.json` | — |
 | `assets/du-an/` | Ảnh đại diện dự án và thành tích. Muốn một dự án có nhiều ảnh thì thêm `bo_anh` | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "mo_ta" }` |
 | `assets/thiet-ke/` | Ảnh và video thiết kế xuất từ Canva, dùng trong bài dự án "Thiết kế Canva". Mục có video (MP4) thì thêm `video`, khi đó `anh` là ảnh bìa | `du_an[].anh`, `du_an[].bo_anh[]` với `{ "anh", "video", "mo_ta" }` (`video` tùy chọn) |
 
