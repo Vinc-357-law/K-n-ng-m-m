@@ -179,7 +179,6 @@
 ## 6. Việc còn lại
 
 - Thêm ảnh còn thiếu:
-  - ảnh minh chứng cho điểm mạnh "Xây dựng portfolio web và app" (bài dự án "Web và app" đã có ảnh)
   - banner lớp cấp 3
   - tấm sticker trang trí (`sticker.png`), đã duyệt phương án, chờ ảnh
 - Bổ sung liên hệ còn thiếu: email, LinkedIn. GitHub đã có.
