@@ -286,13 +286,93 @@ function initProjectPosts() {
   const dotsBox = root.querySelector('.ig__dots');
   const caption = root.querySelector('.ig__caption');
   const like = root.querySelector('.ig__like');
+  const save = root.querySelector('.ig__save');
+  const comment = root.querySelector('.ig__comment');
+  const burst = root.querySelector('.ig__burst');
+  const toast = root.querySelector('.ig__toast');
   const status = document.getElementById('project-status');
   const n = slides.length;
   if (!n) return;
 
   let current = 0;
   const photoIdx = new Array(n).fill(0); // ảnh đang xem của từng dự án, quay lại bài vẫn đúng ảnh đó
-  const liked = new Set();
+
+  // Thích / Lưu: trình duyệt của người xem tự nhớ theo từng dự án. Không có số đếm chung
+  // vì trang tĩnh không có máy chủ lưu dữ liệu, và không hiện số giả.
+  const store = (name) => {
+    let set;
+    try { set = new Set(JSON.parse(localStorage.getItem(name) || '[]')); } catch { set = new Set(); }
+    return {
+      has: (k) => set.has(k),
+      toggle(k, on = !set.has(k)) {
+        if (on) set.add(k); else set.delete(k);
+        try { localStorage.setItem(name, JSON.stringify([...set])); } catch { /* chế độ ẩn danh */ }
+        return on;
+      },
+    };
+  };
+  const liked = store('ig-liked');
+  const saved = store('ig-saved');
+  const keyOf = (i) => slides[i].dataset.key || String(i);
+  const syncButtons = () => {
+    like.setAttribute('aria-pressed', String(liked.has(keyOf(current))));
+    save.setAttribute('aria-pressed', String(saved.has(keyOf(current))));
+  };
+  const pop = (btn) => {
+    if (!prefersReduced()) btn.animate([{ scale: 1 }, { scale: 1.35 }, { scale: 0.92 }, { scale: 1 }], { duration: 450, easing: 'ease-out' });
+  };
+  const showBurst = () => {
+    if (prefersReduced()) return;
+    burst.getAnimations().forEach((a) => a.cancel());
+    burst.animate([
+      { opacity: 0, transform: 'translate(-50%, -50%) scale(.3)' },
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1.12)', offset: 0.25 },
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.65 },
+      { opacity: 0, transform: 'translate(-50%, -50%) scale(1.2)' },
+    ], { duration: 900, easing: 'ease-out' });
+  };
+  /** on: true/false để đặt hẳn, bỏ trống để bật/tắt. withBurst: tim lớn giữa ảnh (nhấp đúp). */
+  function setLike(on, withBurst = false) {
+    const v = liked.toggle(keyOf(current), on);
+    like.setAttribute('aria-pressed', String(v));
+    if (v) { pop(like); if (withBurst) showBurst(); }
+  }
+
+  let toastTimer;
+  const say = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2200);
+  };
+
+  // Chia sẻ: link mở thẳng đúng dự án (#du-an-2…). Điện thoại dùng bảng chia sẻ của máy, máy tính sao chép link.
+  async function shareCurrent() {
+    const url = new URL(location.href);
+    url.hash = `du-an-${current + 1}`;
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: titleOf(current) || document.title, url: url.href }); } catch { /* người xem huỷ */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url.href);
+      say(t('projects.copied'));
+    } catch {
+      say(t('projects.copyFail'));
+    }
+  }
+
+  // Bình luận: trang tĩnh không có khung bình luận, nên dẫn tới phần Liên hệ
+  const contact = document.getElementById('lien-he');
+  if (!contact || contact.hidden) comment.hidden = true;
+  function goComment() {
+    contact.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+    const heading = contact.querySelector('h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
   const photosOf = (i) => [...slides[i].querySelectorAll(':scope > .ig__photo')];
 
   slides[0].classList.add('is-current');
@@ -386,7 +466,7 @@ function initProjectPosts() {
       if (i === next) s.setAttribute('aria-current', 'true');
       else s.removeAttribute('aria-current');
     });
-    like.setAttribute('aria-pressed', String(liked.has(next)));
+    syncButtons();
     buildDots();
     syncCaption();
     status.textContent = t('projects.status', { i: next + 1, n, name: titleOf(next) });
@@ -403,14 +483,38 @@ function initProjectPosts() {
     if (step) { const i = steps.indexOf(step); goTo(i, i > current ? 1 : -1); return; }
     const dot = e.target.closest('.ig__dot');
     if (dot) { showPhoto(Number(dot.dataset.photo)); return; }
-    if (e.target.closest('.ig__like')) {
-      const on = !liked.has(current);
-      if (on) liked.add(current); else liked.delete(current);
-      like.setAttribute('aria-pressed', String(on));
-      if (on && !prefersReduced()) {
-        like.animate([{ scale: 1 }, { scale: 1.35 }, { scale: .92 }, { scale: 1 }], { duration: 450, easing: 'ease-out' });
-      }
+    if (e.target.closest('.ig__like')) { setLike(); return; }
+    if (e.target.closest('.ig__save')) {
+      const v = saved.toggle(keyOf(current));
+      save.setAttribute('aria-pressed', String(v));
+      if (v) pop(save);
+      return;
     }
+    if (e.target.closest('.ig__comment')) { goComment(); return; }
+    if (e.target.closest('.ig__share')) shareCurrent();
+  });
+
+  // Nhấp đúp vào ảnh: thả tim như Instagram. Bấm một lần vẫn mở ảnh lớn, chỉ chờ 0,25 giây
+  // xem có cú bấm thứ hai không. Bàn phím (Enter) mở ngay, không chờ.
+  let tapTimer = null;
+  let passThrough = false;
+  media.addEventListener('click', (e) => {
+    if (passThrough) { passThrough = false; return; }
+    const btn = e.target.closest('.media-btn');
+    if (!btn || e.detail === 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (tapTimer) {
+      clearTimeout(tapTimer);
+      tapTimer = null;
+      setLike(true, true);
+      return;
+    }
+    tapTimer = setTimeout(() => {
+      tapTimer = null;
+      passThrough = true;
+      btn.click();
+    }, 250);
   });
 
   root.addEventListener('keydown', (e) => {
@@ -454,6 +558,15 @@ function initProjectPosts() {
 
   buildDots();
   syncCaption();
+  syncButtons();
+
+  // Mở từ link chia sẻ (#du-an-3): hiện đúng dự án đó và cuộn tới phần Dự án
+  const shared = /^#du-an-(\d+)$/.exec(location.hash);
+  if (shared) {
+    const i = Number(shared[1]) - 1;
+    if (i > 0 && i < n) goTo(i, 1);
+    requestAnimationFrame(() => document.getElementById('du-an')?.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  }
 }
 
 /* =========================================================

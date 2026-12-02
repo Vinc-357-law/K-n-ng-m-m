@@ -1201,6 +1201,54 @@ main:focus { outline: none; }
 .ig__like[aria-pressed="true"] svg { fill: currentColor; }
 .ig__save { margin-left: auto; }
 
+/* Bình luận, chia sẻ, lưu: bấm được như nút thích */
+.ig__comment,
+.ig__share,
+.ig__save { cursor: pointer; transition: color var(--dur-fast), scale var(--dur-fast) var(--ease); }
+.ig__comment:hover,
+.ig__share:hover,
+.ig__save:hover { color: var(--ig-muted); }
+.ig__icon:active { scale: .88; }
+.ig__save[aria-pressed="true"] svg { fill: currentColor; }
+
+/* Trái tim lớn giữa ảnh khi nhấp đúp (JS chạy hiệu ứng) */
+.ig__burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 96px;
+  height: 96px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: #fff;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45));
+}
+.ig__burst svg { width: 100%; height: 100%; fill: currentColor; stroke: none; }
+
+/* Thông báo nhỏ ("Đã sao chép link") hiện trên ảnh rồi tự ẩn */
+.ig__post { position: relative; }
+.ig__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  z-index: 4;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(38, 38, 38, .92);
+  color: #fff;
+  font-size: .82rem;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease);
+  pointer-events: none;
+}
+.ig__toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
 /* Chấm chỉ số ảnh: nằm giữa hàng biểu tượng như Instagram */
 .ig__dots {
   position: absolute;

@@ -77,6 +77,11 @@ const DICT = {
     'projects.photos': 'Ảnh trong dự án',
     'projects.photo': 'Ảnh {i}/{n}',
     'projects.like': 'Thích',
+    'projects.comment': 'Bình luận: nhắn cho tôi ở phần Liên hệ',
+    'projects.share': 'Chia sẻ dự án này',
+    'projects.save': 'Lưu',
+    'projects.copied': 'Đã sao chép link',
+    'projects.copyFail': 'Không sao chép được, bạn chép link trên thanh địa chỉ nhé',
 
     'designs.title': 'Thiết kế',
     'designs.lead': 'Mấy thiết kế tôi làm trên Canva. Bấm vào ảnh để xem lớn.',
@@ -191,6 +196,11 @@ const DICT = {
     'projects.photos': 'Photos in this project',
     'projects.photo': 'Photo {i} of {n}',
     'projects.like': 'Like',
+    'projects.comment': 'Comment: send me a message in the Contact section',
+    'projects.share': 'Share this project',
+    'projects.save': 'Save',
+    'projects.copied': 'Link copied',
+    'projects.copyFail': "Couldn't copy. Please copy the link from the address bar",
 
     'designs.title': 'Designs',
     'designs.lead': "Things I've made in Canva. Click one to see it bigger.",

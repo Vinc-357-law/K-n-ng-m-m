@@ -417,6 +417,8 @@ function renderProjects(d) {
 
     slides.push(el('div', {
       class: 'ig__slide', role: 'group', 'aria-roledescription': t('projects.slide'), 'aria-label': ten ? `${label}: ${ten}` : label, hidden,
+      // Khóa nhớ thích/lưu: ảnh bìa giống nhau ở cả hai ngôn ngữ, nên đổi VI/EN vẫn giữ trạng thái
+      dataset: { key: set[0]?.src || `du-an-${i + 1}` },
     }, media));
 
     panels.push(el('div', { class: `ig__panel${hidden ? '' : ' is-active'}`, inert: hidden },
@@ -458,14 +460,18 @@ function renderProjects(d) {
         avatar(),
         el('span', { class: 'ig__user', text: owner || t('projects.title') }),
         el('span', { class: 'ig__more', 'aria-hidden': 'true', text: '•••' })),
-      el('div', { class: 'ig__media' }, slides),
+      el('div', { class: 'ig__media' }, slides,
+        // Trái tim lớn bung ra giữa ảnh khi thả tim (nhấp đúp hoặc bấm nút)
+        el('span', { class: 'ig__burst', 'aria-hidden': 'true' }, igIcon('heart'))),
       el('div', { class: 'ig__actions' },
         el('button', { type: 'button', class: 'ig__icon ig__like', 'aria-pressed': 'false', 'aria-label': t('projects.like') }, igIcon('heart')),
-        el('span', { class: 'ig__icon' }, igIcon('comment')),
-        el('span', { class: 'ig__icon' }, igIcon('send')),
+        el('button', { type: 'button', class: 'ig__icon ig__comment', 'aria-label': t('projects.comment') }, igIcon('comment')),
+        el('button', { type: 'button', class: 'ig__icon ig__share', 'aria-label': t('projects.share') }, igIcon('send')),
         el('div', { class: 'ig__dots', 'aria-label': t('projects.photos') }),
-        el('span', { class: 'ig__icon ig__save' }, igIcon('bookmark'))),
-      el('p', { class: 'ig__caption' })),
+        el('button', { type: 'button', class: 'ig__icon ig__save', 'aria-pressed': 'false', 'aria-label': t('projects.save') }, igIcon('bookmark'))),
+      el('p', { class: 'ig__caption' }),
+      // Thông báo nhỏ kiểu Instagram ("Đã sao chép link")
+      el('p', { class: 'ig__toast', role: 'status', 'aria-live': 'polite' })),
     el('div', { class: 'ig__info' },
       el('div', { class: 'ig__panels' }, panels),
       many && el('div', { class: 'ig__foot' },
