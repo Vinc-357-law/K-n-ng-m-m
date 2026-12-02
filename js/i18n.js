@@ -110,7 +110,6 @@ const DICT = {
     'lightbox.next': 'Ảnh sau',
 
     'footer.made': 'Làm bằng HTML, CSS và JavaScript',
-    'footer.github': 'GitHub (mở tab mới)',
     'footer.music': 'Nhạc nền: “Sad Girl”, Lana Del Rey (album Ultraviolence, 2014). Bản quyền bài hát thuộc về tác giả và hãng đĩa.',
     'footer.purpose': 'Trang web này chỉ phục vụ mục đích bài tập môn học, không dùng cho mục đích thương mại.',
     'music.play': 'Bật nhạc nền: Sad Girl, Lana Del Rey',
@@ -230,7 +229,6 @@ const DICT = {
     'lightbox.next': 'Next image',
 
     'footer.made': 'Made with HTML, CSS and JavaScript',
-    'footer.github': 'GitHub (opens in a new tab)',
     'footer.music': 'Background music: “Sad Girl” by Lana Del Rey (from Ultraviolence, 2014). All rights belong to the songwriters and the record label.',
     'footer.purpose': 'This site was made for a class assignment only. It is not used for any commercial purpose.',
     'music.play': 'Play background music: Sad Girl by Lana Del Rey',

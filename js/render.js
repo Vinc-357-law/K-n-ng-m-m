@@ -556,21 +556,7 @@ function renderFooter(d) {
   const custom = str(d.chan_trang);
   $('#footer-text').textContent = `© ${new Date().getFullYear()} · `
     + (custom || `${ten ? `${ten} · ` : ''}${t('footer.made')}`);
-
-  // Biểu tượng GitHub ở chân trang, lấy từ lien_he.github
-  const github = profileUrl(d.lien_he?.github, 'https://github.com/');
-  if (github) {
-    const ul = $('#footer-links');
-    ul.append(el('li', {},
-      el('a', {
-        href: github,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        'aria-label': t('footer.github'),
-      }, icon('github'), el('span', { text: 'GitHub' })),
-    ));
-    ul.hidden = false;
-  }
+  // GitHub chỉ còn ở phần Liên hệ (chân trang từng có nút thứ hai, chủ trang thấy thừa nên đã bỏ)
 }
 
 /** Đánh số 01, 02… cho các section đang hiện. */

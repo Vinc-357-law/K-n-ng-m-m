@@ -1640,25 +1640,6 @@ main:focus { outline: none; }
   font-size: .85rem;
   text-align: center;
 }
-.footer-links { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color var(--dur-fast), color var(--dur-fast), background-color var(--dur-fast), scale var(--dur-fast) var(--ease);
-}
-.footer-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.footer-links a:active { scale: .95; }
-.footer-links svg { width: 18px; height: 18px; fill: currentColor; transition: transform var(--dur-slow) var(--ease); }
-.footer-links a:hover svg { transform: rotate(-12deg) scale(1.1); }
-
 .noscript {
   position: fixed;
   inset: auto 16px 16px;

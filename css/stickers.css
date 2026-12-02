@@ -1,8 +1,16 @@
-/* Sticker scrapbook dán đè lên mép và góc các khung (danh sách và vị trí: js/stickers.js).
-   - Vị trí là biến CSS do JS đặt: --top/--right/--bottom/--left/--rot (từ 1024px) và bản -sm (màn nhỏ).
+/* Sticker scrapbook dán đè lên viền các khung (danh sách và vị trí: js/stickers.js).
+   - Vị trí là biến CSS do JS đặt: --top/--right/--bottom/--left/--rot và độ lệch neo --ax/--ay (từ 1024px),
+     bản -sm cho màn nhỏ. Neo = đặt sticker ở góc/cạnh khung rồi translate theo % cỡ của chính nó,
+     nên luôn vắt ngang viền dù khung hay sticker to nhỏ thế nào.
    - Màn nhỏ: sticker nhỏ lại (62% ở điện thoại, 80% ở máy tính bảng); mục không có vị trí -sm thì ẩn (.sticker--lg).
    - Chỉ để trang trí: không nhận chuột nên không chặn nút hay ảnh bên dưới. */
-.has-stickers { position: relative; }
+.stk-rel { position: relative; }
+
+/* Thẻ SWOT và khung bài đăng cắt nội dung theo góc bo (overflow: hidden), sẽ cắt luôn phần sticker ló ra ngoài.
+   Có sticker thì mở ra; ảnh đầu thẻ tự bo góc trên (nút ảnh vốn đã overflow: hidden). */
+.card.stk-host,
+.ig__post.stk-host { overflow: visible; }
+.card.stk-host > .media-btn:first-child { border-radius: var(--radius) var(--radius) 0 0; }
 
 .sticker {
   position: absolute;
@@ -15,6 +23,7 @@
   width: calc(var(--w) * var(--k, .62));
   max-width: none;
   height: auto;
+  translate: var(--ax-sm, var(--ax, 0)) var(--ay-sm, var(--ay, 0));
   rotate: var(--rot-sm, var(--rot, 0deg));
   pointer-events: none;
   user-select: none;
@@ -33,23 +42,24 @@
     bottom: var(--bottom, auto);
     left: var(--left, auto);
     width: var(--w);
+    translate: var(--ax, 0) var(--ay, 0);
     rotate: var(--rot, 0deg);
   }
   .sticker--lg { display: block; }
 }
 
 /* Rê chuột vào khung: sticker trên khung đó nhích lên và nghiêng thêm, như bị chạm vào.
-   Dùng transform để không đụng tới rotate/scale/translate mà hiệu ứng dán đang giữ. */
-.has-stickers:not(.hero):hover > .sticker,
-.kunst__item:hover > .sticker {
+   Dùng transform để không đụng tới translate (neo), rotate, scale (hiệu ứng dán). */
+.stk-host:not(.hero):hover > .sticker {
   transform: translateY(-4px) rotate(4deg);
 }
 
+/* Dán: phóng to như đang cầm trên tay, ép xuống hơi lún rồi nảy về đúng cỡ */
 @keyframes stk-press {
-  0%   { opacity: 0; scale: 1.45; translate: 0 -26px; }
-  55%  { opacity: 1; scale: .95; translate: 0 0; }
+  0%   { opacity: 0; scale: 1.5; }
+  55%  { opacity: 1; scale: .94; }
   78%  { scale: 1.03; }
-  100% { opacity: 1; scale: 1; translate: 0 0; }
+  100% { opacity: 1; scale: 1; }
 }
 @keyframes stk-drop {
   from { opacity: 0; scale: 1.5; }
@@ -66,8 +76,8 @@
     animation-delay: calc(var(--i, 0) * 140ms + 250ms);
   }
 
-  /* Trình duyệt có scroll-driven animation: sticker hạ xuống và ép vào khung theo độ cuộn,
-     cuộn ngược thì nhấc lên. Hero: thêm trôi lên nhanh hơn trang khi cuộn đi (timeline --hero ở styles.css). */
+  /* Trình duyệt có scroll-driven animation: sticker ép vào khung theo độ cuộn, cuộn ngược thì nhấc lên.
+     Hero: thêm trôi lên nhanh hơn trang khi cuộn đi (timeline --hero ở styles.css). */
   @supports (animation-timeline: view()) {
     .sticker:not(.sticker--hero) {
       animation: stk-press linear both;
@@ -81,4 +91,8 @@
       animation-range: normal, exit 0% exit 100%;
     }
   }
+
+  /* Mở tab SWOT khác: sticker trong tab vừa hiện "dán" xuống một lần theo thời gian
+     (độ ưu tiên cao hơn quy tắc scroll-driven ở trên) */
+  .swot__panel.is-entering .sticker { animation: stk-press .6s var(--ease) both; animation-delay: .15s; }
 }
