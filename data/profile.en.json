@@ -33,6 +33,14 @@
       {
         "y": "I'm not great at expressing myself in conversation",
         "cach_cai_thien": "I practise by talking with a chatbot I made, working through case studies, and going to astronomy camps where I meet new people."
+      },
+      {
+        "y": "My hands-on BA skills are still thin",
+        "cach_cai_thien": "I'm learning SQL, Excel and Power BI, trying a few business analysis cases, and doing a summer internship to get real work experience."
+      },
+      {
+        "y": "My English isn't good enough for work yet",
+        "cach_cai_thien": "I practise English every day, read about AI in English, and I'm aiming for a certificate before my internship."
       }
     ],
     "opportunities": [
@@ -52,7 +60,7 @@
       }
     ],
     "threats": [
-      "Lots of people can use AI now, so I need real products to show what I can do.",
+      "The job market is crowded: lots of people in my field want BA roles and can use AI too, so I need real products to show what I can do.",
       {
         "y": "Newcomers get hit first. In the US, 22- to 25-year-olds in jobs AI can easily do are 19% less employed than those in jobs AI touches less, mostly because companies are hiring fewer of them."
       },

@@ -38,6 +38,14 @@
         "y": "Khả năng truyền đạt trong trò chuyện chưa tốt",
         "cach_cai_thien": "Tạo chatbot để tập nói chuyện, giải các case tình huống, và đi trại thiên văn để làm quen với mọi người.",
         "anh": "assets/swot/trai-thien-van-giao-luu.jpg"
+      },
+      {
+        "y": "Kỹ năng chuyên môn cho công việc BA còn mỏng",
+        "cach_cai_thien": "Học SQL, Excel và Power BI, làm thử vài case phân tích nghiệp vụ, và đi thực tập hè để làm việc thật."
+      },
+      {
+        "y": "Ngoại ngữ chưa đủ để dùng khi đi làm",
+        "cach_cai_thien": "Luyện tiếng Anh mỗi ngày, đọc tài liệu về AI bằng tiếng Anh, và đặt mục tiêu chứng chỉ trước kỳ thực tập."
       }
     ],
     "opportunities": [
@@ -60,7 +68,7 @@
       }
     ],
     "threats": [
-      "Nhiều người cũng biết dùng AI, nên cần chứng minh bằng sản phẩm cụ thể.",
+      "Cạnh tranh khi đi làm rất lớn: nhiều bạn cùng ngành cũng nhắm vị trí BA và cũng biết dùng AI, nên tôi phải chứng minh bằng sản phẩm cụ thể.",
       {
         "y": "Người mới vào nghề bị ảnh hưởng trước: ở Mỹ, người 22–25 tuổi trong các nghề dễ bị AI làm thay có việc làm thấp hơn 19% so với nhóm ít bị ảnh hưởng, chủ yếu vì công ty tuyển ít đi.",
         "link": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
