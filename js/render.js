@@ -390,6 +390,15 @@ function renderProjects(d) {
   const panels = [];
   const steps = [];
 
+  /** Hàng nút Thích, Bình luận, Chia sẻ, Lưu. middle: phần chen giữa (chấm chỉ số ảnh ở hàng dưới ảnh). */
+  const actionButtons = (middle = null) => [
+    el('button', { type: 'button', class: 'ig__icon ig__like', 'aria-pressed': 'false', 'aria-label': t('projects.like') }, igIcon('heart')),
+    el('button', { type: 'button', class: 'ig__icon ig__comment', 'aria-label': t('projects.comment') }, igIcon('comment')),
+    el('button', { type: 'button', class: 'ig__icon ig__share', 'aria-label': t('projects.share') }, igIcon('send')),
+    middle,
+    el('button', { type: 'button', class: 'ig__icon ig__save', 'aria-pressed': 'false', 'aria-label': t('projects.save') }, igIcon('bookmark')),
+  ];
+
   projects.forEach((p, i) => {
     const ten = str(p.ten);
     const tags = list(p.tags).map(str);
@@ -427,6 +436,8 @@ function renderProjects(d) {
       tags.length > 0 && el('ul', { class: 'ig__tags', 'aria-label': t('projects.tags') },
         // Hashtag kiểu Instagram: bỏ khoảng trắng, viết hoa đầu mỗi chữ cho dễ đọc ("Sự kiện" → #SựKiện)
         tags.map((tag) => el('li', { text: `#${tag.split(/\s+/).map((w) => w.charAt(0).toLocaleUpperCase() + w.slice(1)).join('')}` }))),
+      // Hàng ♡ 💬 ➤ ⊡ trong ô chữ, như Instagram bản máy tính; chung trạng thái với hàng dưới ảnh
+      el('div', { class: 'ig__actions ig__actions--panel' }, actionButtons()),
       links.length > 0 && el('div', { class: 'ig__links' }, links.map((l) => el('a', {
         class: 'card__link ig__link',
         href: l.href,
@@ -468,11 +479,7 @@ function renderProjects(d) {
         el('button', { type: 'button', class: 'ig__nav ig__nav--next', dataset: { photoNav: 'next' }, 'aria-label': t('lightbox.next'), hidden: true }, igIcon('next')),
         el('span', { class: 'ig__count', 'aria-hidden': 'true', hidden: true })),
       el('div', { class: 'ig__actions' },
-        el('button', { type: 'button', class: 'ig__icon ig__like', 'aria-pressed': 'false', 'aria-label': t('projects.like') }, igIcon('heart')),
-        el('button', { type: 'button', class: 'ig__icon ig__comment', 'aria-label': t('projects.comment') }, igIcon('comment')),
-        el('button', { type: 'button', class: 'ig__icon ig__share', 'aria-label': t('projects.share') }, igIcon('send')),
-        el('div', { class: 'ig__dots', 'aria-label': t('projects.photos') }),
-        el('button', { type: 'button', class: 'ig__icon ig__save', 'aria-pressed': 'false', 'aria-label': t('projects.save') }, igIcon('bookmark'))),
+        actionButtons(el('div', { class: 'ig__dots', 'aria-label': t('projects.photos') }))),
       el('p', { class: 'ig__caption' }),
       // Thông báo nhỏ kiểu Instagram ("Đã sao chép link")
       el('p', { class: 'ig__toast', role: 'status', 'aria-live': 'polite' })),

@@ -285,8 +285,11 @@ function initProjectPosts() {
   const media = root.querySelector('.ig__media');
   const dotsBox = root.querySelector('.ig__dots');
   const caption = root.querySelector('.ig__caption');
-  const like = root.querySelector('.ig__like');
-  const save = root.querySelector('.ig__save');
+  // Nút Thích/Lưu có ở hai chỗ (dưới ảnh và trong ô chữ): luôn đặt trạng thái cho tất cả
+  const likes = [...root.querySelectorAll('.ig__like')];
+  const saves = [...root.querySelectorAll('.ig__save')];
+  const like = likes[0];
+  const press = (btns, v) => btns.forEach((b) => b.setAttribute('aria-pressed', String(v)));
   const comment = root.querySelector('.ig__comment');
   const burst = root.querySelector('.ig__burst');
   const toast = root.querySelector('.ig__toast');
@@ -315,8 +318,8 @@ function initProjectPosts() {
   const saved = store('ig-saved');
   const keyOf = (i) => slides[i].dataset.key || String(i);
   const syncButtons = () => {
-    like.setAttribute('aria-pressed', String(liked.has(keyOf(current))));
-    save.setAttribute('aria-pressed', String(saved.has(keyOf(current))));
+    press(likes, liked.has(keyOf(current)));
+    press(saves, saved.has(keyOf(current)));
   };
   const pop = (btn) => {
     if (!prefersReduced()) btn.animate([{ scale: 1 }, { scale: 1.35 }, { scale: 0.92 }, { scale: 1 }], { duration: 450, easing: 'ease-out' });
@@ -332,10 +335,10 @@ function initProjectPosts() {
     ], { duration: 900, easing: 'ease-out' });
   };
   /** on: true/false để đặt hẳn, bỏ trống để bật/tắt. withBurst: tim lớn giữa ảnh (nhấp đúp). */
-  function setLike(on, withBurst = false) {
+  function setLike(on, withBurst = false, btn = like) {
     const v = liked.toggle(keyOf(current), on);
-    like.setAttribute('aria-pressed', String(v));
-    if (v) { pop(like); if (withBurst) showBurst(); }
+    press(likes, v);
+    if (v) { pop(btn); if (withBurst) showBurst(); }
   }
 
   let toastTimer;
@@ -505,11 +508,13 @@ function initProjectPosts() {
     if (step) { const i = steps.indexOf(step); goTo(i, i > current ? 1 : -1); return; }
     const dot = e.target.closest('.ig__dot');
     if (dot) { showPhoto(Number(dot.dataset.photo)); return; }
-    if (e.target.closest('.ig__like')) { setLike(); return; }
-    if (e.target.closest('.ig__save')) {
+    const likeBtn = e.target.closest('.ig__like');
+    if (likeBtn) { setLike(undefined, false, likeBtn); return; }
+    const saveBtn = e.target.closest('.ig__save');
+    if (saveBtn) {
       const v = saved.toggle(keyOf(current));
-      save.setAttribute('aria-pressed', String(v));
-      if (v) pop(save);
+      press(saves, v);
+      if (v) pop(saveBtn);
       return;
     }
     if (e.target.closest('.ig__comment')) { goComment(); return; }
