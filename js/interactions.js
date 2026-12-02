@@ -379,13 +379,16 @@ function initScrollSpy() {
 
 /* =========================================================
    7b. Khung ảnh KUNST + đĩa than ở "Về tôi"
-   - Cuộn tới: các khung rơi vào chỗ, đĩa trượt ra khỏi bìa (CSS theo .is-in).
-   - Đang cuộn qua: đĩa quay theo thanh cuộn (xuống thì quay tới, lên thì quay lui),
-     có quán tính nhẹ. Không cuộn thì đĩa đứng yên, không có vòng lặp chạy mãi.
+   - Cuộn tới: các khung rơi vào chỗ, đĩa trượt sang trái và lăn ra (CSS theo .is-in).
+   - Lăn xong: đĩa tự quay chậm như đang phát nhạc.
+   - Cuộn: đĩa quay nhanh thêm theo thanh cuộn (xuống quay tới, lên quay lui) rồi chậm về tốc độ phát.
+   - Ra khỏi màn hình: dừng vòng requestAnimationFrame, không tốn máy.
    Vị trí khung, góc nghiêng, hover trái/phải nằm hết trong CSS.
    ========================================================= */
-const VINYL_DEG_PER_PX = 0.45; // cuộn 800px ≈ 1 vòng
-const VINYL_EASE = 0.12;       // mỗi khung hình đuổi 12% quãng còn lại → dừng êm
+const VINYL_PLAY_DEG_PER_S = 60; // tự quay: 6 giây một vòng
+const VINYL_DEG_PER_PX = 0.45;   // cuộn 800px ≈ thêm 1 vòng
+const VINYL_EASE = 0.12;         // mỗi khung hình nhả 12% phần quay thêm còn lại → chậm dần êm
+const VINYL_ROLL_MS = 1450;      // khớp CSS: trễ .35s + lăn 1.1s
 
 function initKunst() {
   const box = document.getElementById('about-photos');
@@ -397,39 +400,54 @@ function initKunst() {
 
   // Quan sát chính khối ảnh (không phải cả section): section trên điện thoại cao hơn
   // 3 lần màn hình nên ngưỡng 0.3 của section sẽ không bao giờ đạt.
+  const disc = box.querySelector('.vinyl__disc');
+  let angle = 0;      // góc JS (cộng dồn với góc lăn của CSS)
+  let extra = 0;      // phần quay thêm do cuộn, chưa nhả hết
+  let playing = false;
+  let visible = false;
+  let lastY = window.scrollY;
+  let lastT = 0;
+  let raf = 0;
+
+  const frame = (now) => {
+    const dt = Math.min((now - lastT) / 1000, 0.05); // tab ẩn lâu rồi quay lại: không nhảy góc
+    lastT = now;
+    const kick = extra * VINYL_EASE;
+    extra -= kick;
+    if (Math.abs(extra) < 0.05) extra = 0;
+    angle = (angle + (playing ? VINYL_PLAY_DEG_PER_S * dt : 0) + kick) % 360;
+    disc.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+    raf = visible && (playing || extra) ? requestAnimationFrame(frame) : 0;
+  };
+  const run = () => {
+    if (raf || !disc || !visible) return;
+    lastT = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
       show();
       io.disconnect();
+      // lăn ra xong mới bắt đầu tự quay
+      setTimeout(() => { playing = true; run(); }, VINYL_ROLL_MS);
     }
   }, { threshold: 0.3 });
   io.observe(box);
 
-  const disc = box.querySelector('.vinyl__disc');
   if (!disc) return;
-  let target = 0;
-  let current = 0;
-  let lastY = window.scrollY;
-  let visible = false;
-  let raf = 0;
-
-  const step = () => {
-    current += (target - current) * VINYL_EASE;
-    if (Math.abs(target - current) < 0.05) current = target;
-    disc.style.transform = `rotate(${current.toFixed(2)}deg)`;
-    raf = current === target ? 0 : requestAnimationFrame(step);
-  };
 
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     lastY = window.scrollY;
+    run();
   }).observe(box);
 
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     if (visible) {
-      target += (y - lastY) * VINYL_DEG_PER_PX;
-      if (!raf) raf = requestAnimationFrame(step);
+      extra += (y - lastY) * VINYL_DEG_PER_PX;
+      run();
     }
     lastY = y;
   }, { passive: true });
