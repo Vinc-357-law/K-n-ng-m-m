@@ -65,6 +65,7 @@
 | 02/12/2026 | Thay banner Men's Day bằng bản đã sửa chính tả | Bản đầu ghi nhầm "Internaltional". Chủ trang sửa trong Canva và gửi lại, ảnh được thay ở cùng đường dẫn (1600×960, 194 KB) nên dữ liệu không đổi |
 | 02/12/2026 | Thêm 4 cơ hội và 4 thách thức về AI và kinh tế, lấy từ nguồn trên mạng | Cơ hội: kinh tế số Việt Nam 2025 (e-Conomy SEA), khoảng trống giữa "dùng AI" và "nhân rộng AI" (McKinsey 2025), thiếu nhân lực AI và dữ liệu, Luật Trí tuệ nhân tạo. Thách thức: người mới vào nghề bị ảnh hưởng trước (Stanford 2026), 40% việc làm chịu tác động của AI (IMF), kỹ năng con người lên giá (WEF 2025), Luật Bảo vệ dữ liệu cá nhân. Không ghi tên nguồn ra chữ: bấm vào ô là mở trang nguồn trong tab mới. Rê chuột thì ô sáng viền và hiện ↗. Bản EN ưu tiên nguồn tiếng Anh |
 | 02/12/2026 | Dọn file thừa: gỡ bản mẫu `?data=mau` | Xoá `data/profile.mau.json`, 10 ảnh SVG trong `assets/mau/`, 3 file `.gitkeep` ở thư mục đã có ảnh. Gỡ code đi kèm: logic chọn bản mẫu và nhãn "Đang xem dữ liệu mẫu" (`main.js`), link "Mở bản mẫu" khi hồ sơ trống (`render.js`), 3 chuỗi dịch × 2 ngôn ngữ (`i18n.js`), khối `.demo-badge` (`styles.css`), dòng `assets/mau/` trong `assets/README.md`. Ảnh/video gốc ở máy (đã nằm trong `.gitignore`) giữ nguyên theo ý chủ trang |
+| 02/12/2026 | Chuyển hiệu ứng cuộn sang Scroll-driven Animation (phương án B) | CSS `animation-timeline: scroll()` / `view()`: chuyển động chạy theo thanh cuộn, cuộn ngược thì lùi. Gồm thanh tiến độ, hero parallax, gạch tiêu đề, khối nội dung, timeline Mục tiêu, thẻ dự án và ô Thiết kế so le, nền ảnh trôi. Đĩa than giữ nguyên. Xem mục 4 và 5 |
 
 ## 4. Quyết định thiết kế
 
@@ -83,7 +84,7 @@
 - **Một màu nhấn duy nhất:** video tham khảo 1 dùng mỗi nhóm một màu. Ở đây chỉ dùng một màu nhấn, 4 tab SWOT phân biệt bằng chữ cái lớn S, W, O, T.
 - **Font:** tiêu đề dùng **Playfair Display** in nghiêng (serif cổ điển, giống tiêu đề "About Me" trong video 2). Nội dung dùng **Be Vietnam Pro**, dễ đọc trên điện thoại. Cả hai hỗ trợ đầy đủ dấu tiếng Việt. Từ phong cách B, serif nghiêng chỉ dùng ở 4 chỗ: tên, tiêu đề section, câu sứ mệnh, chữ cái đầu đoạn. Các nhãn nhỏ (dòng số báo, dải chữ chạy, chữ S/W/O/T, "Ngắn hạn/Dài hạn") dùng Be Vietnam Pro, nhiều chỗ viết hoa giãn chữ kiểu tạp chí.
 - **Phong cách B, nhịp tạp chí:** phân tích ban đầu cho thấy trang theo phong cách tạp chí nhưng có tới 9 animation chạy liên tục ở màn hình đầu, nên mắt không biết nhìn vào đâu. Nguyên tắc mới: hiệu ứng nào chạy khi người xem làm gì đó (bấm, rê chuột, cuộn tới) thì giữ; hiệu ứng tự chạy mãi thì bỏ. Mỗi section chỉ có một khoảnh khắc chuyển động chính. Cả trang dùng một đường cong `cubic-bezier(.2, .8, .2, 1)` và hai mức thời lượng: `--dur-fast` 0.3s cho phản hồi khi rê chuột/bấm, `--dur-slow` 0.7s cho phần tử xuất hiện.
-- **Chi tiết tạp chí:** dòng mở đầu hero kiểu số báo "SỐ 01 · THÁNG 12/2026" (tháng năm tự cập nhật); nhãn section "01 — VỀ TÔI"; đường kẻ mảnh dưới mỗi tiêu đề chạy ra một lần khi cuộn tới; dự án chưa có ảnh có bìa chữ (chữ cái đầu lớn và tên thẻ).
+- **Chi tiết tạp chí:** dòng mở đầu hero kiểu số báo "SỐ 01 · THÁNG 12/2026" (tháng năm tự cập nhật); nhãn section "01 — VỀ TÔI"; đường kẻ mảnh dưới mỗi tiêu đề vẽ dài ra theo độ cuộn; dự án chưa có ảnh có bìa chữ (chữ cái đầu lớn và tên thẻ).
 - **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
@@ -96,6 +97,11 @@
 - **Nửa đĩa ở lề trái màn hình:** bản đầu đặt tâm đĩa ở mép trái chồng khung (đĩa 370px). Chủ trang khoanh lại kích thước mong muốn trên ảnh chụp: đĩa gấp đôi, tâm ở mép trái **màn hình**. Đĩa giờ là một ô lưới riêng nằm chung vùng "photos" với khối ảnh, canh giữa theo chiều dọc khối ảnh; `margin-left` kéo nó từ mép nội dung ra mép màn hình: `-((100vw - min(100vw, 1120px)) / 2 + lề trong) - đường kính / 2`. Lề trên/dưới âm để đĩa to hơn khối ảnh mà không làm section cao thêm. Đường kính `clamp(560px, 48vw, 820px)` ở máy tính, `min(64vw, 300px)` ở điện thoại. Phần thò ra ngoài màn hình bị `body { overflow-x: hidden }` cắt, không sinh thanh cuộn ngang. Đo ở 375, 1024, 1280, 1700px: tâm đĩa đúng x = 0 và trùng tâm khối ảnh.
 - **Khung ảnh nằm trên đĩa (từ 1024px):** nếu khung bám cột giữa trang thì màn hình càng rộng càng xa đĩa (1700px: khe 100px, chủ trang thấy giãn cách kỳ). Khối ảnh lùi sang trái một đoạn `--about-shift = khoảng cách mép nội dung → mép màn hình + 42% bề ngang khối ảnh − 0.46 × bán kính đĩa`, nên mép trái chồng khung luôn ở khoảng 0.4 bán kính đĩa, ngay cạnh nhãn (nhãn = 0.36 bán kính); hệ số 0.46 vì khung nghiêng nên mép thật lệch trái thêm khoảng 0.06. Bản đầu dùng 0.66 (khung chỉ đè rìa đĩa); chủ trang chọn đặt khung hẳn lên đĩa nhưng chừa nhãn. Cột ảnh hẹp lại đúng đoạn đó nên cột chữ dịch sang trái theo; tiêu đề và đoạn chữ rộng tối đa 640px, canh trái, lùi vào tối đa 40px (`margin-left: clamp(0px, (100% − 640px) / 2, 40px)`). Đo được: mép khung / bán kính đĩa = 0.37–0.40 ở 375–1700px; khoảng cách ảnh → chữ 51px (1024), 84px (1280), 91px (1440 và 1700). Điện thoại: 3 khung dịch trái, rộng 33%, khung đầu bắt đầu ngay cạnh nhãn. Lăn ra dùng thuộc tính `rotate` của CSS (200° → 0°, ngược chiều kim đồng hồ khi trượt sang trái), còn tự quay và quay theo cuộn dùng `transform` do JS đặt; hai thuộc tính cộng dồn nên không giật khi chuyển từ lăn sang quay.
 - **Bố cục "Về tôi":** điện thoại xếp tiêu đề → ảnh → chữ, 3 khung nằm ngang chồng mép, đĩa ló lên phía sau khung giữa. Từ 1024px: cột ảnh bên trái, 3 khung xếp chéo dọc như ảnh mẫu, đĩa trượt sang trái; tiêu đề và chữ bên phải. Chú thích ảnh (`mo_ta`) viết lên lề giấy dưới khung bằng serif nghiêng như chữ ghi tay; khung nhỏ hơn 180px (điện thoại) thì ẩn chú thích, mô tả vẫn có trong lightbox và nhãn đọc màn hình. Bố cục có chỗ cho 3 ảnh đầu của `anh_ve_toi`.
+- **Scroll-driven Animation (CSS, mục 20 trong `styles.css`):** hiệu ứng cuộn trước đây bật một lần bằng IntersectionObserver; giờ gắn thẳng vào thanh cuộn, cuộn tới đâu chạy tới đó, chạy trên luồng compositor nên mượt hơn và không cần JS.
+  - **Mốc chạy:** đo bằng vh từ lúc mép trên phần tử chạm đáy màn hình (`animation-range: cover 0% cover 30vh`), không đo bằng % chiều cao phần tử. Nhờ vậy khối cao như SWOT cũng rõ hẳn khi mép trên còn ở 2/3 dưới màn hình, chứ không mờ suốt lúc đang đọc. Khối cuối trang (Liên hệ) vẫn chạy hết khi cuộn chạm đáy, đã đo ở 375, 1280, 1700px.
+  - **Timeline Mục tiêu:** thu "màn hình" của timeline về một dải mỏng ở 58–60% chiều cao (`view-timeline-inset: 58% 40%`), nên đường màu luôn đổ tới ngang tầm mắt, chấm mốc sáng đúng lúc đường màu chạm tới.
+  - **Ảnh trong thẻ:** `.card` và nút ảnh có `overflow: hidden`, tức là "khung cuộn" riêng, nên `view()` ẩn danh sẽ bám nhầm vào khung đó. Ảnh nền mờ dùng timeline có tên `--media` khai báo trên chính thẻ. Chỉ nền mờ trôi ±4% (nền phóng 1.2 lần nên dư 10%, không lộ mép nhòe); ảnh chính đứng yên nên sản phẩm vẫn hiện trọn.
+  - **Tương thích:** bọc trong `@supports (animation-timeline: view())`. Chrome/Edge 115+, Safari 26+ chạy bản mới; Firefox giữ nguyên hiệu ứng IntersectionObserver cũ. Bộ lọc dự án vẫn dùng hiệu ứng `panelIn` theo thời gian (class `is-entering` có độ ưu tiên cao hơn).
 - **Ảnh nhẹ:** ảnh chuyển sang JPG, cạnh dài tối đa 1600px, mỗi ảnh dưới 350 KB.
 - **Hai ngôn ngữ:** chữ giao diện (menu, tiêu đề, nút, thông báo) nằm trong `js/i18n.js`. Nội dung cá nhân tiếng Anh nằm trong `data/profile.en.json`. File này chỉ chứa chữ: trang ghép nó lên `profile.json`, nên ảnh và link chỉ cần khai một lần. Mục nào chưa dịch thì hiện tiếng Việt. Bản tiếng Anh viết theo giọng tự nhiên, như chủ trang tự kể, không dùng cụm từ sáo.
 - **Chọn ngôn ngữ:** thứ tự ưu tiên là `?lang=` trên URL, rồi lựa chọn đã lưu, rồi mặc định tiếng Việt. Đổi ngôn ngữ thì trang tải lại, giữ đúng section đang đọc, bỏ qua hiệu ứng mở đầu. Thẻ `<html lang>` đổi theo để trình đọc màn hình đọc đúng giọng. Link `?lang=en` mở thẳng bản tiếng Anh.
@@ -109,7 +115,10 @@
 | Nút "Chi tiết ↓" | Cuộn xuống phần nội dung đầu tiên đang hiện. Vệt sáng chạy quanh viền (`conic-gradient` theo `@property --angle`) chạy đúng 1 vòng khi phần mở đầu hero xong, rê chuột hoặc focus thì chạy lại (Web Animations API). Trên máy có chuột, nút nhích theo con trỏ tối đa 7px |
 | Nhịp mở đầu hero | Tên ghép lại → câu định vị hiện dần → viền nút "Chi tiết" chạy một vòng. Ba bước nối tiếp, không chồng lên nhau |
 | Khối trượt | Menu, tab SWOT và chip lọc dùng chung một hàm `createIndicator()`: khối màu trượt từ mục cũ sang mục mới trong 0.3s. Tự đặt lại khi đổi kích thước màn hình |
-| Đường kẻ dưới tiêu đề | Kẻ mảnh màu nhấn nhạt dần, chạy dài ra một lần khi tiêu đề section hiện lên |
+| Đường kẻ dưới tiêu đề | Kẻ mảnh màu nhấn nhạt dần, vẽ dài ra theo độ cuộn: bắt đầu khi tiêu đề vào gần đáy màn hình, vẽ xong khi tiêu đề lên tới khoảng giữa (scroll-driven) |
+| Hero lùi xa khi cuộn | Cuộn khỏi hero thì tên, câu định vị và nút trôi lên chậm hơn trang (parallax, tụt lại 26vh), thu nhỏ còn 90% và mờ hẳn khi hero đi qua 85% (scroll-driven) |
+| Khối nội dung hiện theo cuộn | Mọi khối `.reveal` trượt lên 32px và rõ dần đúng theo độ cuộn, xong trong 30vh đầu tiên kể từ lúc chạm đáy màn hình. Cuộn ngược thì lùi lại (scroll-driven) |
+| Thẻ dự án, ô Thiết kế so le | Mỗi thẻ nổi lên 56px, phóng từ 94%, cột sau chậm hơn cột trước 3–4vh nên hàng thẻ lên theo hình bậc thang. Ảnh nền mờ trong khung trôi ngược chiều cuộn, tạo chiều sâu (scroll-driven) |
 | Nút viền, nút liên hệ | Màu nhấn dâng từ dưới lên khi rê chuột |
 | "Xem dự án ↗" | Gạch chân chạy dần ra, mũi tên nhích chéo lên |
 | Nút gửi form | Vòng xoay khi đang gửi, gửi xong hiện "Đã gửi ✓" trong 3 giây |
@@ -119,14 +128,14 @@
 | Câu định vị hiện dần | Từng chữ hiện mờ dần, nổi nhẹ lên, cả câu xong trong khoảng 1 giây (trước đây là gõ từng ký tự, mất khoảng 7 giây). Trình đọc màn hình đọc cả câu một lần |
 | Tab SWOT | 4 tab có ARIA `tablist`. Bấm hoặc dùng phím ←, →, Home, End. Nội dung đổi có hiệu ứng mờ và trượt. Mục nào trống thì không có tab |
 | Dải chữ chạy | Lấy các điểm mạnh chạy ngang liên tục (48 giây một vòng), rê chuột vào thì dừng. Đây là animation lặp duy nhất còn lại trên trang |
-| Mục tiêu dạng timeline | Hai cột ngắn hạn và dài hạn, từng mốc hiện dần khi cuộn tới (IntersectionObserver) |
+| Mục tiêu dạng timeline | Hai cột ngắn hạn và dài hạn. Đường dọc đổ màu từ trên xuống theo độ cuộn, tới mốc nào thì chấm mốc đó sáng lên và nảy nhẹ; cuộn ngược thì rút lại (scroll-driven) |
 | Lọc dự án | Chip lọc tự sinh từ các thẻ, đếm số dự án đang hiện cho trình đọc màn hình |
 | Xem ảnh lớn | Bấm ảnh để phóng to, chuyển ảnh bằng ← →, Esc hoặc bấm nền để đóng, trả focus về ảnh vừa bấm |
-| Menu theo vị trí cuộn | Mục đang xem được tô màu, thanh tiến độ cuộn ở trên cùng |
+| Menu theo vị trí cuộn | Mục đang xem được tô màu. Thanh tiến độ cuộn ở trên cùng chạy bằng CSS `scroll(root)`, không cần JS nghe sự kiện cuộn (trình duyệt cũ vẫn dùng JS) |
 | Sáng/tối | Nút chuyển, lưu vào `localStorage`, đặt theme trước khi trang hiện nên không chớp màu. Mặt trời xoay lặn xuống, mặt trăng mọc lên |
 | Form liên hệ | Gửi qua Formspree bằng `fetch`, báo lỗi bằng tiếng Việt, có ô bẫy spam. Không có endpoint thì ẩn form |
 | Ẩn phần trống | Trường trống thì ẩn phần đó và mục menu tương ứng, đánh số lại các section |
-| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, câu hiện dần, dải chữ chạy, viền sáng và nút nhích theo chuột. Khối trượt đặt thẳng vào chỗ, đường kẻ dưới tiêu đề hiện sẵn |
+| Giảm chuyển động | Người dùng bật `prefers-reduced-motion` thì tắt chữ bay, câu hiện dần, dải chữ chạy, viền sáng và nút nhích theo chuột. Khối trượt đặt thẳng vào chỗ, đường kẻ dưới tiêu đề hiện sẵn. Toàn bộ hiệu ứng scroll-driven cũng tắt (nội dung hiện sẵn, timeline tô sẵn), chỉ giữ thanh tiến độ vì nó chỉ báo vị trí |
 | Đã bỏ theo phong cách B | 3 quả cầu trôi và vòng tròn xoay ở hero, con trỏ nhấp nháy, mũi tên nhún ở nút "Chi tiết", nút liên hệ lơ lửng |
 | Khung KUNST + đĩa than "Về tôi" (thay card stack từ 02/12) | Khi khối ảnh hiện 30% trong màn hình: 3 khung rơi vào chỗ (mờ → rõ, trồi lên 28px, mỗi khung trễ 80ms), đồng thời đĩa lăn từ ngoài mép trái màn hình vào (1.1s, quay theo chiều kim đồng hồ) cho tới khi tâm đĩa nằm đúng mép màn hình. Lăn xong thì đĩa tự quay 60°/s (6 giây một vòng). Khi cuộn: đĩa quay thêm 0.45°/px (xuống quay tới, lên quay lui), phần quay thêm nhả dần 12% mỗi khung hình nên chậm êm về tốc độ phát. Ra khỏi màn hình thì dừng vòng `requestAnimationFrame`. Rê chuột hoặc focus vào khung: khung lẻ dạt trái, khung chẵn dạt phải 18px, nhấc 6px, nghiêng còn 40%, phóng 4%, bóng đậm hơn và nổi lên trên. Rê vào khung giữa thì đĩa trượt ra thêm. Bấm khung mở ảnh lớn. Bật giảm chuyển động: hiện sẵn trạng thái cuối, đĩa không quay |
 | Card stack ảnh "Về tôi" (đã thay) | 3 thẻ ảnh chồng ở giữa, thẻ đầu nằm trên cùng, bóng đổ rõ hơn. Mỗi thẻ sâu hơn lệch lên 8px, nghiêng thêm 2°, nhỏ đi 3% và mờ dần. Khi card stack hiện 30% trong màn hình (IntersectionObserver), các thẻ xòe ra thành hàng ngang cách đều, nghiêng về 0, mỗi thẻ trễ 80ms, chạy 0.7s với `cubic-bezier(0.2, 0.8, 0.2, 1)`. Rê chuột vào thẻ trên cùng (hoặc thẻ bất kỳ khi đã xòe) thì thẻ nhấc lên 6px và bóng đổ đậm hơn. Dưới 768px xòe thành cột dọc so le trái phải. Bật giảm chuyển động thì hiện luôn trạng thái đã xòe, không animation. Alt của ảnh lấy từ `mo_ta`, bấm ảnh để phóng to |
@@ -142,6 +151,17 @@
 - lightbox mở, chuyển ảnh, đóng và trả focus đúng
 - theme được nhớ sau khi tải lại trang
 - chế độ giảm chuyển động hiện ngay toàn bộ nội dung
+
+**Kiểm tra scroll-driven (02/12/2026):** Edge headless qua DevTools Protocol, cuộn tới từng mốc rồi đọc giá trị đã tính, ở 375, 1280 và 1700px:
+
+- cả 24 khối: chưa chạy khi mép trên ở 92% màn hình, rõ hẳn khi ở 55%
+- hero ở 25%, 50%, 85% chiều cao: độ rõ 0.68, 0.35, 0; tụt lại 76, 151, 234px (1280px)
+- gạch tiêu đề vẽ được 25%, 67%, 100% khi tiêu đề ở 85%, 70%, 45% màn hình
+- timeline đổ 32%, 68%, 100% đúng vị trí dải 59%; chấm mốc sáng đúng lượt
+- cuộn chạm đáy: thanh tiến độ đầy, tiêu đề và link Liên hệ rõ hẳn
+- đổi bộ lọc dự án rồi về "Tất cả": thẻ không bị kẹt mờ
+- không tràn ngang; console không lỗi
+- giảm chuyển động: mọi khối rõ sẵn, hero đứng yên, timeline tô sẵn
 
 ## 6. Việc còn lại
 

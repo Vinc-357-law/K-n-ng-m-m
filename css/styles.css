@@ -1542,3 +1542,130 @@ main:focus { outline: none; }
   max-width: 100%;
   max-height: calc(100dvh - 150px);
 }
+
+/* ---------- 20. Scroll-driven animation ----------
+   Chuyển động gắn theo thanh cuộn (animation-timeline: scroll() / view()): cuộn tới đâu chạy tới đó, cuộn ngược thì lùi.
+   - Chỉ bật khi trình duyệt hỗ trợ (Chrome/Edge 115+, Safari 26+). Firefox giữ hiệu ứng JS cũ (IntersectionObserver).
+   - Người chọn giảm chuyển động: tắt hết, trừ thanh tiến độ (chỉ phản ánh vị trí cuộn).
+   - Mốc chạy xong đo bằng vh kể từ lúc mép trên phần tử chạm đáy màn hình ("cover 0%"), nên khối cao hay thấp
+     đều rõ hẳn khi mép trên còn ở 2/3 dưới màn hình, và khối cuối trang vẫn chạy hết khi cuộn chạm đáy.
+   - .card, .media-btn có overflow: hidden (là "khung cuộn" với view() ẩn danh), nên ảnh bên trong
+     dùng timeline có tên --media khai báo trên chính thẻ, không dùng view(). */
+@supports (animation-timeline: view()) {
+  /* 1. Thanh tiến độ trên cùng: theo thanh cuộn của trang, không cần JS */
+  .scroll-progress span {
+    transform: none;
+    animation: sd-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 2. Hero: chữ trôi lên chậm hơn trang (parallax), thu nhỏ và mờ dần như lật sang trang mới */
+    .hero { view-timeline: --hero block; }
+    .hero__inner {
+      animation: sd-hero-out linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 85%;
+    }
+
+    /* 4. Khối nội dung: trượt lên, rõ dần theo độ cuộn */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: sd-rise linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 30vh;
+    }
+
+    /* 3. Gạch dưới tiêu đề vẽ dài ra theo độ cuộn */
+    .section__head { view-timeline: --head block; }
+    .section__head::after {
+      transition: none;
+      animation: sd-draw linear both;
+      animation-timeline: --head;
+      animation-range: cover 6vh cover 42vh;
+    }
+
+    /* 5. Mục tiêu: đường dọc đổ màu tới đâu, chấm mốc sáng tới đó.
+       Thu "màn hình" của timeline về một dải mỏng ở 58–60% chiều cao: cover 0% → 100% là lúc dải đó
+       quét từ mép trên tới mép dưới của khối, nên đường màu luôn dừng ngang tầm mắt. */
+    .timeline {
+      view-timeline: --goal block;
+      view-timeline-inset: 58% 40%;
+    }
+    .timeline::before {
+      background:
+        linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 0% no-repeat,
+        var(--border);
+      animation: sd-fill linear both;
+      animation-timeline: --goal;
+    }
+    .timeline li { view-timeline: --step block; view-timeline-inset: 58% 40%; }
+    .timeline li::before {
+      transition: none;
+      animation: sd-dot linear both;
+      animation-timeline: --step;
+      animation-range: cover 4px cover 20px;
+    }
+
+    /* 6. Thẻ dự án và ô Thiết kế: nổi lên so le theo cột (--lag) */
+    .cards > li,
+    .gallery > li {
+      animation: sd-card linear both;
+      animation-timeline: view();
+      animation-range: cover var(--lag, 0vh) cover calc(32vh + var(--lag, 0vh));
+    }
+    /* Lúc đổi bộ lọc, .cards > li.is-entering (độ ưu tiên cao hơn) vẫn chạy panelIn theo thời gian như cũ */
+
+    /* Ảnh nền mờ trong khung trôi ngược chiều cuộn (ảnh chính đứng yên, sản phẩm vẫn hiện trọn) */
+    .card,
+    .gallery > li { view-timeline: --media block; }
+    .media-btn__bg {
+      animation: sd-drift linear both;
+      animation-timeline: --media;
+    }
+    .card__cover-mark {
+      animation: sd-mark linear both;
+      animation-timeline: --media;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    .cards > li:nth-child(2n),
+    .gallery > li:nth-child(3n + 2) { --lag: 4vh; }
+    .gallery > li:nth-child(3n) { --lag: 8vh; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .cards > li:nth-child(n) { --lag: 0vh; }
+    .cards > li:nth-child(3n + 2) { --lag: 4vh; }
+    .cards > li:nth-child(3n) { --lag: 8vh; }
+    .gallery > li:nth-child(n) { --lag: 0vh; }
+    .gallery > li:nth-child(4n + 2) { --lag: 3vh; }
+    .gallery > li:nth-child(4n + 3) { --lag: 6vh; }
+    .gallery > li:nth-child(4n) { --lag: 9vh; }
+  }
+}
+
+@keyframes sd-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sd-hero-out {
+  to { translate: 0 26vh; scale: .9; opacity: 0; }
+}
+@keyframes sd-rise {
+  from { opacity: 0; translate: 0 32px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes sd-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sd-fill { to { background-size: 100% 100%, auto; } }
+@keyframes sd-dot {
+  from { background-color: var(--bg); scale: 1; }
+  60%  { scale: 1.35; }
+  to   { background-color: var(--accent); scale: 1; }
+}
+@keyframes sd-card {
+  from { opacity: 0; translate: 0 56px; scale: .94; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+/* Nền mờ phóng 1.2 lần nên dư 10% mỗi phía; trôi ±4% để mép nhoè của blur không lộ ra */
+@keyframes sd-drift { from { translate: 0 -4%; } to { translate: 0 4%; } }
+@keyframes sd-mark  { from { translate: 0 -18px; } to { translate: 0 18px; } }

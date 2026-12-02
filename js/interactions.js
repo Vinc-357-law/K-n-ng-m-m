@@ -364,6 +364,8 @@ function initScrollSpy() {
     document.querySelectorAll('main > section:not([hidden])').forEach((s) => io.observe(s));
   }
 
+  // Trình duyệt có scroll-driven animation: CSS (mục 20) tự vẽ thanh tiến độ, không cần nghe sự kiện cuộn
+  if (window.CSS?.supports?.('animation-timeline: scroll()')) return;
   const bar = document.querySelector('.scroll-progress span');
   let ticking = false;
   const update = () => {
