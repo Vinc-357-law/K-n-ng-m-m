@@ -99,8 +99,18 @@
       "tags": ["AI", "Events"]
     },
     {
-      "ten": "My web and app portfolio",
-      "mo_ta": "Where I keep the websites and apps I've made.",
+      "ten": "Websites and apps",
+      "mo_ta": "Two websites I've made. TìmTrọ Sinh Viên helps UEH students find a room near campus. We built it as a group project: you filter by campus, price and distance, and every room gets a trust score. The other is a film portfolio for producer Le Dang Dai Trang, with a film archive, a timeline and both Vietnamese and English.",
+      "lien_ket": [
+        { "ten": "TìmTrọ Sinh Viên (student housing)" },
+        { "ten": "Film portfolio" }
+      ],
+      "anh": { "mo_ta": "TìmTrọ Sinh Viên · home page: search by UEH campus, price and distance" },
+      "bo_anh": [
+        { "mo_ta": "TìmTrọ Sinh Viên · featured rooms with trust scores (sample data)" },
+        { "mo_ta": "Le Dang Dai Trang film portfolio · opening screen" },
+        { "mo_ta": "Film portfolio · the film archive, feature films" }
+      ],
       "tags": ["Web"]
     },
     {

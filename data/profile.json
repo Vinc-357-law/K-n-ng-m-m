@@ -115,10 +115,19 @@
       "tags": ["AI", "Sự kiện"]
     },
     {
-      "ten": "Portfolio web và app",
-      "mo_ta": "Trang trình bày các sản phẩm web và app của tôi.",
+      "ten": "Web và app",
+      "mo_ta": "Hai trang web tôi làm. TìmTrọ Sinh Viên là web tìm phòng trọ gần UEH cho đồ án nhóm: lọc theo cơ sở, giá và khoảng cách, mỗi phòng có điểm tin cậy. Trang còn lại là portfolio điện ảnh của nhà sản xuất phim Le Dang Dai Trang, có kho phim, hành trình và hai ngôn ngữ Việt, Anh.",
       "link": "",
-      "anh": "",
+      "lien_ket": [
+        { "ten": "TìmTrọ Sinh Viên", "link": "https://vinc-357-law.github.io/UEH_Groupproject/" },
+        { "ten": "Portfolio điện ảnh", "link": "https://xuongphimmuahe.com/" }
+      ],
+      "anh": { "anh": "assets/du-an/web-timtro-1.jpg", "mo_ta": "TìmTrọ Sinh Viên · trang chủ: tìm phòng theo cơ sở UEH, giá và khoảng cách" },
+      "bo_anh": [
+        { "anh": "assets/du-an/web-timtro-2.jpg", "mo_ta": "TìmTrọ Sinh Viên · phòng nổi bật kèm điểm tin cậy (dữ liệu mẫu)" },
+        { "anh": "assets/du-an/web-portfolio-phim-1.jpg", "mo_ta": "Portfolio điện ảnh Le Dang Dai Trang · trang mở đầu" },
+        { "anh": "assets/du-an/web-portfolio-phim-2.jpg", "mo_ta": "Portfolio điện ảnh · kho phim, phần phim điện ảnh" }
+      ],
       "tags": ["Web"]
     },
     {

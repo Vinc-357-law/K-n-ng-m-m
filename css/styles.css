@@ -1272,7 +1272,17 @@ main:focus { outline: none; }
 .ig__desc { margin-top: 12px; color: #4A4A4A; line-height: 1.65; }
 .ig__tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; }
 .ig__tags li { color: var(--ig-accent); font-size: .9rem; font-weight: 500; }
+/* Link đặt cuối ô chữ; bài gom nhiều sản phẩm thì mỗi link một dòng */
+.ig__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 14px;
+}
 .ig__link { color: var(--ig-accent); }
+.ig__links .card__link { margin-top: 0; padding-top: 6px; }
 
 /* Vạch tiến độ: mỗi dự án một vạch, bấm để nhảy tới */
 .ig__foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ig-line); }

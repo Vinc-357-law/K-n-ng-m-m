@@ -68,6 +68,7 @@
 | 02/12/2026 | Chuyển hiệu ứng cuộn sang Scroll-driven Animation (phương án B) | CSS `animation-timeline: scroll()` / `view()`: chuyển động chạy theo thanh cuộn, cuộn ngược thì lùi. Gồm thanh tiến độ, hero parallax, gạch tiêu đề, khối nội dung, timeline Mục tiêu, thẻ dự án và ô Thiết kế so le, nền ảnh trôi. Đĩa than giữ nguyên. Xem mục 4 và 5 |
 | 02/12/2026 | Bổ sung thách thức cá nhân của chủ trang, xếp đúng ô SWOT (phương án A) | Chủ trang nêu 4 điều: cạnh tranh khi đi làm, giao tiếp, chuyên môn, ngoại ngữ. "Cạnh tranh" là yếu tố bên ngoài nên vào Thách thức, gộp với ý cũ "nhiều người cũng biết dùng AI" và đặt đầu danh sách. Ba ý còn lại là kỹ năng của bản thân (yếu tố bên trong) nên vào Điểm yếu: giao tiếp đã có sẵn, thêm "Kỹ năng chuyên môn cho công việc BA còn mỏng" và "Ngoại ngữ chưa đủ để dùng khi đi làm", kèm cách cải thiện. Cả VI và EN |
 | 02/12/2026 | "Dự án & thành tích" thành bài đăng kiểu Instagram | Thay lưới thẻ và bộ lọc. Khung bài trắng bên trái (avatar, ảnh vuông, ♡ 💬 ➤ ⊡, chấm chỉ số ảnh), ô nội dung trắng bên phải (số dự án, tên, mô tả, hashtag, link, vạch tiến độ). Mũi tên ‹ › chuyển dự án. Khung vẽ bằng CSS, không dùng ảnh khung mẫu (ảnh mẫu có nền ô caro in sẵn). Xem mục 4 và 5 |
+| 02/12/2026 | Thêm 2 web vào bài "Web và app" (trước là "Portfolio web và app", chưa có ảnh) | TìmTrọ Sinh Viên (vinc-357-law.github.io/UEH_Groupproject, đồ án nhóm tìm phòng trọ gần UEH) và portfolio điện ảnh Le Dang Dai Trang (xuongphimmuahe.com). Bài có 4 ảnh chụp màn hình 1600×1200 (88–175 KB): trang chủ và phòng nổi bật của TìmTrọ (ẩn hộp đăng nhập demo để thấy trang chủ), trang mở đầu và kho phim của portfolio. Ô chữ có 2 link mở tab mới. Thêm trường tùy chọn `lien_ket` cho bài gom nhiều sản phẩm. Cả VI và EN |
 
 ## 4. Quyết định thiết kế
 
@@ -90,7 +91,7 @@
 - **Mobile-first:** viết CSS cho màn hình nhỏ trước, mở rộng ở 640px và 1024px. Trên điện thoại menu cuộn ngang và tự đưa mục đang xem vào giữa.
 - **Không dùng thư viện:** hiệu ứng chữ bay dùng Web Animations API có sẵn trong trình duyệt, không cần GSAP. Hộp xem ảnh dùng thẻ `<dialog>` có sẵn.
 - **An toàn nội dung:** mọi chữ từ JSON đưa vào trang qua `textContent`, không qua `innerHTML`. Link chỉ nhận `http`, `https` hoặc đường dẫn tương đối, chặn `javascript:`.
-- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Trường `chan_trang` (chuỗi) đặt dòng chữ ở chân trang. Mỗi ý trong Cơ hội và Thách thức nhận chuỗi hoặc `{ "y", "link" }`: có `link` thì cả ô bấm được, mở nguồn trong tab mới. Hồ sơ không có các trường này vẫn chạy bình thường.
+- **Trường bổ sung:** nội dung của Hân có "Sứ mệnh" và "Sở thích" mà skeleton gốc không có, nên thêm hai trường tùy chọn `su_menh` (chuỗi) và `so_thich` (mảng). Thẻ Điểm yếu nhận thêm `anh` tùy chọn, làm minh chứng cho việc đang cải thiện. Trường `chan_trang` (chuỗi) đặt dòng chữ ở chân trang. Dự án nhận thêm `lien_ket` (mảng `{ "ten", "link" }`) khi một bài gom nhiều sản phẩm: mỗi link một dòng, chữ hiện là `ten`. Mỗi ý trong Cơ hội và Thách thức nhận chuỗi hoặc `{ "y", "link" }`: có `link` thì cả ô bấm được, mở nguồn trong tab mới. Hồ sơ không có các trường này vẫn chạy bình thường.
 - **Bảo vệ thông tin cá nhân:** trang công khai nên mã số sinh viên trên giấy chứng nhận và số điện thoại trên poster menu được pixel hóa và làm mờ trước khi đưa lên. Ảnh gốc của chủ trang giữ nguyên ở máy; `.gitignore` chặn mọi ảnh gốc thả ở thư mục gốc để bản chưa che không lên repo.
 - **Video sản phẩm:** đặt trong `assets/thiet-ke/`, MP4 H.264 (trình duyệt nào cũng phát được), khoảng 1.9 MB. Trong JSON, mục nào có `video` thì `anh` là ảnh bìa. Trang chỉ tải video khi người xem bấm (`preload="none"`), không tự phát lặp để giữ nhịp tĩnh của phong cách B.
 - **Ảnh hiện trọn trong thẻ:** trước đây mọi ảnh bị ép về khung 16:10 và cắt cho vừa (`object-fit: cover`), nên poster menu dọc chỉ còn một dải giữa, giấy chứng nhận mất mép. Thẻ SWOT và thẻ dự án giờ dùng kiểu `media-btn--fit`: khung cao `clamp(240px, 42vw, 320px)`, ảnh `contain` để thấy toàn bộ sản phẩm. Phía sau là bản sao của chính ảnh, làm mờ 22px và tối đi một chút, để ảnh dọc không bị hai dải trống (cùng file nên không tải thêm). Rê chuột không phóng ảnh chính nữa (sẽ cắt mép), chỉ nền mờ nhích nhẹ. Bìa chữ của dự án chưa có ảnh cao bằng khung này để lưới thẻ đều. Gallery Thiết kế và card stack "Về tôi" giữ nguyên.
@@ -176,12 +177,11 @@
 ## 6. Việc còn lại
 
 - Thêm ảnh còn thiếu:
-  - ảnh chụp portfolio (cho điểm mạnh và dự án Portfolio)
+  - ảnh minh chứng cho điểm mạnh "Xây dựng portfolio web và app" (bài dự án "Web và app" đã có ảnh)
   - banner lớp cấp 3
   - tấm sticker trang trí (`sticker.png`), đã duyệt phương án, chờ ảnh
 - Bổ sung liên hệ còn thiếu: email, LinkedIn. GitHub đã có.
 - Nếu muốn có form: tạo form trên https://formspree.io, dán endpoint vào `formspree_endpoint`.
-- Nếu có link portfolio thật, điền vào `du_an[].link`.
 
 ## 7. Vấn đề gặp phải
 

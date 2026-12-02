@@ -394,7 +394,11 @@ function renderProjects(d) {
   projects.forEach((p, i) => {
     const ten = str(p.ten);
     const tags = list(p.tags).map(str);
-    const link = safeUrl(p.link);
+    // Link chính (link) và các link thêm (lien_ket: [{ ten, link }]) khi một bài gom nhiều sản phẩm
+    const links = [
+      { href: safeUrl(p.link), name: '' },
+      ...list(p.lien_ket).map((x) => ({ href: safeUrl(x?.link), name: str(x?.ten) })),
+    ].filter((x) => x.href);
     const label = t('projects.counter', { i: i + 1, n });
     const hidden = i > 0;
 
@@ -422,13 +426,15 @@ function renderProjects(d) {
       tags.length > 0 && el('ul', { class: 'ig__tags', 'aria-label': t('projects.tags') },
         // Hashtag kiểu Instagram: bỏ khoảng trắng, viết hoa đầu mỗi chữ cho dễ đọc ("Sự kiện" → #SựKiện)
         tags.map((tag) => el('li', { text: `#${tag.split(/\s+/).map((w) => w.charAt(0).toLocaleUpperCase() + w.slice(1)).join('')}` }))),
-      link && el('a', {
+      links.length > 0 && el('div', { class: 'ig__links' }, links.map((l) => el('a', {
         class: 'card__link ig__link',
-        href: link,
+        href: l.href,
         target: '_blank',
         rel: 'noopener noreferrer',
-        'aria-label': ten ? t('projects.viewNamed', { name: ten }) : t('projects.viewPlain'),
-      }, t('projects.view'), el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })),
+        'aria-label': l.name
+          ? t('projects.openNamed', { name: l.name })
+          : (ten ? t('projects.viewNamed', { name: ten }) : t('projects.viewPlain')),
+      }, l.name || t('projects.view'), el('span', { class: 'card__link-arrow', 'aria-hidden': 'true', text: '↗' })))),
     ));
 
     steps.push(el('button', {
