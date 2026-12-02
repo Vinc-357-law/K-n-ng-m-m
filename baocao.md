@@ -8,7 +8,7 @@
 | Chủ trang | Hân, sinh viên năm 2 ngành Quản trị kinh doanh |
 | Môn học | Kỹ năng mềm |
 | Công nghệ | HTML, CSS, JavaScript thuần (ES module), không framework, không build step |
-| Nơi chạy | GitHub Pages, nhánh `main` |
+| Nơi chạy | GitHub Pages, nhánh `main` (GitHub tự build qua `pages-build-deployment` mỗi lần push) |
 | Repo | https://github.com/Vinc-357-law/K-n-ng-m-m |
 | Trang web | https://vinc-357-law.github.io/K-n-ng-m-m/ |
 | Ngày bắt đầu | 01/12/2026 |
@@ -54,6 +54,7 @@
 | 02/12/2026 | Ảnh trong thẻ SWOT và thẻ dự án hiện trọn, không cắt | Khung cao cố định 240–320px, ảnh `object-fit: contain`, phần trống hai bên lấp bằng chính ảnh làm mờ. Xem mục 4 |
 | 02/12/2026 | "Về tôi" kiểu khung ảnh KUNST + đĩa than | Ảnh sang trái, chữ sang phải. Tách nền ảnh khung chủ trang gửi, ghép 3 ảnh vào 3 khung. Đĩa than vẽ bằng CSS trượt ra khi cuộn tới và quay theo thanh cuộn; khung dạt trái/phải khi rê chuột. Thay cho card stack cũ. Xem mục 4 và 5 |
 | 02/12/2026 | Đĩa than to hơn, lộ nửa bên trái, lăn ra rồi tự quay | Đĩa 370px ở máy tính (trước khoảng 270px), 194px ở điện thoại. Tâm đĩa đặt ở mép trái chồng khung. Cuộn tới thì đĩa trượt sang trái và lăn ra, xong thì tự quay chậm 6 giây/vòng, cuộn thì quay nhanh thêm. Khung giữ nguyên (chủ trang chọn phương án A) |
+| 02/12/2026 | Sửa deploy báo lỗi: xoá workflow trùng `pages.yml` | Chỉ còn `pages-build-deployment` của GitHub. Xem mục 7 |
 
 ## 4. Quyết định thiết kế
 
@@ -150,7 +151,8 @@
 | `append()` của DOM in giá trị `false` thành chữ "false" khi thiếu sở thích | Lọc bỏ phần trống trước khi `append`. Thêm "false" vào danh sách chữ cần dò khi kiểm tra |
 | Trên màn hình 375px, tab "Điểm mạnh" và "Thách thức" gãy hai dòng, nhãn ngành gãy dòng | Thu nhỏ vòng chữ cái và khoảng đệm trên mobile, không cho nhãn tab xuống dòng |
 | Không có `gh` để bật GitHub Pages bằng lệnh | Chủ repo bật thủ công trong Settings → Pages |
-| Đã bật Pages nhưng trang vẫn 404, không có lần build nào | Nguồn Pages đang là "GitHub Actions" nên cần workflow. Thêm `.github/workflows/pages.yml` theo mẫu Static HTML của GitHub. Mỗi lần push lên `main` tự deploy, khoảng 1 phút. Đã kiểm tra lại trang thật: 40/40 đạt |
+| Đã bật Pages nhưng trang vẫn 404, không có lần build nào | Nguồn Pages đang là "GitHub Actions" nên cần workflow. Thêm `.github/workflows/pages.yml` theo mẫu Static HTML của GitHub. Mỗi lần push lên `main` tự deploy, khoảng 1 phút. Đã kiểm tra lại trang thật: 40/40 đạt (về sau nguồn Pages được đổi sang nhánh, xem dòng dưới) |
+| Deploy báo ✗ "Deployment failed, try again later." ở lần push đĩa than | Repo đang có hai cơ chế deploy chạy song song: `pages.yml` của mình và `pages-build-deployment` của GitHub (chạy vì nguồn Pages lúc này là nhánh `main`). Hai bên đẩy cùng lúc thì đụng nhau. Trang thật vẫn có bản mới nhờ `pages-build-deployment`. Chủ trang chọn xoá `pages.yml`, chỉ giữ một cơ chế, hết luôn cảnh báo Node.js 20. File `.nojekyll` giữ nguyên để GitHub phục vụ thẳng HTML, không qua Jekyll |
 | Ảnh chưa có nhưng nếu ghi sẵn đường dẫn sẽ gây lỗi 404 trong console | Để trống trường `anh` cho đến khi có file. Nếu ghi sai tên file, trang tự bỏ khung ảnh |
 | Card stack: nếu quan sát cả section với ngưỡng 0.3 thì trên điện thoại không bao giờ xòe, vì section "Về tôi" cao hơn 3 lần màn hình | Quan sát chính khối card stack thay vì cả section |
 | Card stack: chú thích ảnh ở 1280px bị cắt "…" vì thẻ chỉ rộng khoảng 150px | Cho chú thích xuống tối đa 2 dòng, chừa thêm khoảng trống dưới hàng thẻ |
