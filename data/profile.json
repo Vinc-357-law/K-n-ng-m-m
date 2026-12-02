@@ -83,11 +83,12 @@
     },
     {
       "ten": "Thiết kế Canva",
-      "mo_ta": "Banner cho lớp cấp 3 và quảng cáo đồ ăn cho lớp C3.",
+      "mo_ta": "Banner cho lớp cấp 3, quảng cáo đồ ăn cho lớp C3 và bìa vở Emil & Ada.",
       "link": "",
       "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg",
       "bo_anh": [
-        { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Video quảng cáo đồ ăn cho lớp C3" }
+        { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Video quảng cáo đồ ăn cho lớp C3" },
+        { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat (minh họa nhân vật: @sadomunow)" }
       ],
       "tags": ["Thiết kế"]
     },
@@ -108,7 +109,8 @@
   "thiet_ke": [
     { "anh": "", "mo_ta": "Banner cho lớp cấp 3" },
     { "anh": "assets/thiet-ke/menu-bep-nha-mr-khanh.jpg", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản in" },
-    { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản video" }
+    { "anh": "assets/thiet-ke/quang-cao-do-an.jpg", "video": "assets/thiet-ke/quang-cao-do-an.mp4", "mo_ta": "Quảng cáo đồ ăn cho lớp C3 · bản video" },
+    { "anh": "assets/thiet-ke/bia-vo-emil-ada.jpg", "mo_ta": "Bìa vở Emil & Ada · Sleepy Cat · minh họa nhân vật @sadomunow" }
   ],
   "lien_he": {"email": "", "linkedin": "", "github": "https://github.com/Vinc-357-law", "formspree_endpoint": ""}
 }

@@ -204,7 +204,7 @@ function renderAbout(d) {
         mediaButton(p.src, p.caption, 've-toi'),
         p.caption && el('p', { class: 'kunst__caption', 'aria-hidden': 'true', text: p.caption }),
       )));
-    box.querySelector('.vinyl__name').textContent = str(d.ten);
+    $('#gioi-thieu .vinyl__name').textContent = str(d.ten);
     indexKunst(box);
     box.hidden = false;
     $('.about-layout').classList.add('has-photos');
@@ -380,14 +380,20 @@ function renderDesigns(d) {
   const items = list(d.thiet_ke).filter((x) => safeUrl(x.anh));
   if (!items.length) return hideSection('thiet-ke');
 
-  $('#design-gallery').append(...items.map((x, i) =>
-    el('li', { class: 'reveal', style: `--delay:${(i % 4) * 0.07}s` },
+  $('#design-gallery').append(...items.map((x, i) => {
+    const btn = mediaButton(x.anh, str(x.mo_ta), 'thiet-ke', null, x.video, true);
+    const li = el('li', { class: 'reveal', style: `--delay:${(i % 4) * 0.07}s` },
       el('figure', {},
-        mediaButton(x.anh, str(x.mo_ta), 'thiet-ke', null, x.video),
+        btn,
         str(x.mo_ta) && el('figcaption', { text: str(x.mo_ta) }),
       ),
-    ),
-  ));
+    );
+    // Thiết kế nằm ngang (bìa vở, banner): chiếm 2 cột để không bé tí trong ô dọc
+    const img = btn?.querySelector('img');
+    const markWide = () => { if (img.naturalWidth > img.naturalHeight * 1.2) li.classList.add('is-wide'); };
+    if (img) { if (img.complete && img.naturalWidth) markWide(); else img.addEventListener('load', markWide, { once: true }); }
+    return li;
+  }));
 }
 
 const ICONS = {

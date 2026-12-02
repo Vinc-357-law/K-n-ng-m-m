@@ -84,17 +84,19 @@
             <span class="section__index"></span>
             <h2 id="h-gioi-thieu" data-i18n="about.title">Về tôi</h2>
           </header>
-          <!-- Ảnh trong khung KUNST + đĩa than: đĩa trượt ra khi cuộn tới, quay theo thanh cuộn -->
+          <!-- Ảnh trong khung KUNST -->
           <div class="kunst" id="about-photos" hidden>
-            <div class="vinyl" aria-hidden="true">
-              <div class="vinyl__disc">
-                <div class="vinyl__label">
-                  <span class="vinyl__name"></span>
-                  <span class="vinyl__side">Side A · 33⅓</span>
-                </div>
+            <ul class="kunst__list" aria-label="Ảnh về tôi" data-i18n-aria="about.photos"></ul>
+          </div>
+          <!-- Đĩa than lớn, tâm ở mép trái màn hình: lăn vào khi cuộn tới, tự quay, quay nhanh thêm khi cuộn.
+               Đứng sau .kunst để CSS dùng được .kunst.is-in ~ .vinyl -->
+          <div class="vinyl" aria-hidden="true">
+            <div class="vinyl__disc">
+              <div class="vinyl__label">
+                <span class="vinyl__name"></span>
+                <span class="vinyl__side">Side A · 33⅓</span>
               </div>
             </div>
-            <ul class="kunst__list" aria-label="Ảnh về tôi" data-i18n-aria="about.photos"></ul>
           </div>
           <div class="about reveal" id="about-body"></div>
         </div>

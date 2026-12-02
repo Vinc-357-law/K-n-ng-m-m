@@ -400,7 +400,7 @@ function initKunst() {
 
   // Quan sát chính khối ảnh (không phải cả section): section trên điện thoại cao hơn
   // 3 lần màn hình nên ngưỡng 0.3 của section sẽ không bao giờ đạt.
-  const disc = box.querySelector('.vinyl__disc');
+  const disc = document.querySelector('#gioi-thieu .vinyl__disc');
   let angle = 0;      // góc JS (cộng dồn với góc lăn của CSS)
   let extra = 0;      // phần quay thêm do cuộn, chưa nhả hết
   let playing = false;
