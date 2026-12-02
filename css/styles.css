@@ -798,23 +798,43 @@ main:focus { outline: none; }
   translate: 0 3cqi;
 }
 
-/* Từ 1024px: cột ảnh bên trái, 3 khung xếp chéo dọc như ảnh mẫu, nửa đĩa lộ ra bên trái */
+/* Từ 1024px: cột ảnh bên trái, 3 khung xếp chéo dọc như ảnh mẫu, nửa đĩa lộ ra ở mép trái màn hình.
+   Khung ảnh bám theo đĩa (không bám theo cột giữa trang), để màn hình rộng hay hẹp thì khung vẫn đè
+   lên rìa đĩa như nhau:
+     mép trái chồng khung (tính từ mép màn hình) = 2/3 bán kính đĩa
+     → khối ảnh lùi sang trái một đoạn --about-shift so với mép nội dung,
+       cột ảnh hẹp lại đúng đoạn đó nên cột chữ cũng dịch sang trái theo. */
 @media (min-width: 1024px) {
   .about-layout.has-photos {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    --about-vd: clamp(560px, 48vw, 820px);                               /* đường kính đĩa */
+    --about-edge: calc((100vw - min(100vw, var(--container))) / 2 + 32px); /* mép nội dung → mép màn hình */
+    --about-k: 440px;                                                    /* bề ngang .kunst */
+    /* khung đầu bắt đầu ở 42% bề ngang .kunst */
+    --about-shift: max(0px, calc(var(--about-edge) + var(--about-k) * .42 - var(--about-vd) / 2 * .66));
+    grid-template-columns: calc(var(--about-k) - var(--about-shift)) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     grid-template-areas: "photos head" "photos body";
     column-gap: 64px;
     align-items: start;
   }
+  /* Chữ rộng tối đa 640px cho dễ đọc, nằm giữa phần còn lại */
+  .about-layout.has-photos .about-layout__head,
+  .about-layout.has-photos .about {
+    justify-self: center;
+    width: 100%;
+    max-width: 640px;
+  }
   .about-layout.has-photos .about-layout__head { align-self: end; }
-  .about-layout.has-photos .kunst { align-self: center; }
+  .about-layout.has-photos .kunst {
+    align-self: center;
+    justify-self: start;
+    margin-left: calc(-1 * var(--about-shift));
+  }
 
-  /* Đĩa to theo bề ngang màn hình: 560px ở 1024px, khoảng 820px ở màn hình rộng */
-  .vinyl { --vinyl-d: clamp(560px, 48vw, 820px); --kunst-h: 700px; --kunst-gap: 0px; }
+  .vinyl { --vinyl-d: var(--about-vd, clamp(560px, 48vw, 820px)); --kunst-h: calc(var(--about-k, 440px) * 1.6); --kunst-gap: 0px; }
   .kunst {
     --frame-w: 46%;
-    width: min(100%, 440px);
+    width: var(--about-k, 440px);
     margin-bottom: 0;
     aspect-ratio: 10 / 16;
   }
