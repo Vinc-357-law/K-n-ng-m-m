@@ -207,8 +207,17 @@
     <div class="container">
       <ul class="footer-links" id="footer-links" hidden></ul>
       <p id="footer-text"></p>
+      <p class="footer-credit" id="music-credit" data-i18n="footer.music">Nhạc nền: “Sad Girl”, Lana Del Rey (album Ultraviolence, 2014). Bản quyền bài hát thuộc về tác giả và hãng đĩa.</p>
+      <p class="footer-credit" data-i18n="footer.purpose">Trang web này chỉ phục vụ mục đích bài tập môn học, không dùng cho mục đích thương mại.</p>
     </div>
   </footer>
+
+  <!-- NHẠC NỀN: js/music.js. Phát khi màn mở đầu đủ 100%; thiếu file nhạc thì nút và dòng ghi nguồn tự ẩn -->
+  <audio id="bg-music" src="assets/nhac/sad-girl.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" type="button" id="music-toggle" aria-pressed="false" aria-label="Bật nhạc nền" data-i18n-aria="music.play">
+    <span class="music-toggle__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="music-toggle__title" aria-hidden="true">Sad Girl · Lana Del Rey</span>
+  </button>
 
   <!-- Hộp xem ảnh lớn dùng chung cho Về tôi, SWOT và Dự án -->
   <dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn" data-i18n-aria="lightbox.label">

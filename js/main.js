@@ -3,6 +3,7 @@ import { render, renderLoadError } from './render.js';
 import { initTheme, initInteractions } from './interactions.js';
 import { detectLang, setLang, getLang, applyStatic, mergeProfile, takeLangSwitch, restoreReading, t } from './i18n.js';
 import { initLoader } from './loader.js';
+import { initMusic } from './music.js';
 
 // Ngôn ngữ phải có trước mọi thứ khác: nhãn nút sáng/tối cũng cần dịch.
 setLang(detectLang());
@@ -10,6 +11,8 @@ applyStatic();
 initTheme();
 // Màn mở đầu (nếu phiên này chưa xem): bộ đếm chờ thêm việc tải dữ liệu
 const loader = initLoader(['data']);
+// Nhạc nền: chuẩn bị sẵn, phát khi màn mở đầu đủ 100%
+const music = initMusic();
 
 const file = 'data/profile.json';
 // Bản dịch: chỉ chứa chữ, ghép lên bản tiếng Việt.
@@ -51,6 +54,7 @@ async function start() {
   loader.done('data');
   // Hiệu ứng hero (tên bay vào, câu định vị) chạy khi rèm bắt đầu vén, không chạy ngầm sau rèm
   await loader.revealed;
+  music.start();
   initInteractions({ quiet: Boolean(switched) });
   restoreReading(switched);
 }
