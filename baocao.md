@@ -77,6 +77,7 @@
 | 02/12/2026 | Bỏ section Thiết kế | Cả 4 sản phẩm (poster menu, video quảng cáo, bìa vở Emil & Ada, banner Men's Day) đã nằm trong bài "Thiết kế Canva" ở Dự án & thành tích, credit @sadomunow vẫn giữ ở đó. Gỡ section, mục menu, `renderDesigns`, CSS gallery và hiệu ứng cuộn của nó, khóa dịch `designs.*`, dữ liệu `thiet_ke`. Ảnh và video trong `assets/thiet-ke/` giữ nguyên. Menu còn 5 mục, số section tự đánh lại 01 → 05 |
 | 02/12/2026 | Dọn file thừa đợt 2: rà toàn bộ repo | Rà 23 ảnh/video trong `assets/` (đều đang dùng), 101 khoá dịch (đều dùng, 6 khoá qua ghép động), mọi class/id/biến CSS, 14 `@keyframes`, hàm JS. Chỉ còn sót sau khi bỏ section Thiết kế: class `.empty-state` không dùng (`styles.css`), chú thích lightbox còn nhắc "Thiết kế" (`index.html`), dòng `assets/thiet-ke/` trong `assets/README.md` còn trỏ tới trường `thiet_ke` đã gỡ, dòng "Ô Thiết kế so le" ở mục 5. Đã gỡ hoặc sửa cả bốn |
 | 02/12/2026 | Nhạc nền "Sad Girl" (Lana Del Rey) | Chủ trang chọn dùng file nhạc gốc, kèm ghi nguồn và ghi rõ trang chỉ phục vụ bài tập (đã được nói trước là ghi nguồn không thay cho xin phép bản quyền). Nhạc phát khi màn mở đầu đủ 100% và bắt đầu vén rèm; trình duyệt chặn tự phát có tiếng thì phát ở lần bấm, chạm hay gõ phím đầu tiên. Nút nổi góc dưới trái: bốn vạch nhảy theo nhạc kèm chữ "Sad Girl · Lana Del Rey" (điện thoại chỉ còn vòng tròn), bấm để bật/tắt, tắt rồi thì lần sau không tự phát. Nhạc vào nhỏ dần trong 1.8 giây, âm lượng 45%. Video có tiếng phát thì nhạc tạm dừng. Đổi ngôn ngữ thì nghe tiếp đúng chỗ. Chân trang thêm hai dòng: ghi nguồn bài hát và "chỉ phục vụ mục đích bài tập", cả VI và EN. Code ở `js/music.js`. Thiếu file `assets/nhac/sad-girl.mp3` thì nút và dòng ghi nguồn tự ẩn |
+| 02/12/2026 | Thêm file nhạc `assets/nhac/sad-girl.mp3` | Chủ trang gửi file (7.2 MB), đổi tên cho khớp đường dẫn trang đang gọi. Nhạc nền bắt đầu chạy trên trang thật |
 | 02/12/2026 | Sticker scrapbook dán đè lên các khung (phương án B) | Tách 22 sticker từ tấm sticker chủ trang gửi (máy ảnh Olympus, cuộn phim, dải phim, ống kính, 3 polaroid, 6 mẩu giấy ghi chú, hoa, kẹp, tim, ngôi sao...). Dán đè mép và góc: hero 5, Về tôi 5 (kẹp bướm, tim, hoa dán lên chính khung KUNST), SWOT 3, Mục tiêu 3, Dự án 3, Liên hệ 3. Hero: sticker "đập" xuống sau khi rèm vén, cuộn đi thì trôi lên mỗi cái một tốc độ. Chỗ khác: dán xuống theo độ cuộn (scroll-driven). Điện thoại còn 12 cái, nhỏ lại 62%. Code tách riêng: `js/stickers.js` (danh sách vị trí), `css/stickers.css`. Xem mục 4 và 5 |
 
 ## 4. Quyết định thiết kế
@@ -202,7 +203,6 @@
 
 - Bổ sung liên hệ còn thiếu: email, LinkedIn. GitHub đã có.
 - Nếu muốn có form: tạo form trên https://formspree.io, dán endpoint vào `formspree_endpoint`.
-- Chủ trang thêm file nhạc `assets/nhac/sad-girl.mp3` (nên nén khoảng 128 kbps, tầm 4 MB) để nhạc nền chạy.
 
 ## 7. Vấn đề gặp phải
 
