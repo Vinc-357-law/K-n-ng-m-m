@@ -18,7 +18,7 @@
     "strengths": [
       {
         "y": "Working with AI",
-        "bang_chung": "I use Claude and ChatGPT to build models, websites and apps. My team made the top 10 at DSC UIT."
+        "bang_chung": "I built an LLM that looks up the right legal provisions, plus a website and an app. My team made the top 10 at DSC UIT."
       },
       {
         "y": "Building websites and apps",
@@ -54,7 +54,7 @@
   "du_an": [
     {
       "ten": "My AI project for DSC UIT",
-      "mo_ta": "We built a model, a website and an app with Claude and ChatGPT, and finished in the top 10.",
+      "mo_ta": "An LLM that looks up the right legal provisions for a question, plus a website and an app, built with Claude and ChatGPT. My team finished in the top 10.",
       "bo_anh": [
         { "mo_ta": "The final round of the UIT Data Science Challenge 2026" }
       ],

@@ -19,7 +19,7 @@
     "strengths": [
       {
         "y": "Làm việc với AI",
-        "bang_chung": "Dùng Claude và ChatGPT để tạo mô hình, web và app. Đạt top 10 chung cuộc ở DSC UIT.",
+        "bang_chung": "Tạo mô hình LLM truy xuất điều khoản pháp luật, cùng web và app. Đạt top 10 chung cuộc ở DSC UIT.",
         "anh": "assets/swot/chung-nhan-dsc-uit.jpg"
       },
       {
@@ -59,7 +59,7 @@
   "du_an": [
     {
       "ten": "Sản phẩm AI tham gia DSC UIT",
-      "mo_ta": "Tạo mô hình, web và app với Claude và ChatGPT. Đạt top 10 chung cuộc.",
+      "mo_ta": "Mô hình LLM truy xuất điều khoản pháp luật, kèm web và app, làm cùng Claude và ChatGPT. Đội tôi đạt top 10 chung cuộc.",
       "link": "",
       "anh": "assets/du-an/dsc-uit-2026.jpg",
       "bo_anh": [
