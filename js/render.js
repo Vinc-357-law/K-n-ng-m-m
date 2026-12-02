@@ -462,7 +462,12 @@ function renderProjects(d) {
         el('span', { class: 'ig__more', 'aria-hidden': 'true', text: '•••' })),
       el('div', { class: 'ig__media' }, slides,
         // Trái tim lớn bung ra giữa ảnh khi thả tim (nhấp đúp hoặc bấm nút)
-        el('span', { class: 'ig__burst', 'aria-hidden': 'true' }, igIcon('heart'))),
+        el('span', { class: 'ig__burst', 'aria-hidden': 'true' }, igIcon('heart')),
+        // Mũi tên nhỏ trong ảnh và số ảnh "1/4": lật ảnh trong cùng một bài, như Instagram.
+        // JS ẩn/hiện theo số ảnh của bài đang xem.
+        el('button', { type: 'button', class: 'ig__nav ig__nav--prev', dataset: { photoNav: 'prev' }, 'aria-label': t('lightbox.prev'), hidden: true }, igIcon('prev')),
+        el('button', { type: 'button', class: 'ig__nav ig__nav--next', dataset: { photoNav: 'next' }, 'aria-label': t('lightbox.next'), hidden: true }, igIcon('next')),
+        el('span', { class: 'ig__count', 'aria-hidden': 'true', hidden: true })),
       el('div', { class: 'ig__actions' },
         el('button', { type: 'button', class: 'ig__icon ig__like', 'aria-pressed': 'false', 'aria-label': t('projects.like') }, igIcon('heart')),
         el('button', { type: 'button', class: 'ig__icon ig__comment', 'aria-label': t('projects.comment') }, igIcon('comment')),

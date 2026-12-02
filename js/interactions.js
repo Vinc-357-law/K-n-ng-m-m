@@ -409,6 +409,20 @@ function initProjectPosts() {
       if (j === photoIdx[current]) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     });
+    syncNav();
+  }
+
+  // Mũi tên nhỏ trong ảnh + số "1/4": chỉ hiện khi bài có từ 2 ảnh; ảnh đầu ẩn ‹, ảnh cuối ẩn ›
+  const navPrev = root.querySelector('.ig__nav--prev');
+  const navNext = root.querySelector('.ig__nav--next');
+  const counter = root.querySelector('.ig__count');
+  function syncNav() {
+    const count = photosOf(current).length;
+    const k = photoIdx[current];
+    navPrev.hidden = count < 2 || k === 0;
+    navNext.hidden = count < 2 || k === count - 1;
+    counter.hidden = count < 2;
+    counter.textContent = `${k + 1}/${count}`;
   }
 
   function buildDots() {
@@ -477,6 +491,14 @@ function initProjectPosts() {
   }
 
   root.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-photo-nav]');
+    if (nav) {
+      const dir = nav.dataset.photoNav === 'next' ? 1 : -1;
+      showPhoto(photoIdx[current] + dir, dir);
+      // Tới ảnh đầu/cuối thì nút vừa bấm ẩn đi: chuyển focus sang nút còn lại để bàn phím không lạc
+      if (nav.hidden) (dir > 0 ? navPrev : navNext).focus({ preventScroll: true });
+      return;
+    }
     const arrow = e.target.closest('[data-ig]');
     if (arrow) { goTo(current + (arrow.dataset.ig === 'next' ? 1 : -1), arrow.dataset.ig === 'next' ? 1 : -1); return; }
     const step = e.target.closest('.ig__step');

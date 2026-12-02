@@ -1087,7 +1087,8 @@ main:focus { outline: none; }
 /* ---------- 11. Dự án: bài đăng kiểu Instagram ----------
    Khung bài trắng bên trái (avatar, ảnh vuông, hàng biểu tượng), ô nội dung trắng bên phải.
    Hai khối luôn trắng ở cả giao diện sáng lẫn tối, nên dùng bộ màu riêng --ig-*.
-   Điện thoại: khung ảnh trên, ô chữ dưới, mũi tên đè hai bên mép ảnh. Từ 900px: hai cột, mũi tên ra ngoài. */
+   Điện thoại: khung ảnh trên, ô chữ dưới, mũi tên chuyển dự án ở chân bài. Từ 900px: hai cột, mũi tên ra ngoài.
+   Mũi tên nhỏ trong ảnh (.ig__nav) chỉ để lật ảnh trong cùng một bài. */
 .ig {
   --ig-bg: #FFFFFF;
   --ig-text: #262626;
@@ -1386,6 +1387,73 @@ main:focus { outline: none; }
 }
 .ig__arrow:hover { scale: 1.08; }
 .ig__arrow:active { scale: .94; }
+
+/* Điện thoại: mũi tên chuyển dự án xuống chân bài, hai bên vạch tiến độ (‹ ▬▬▬ ›),
+   để giữa ảnh dành cho mũi tên nhỏ lật ảnh trong bài */
+@media (max-width: 899.98px) {
+  .ig__arrow {
+    top: auto;
+    bottom: 26px;  /* ngang tâm vạch tiến độ: lề dưới ô chữ 18px + nửa vạch 8px */
+    width: 32px;
+    height: 32px;
+    box-shadow: 0 0 0 1px var(--ig-line), 0 4px 10px -6px rgba(0, 0, 0, .4);
+    translate: 0 50%;
+  }
+  .ig__arrow--prev { left: 18px; }
+  .ig__arrow--next { right: 18px; }
+  .ig__arrow svg { width: 16px; height: 16px; }
+  .ig__steps { padding-inline: 40px; }
+}
+
+/* Mũi tên nhỏ trong ảnh: lật ảnh trong cùng một bài, như Instagram */
+.ig__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .88);
+  color: #262626;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: scale var(--dur-fast) var(--ease), background-color var(--dur-fast);
+}
+.ig__nav--prev { left: 10px; }
+.ig__nav--next { right: 10px; }
+.ig__nav svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ig__nav:hover { background: #FFFFFF; scale: 1.08; }
+.ig__nav:active { scale: .92; }
+.ig__nav:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* Số ảnh "1/4" ở góc trên bên phải ảnh */
+.ig__count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(38, 38, 38, .72);
+  color: #FFFFFF;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  pointer-events: none;
+}
 
 @media (min-width: 900px) {
   .ig {
