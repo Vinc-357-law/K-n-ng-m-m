@@ -20,7 +20,6 @@ const DICT = {
     'nav.swot': 'Chi tiết',
     'nav.goals': 'Mục tiêu',
     'nav.projects': 'Dự án',
-    'nav.designs': 'Thiết kế',
     'nav.contact': 'Liên hệ',
     'theme.toLight': 'Chuyển sang giao diện sáng',
     'theme.toDark': 'Chuyển sang giao diện tối',
@@ -35,7 +34,6 @@ const DICT = {
     'kicker.swot': 'SWOT',
     'kicker.goals': 'Mục tiêu',
     'kicker.projects': 'Dự án',
-    'kicker.designs': 'Thiết kế',
     'kicker.contact': 'Liên hệ',
 
     'about.title': 'Về tôi',
@@ -84,8 +82,6 @@ const DICT = {
     'projects.copied': 'Đã sao chép link',
     'projects.copyFail': 'Không sao chép được, bạn chép link trên thanh địa chỉ nhé',
 
-    'designs.title': 'Thiết kế',
-    'designs.lead': 'Mấy thiết kế tôi làm trên Canva. Bấm vào ảnh để xem lớn.',
 
     'contact.title': 'Cùng trò chuyện nhé',
     'contact.name': 'Họ và tên',
@@ -140,7 +136,6 @@ const DICT = {
     'nav.swot': 'Details',
     'nav.goals': 'Goals',
     'nav.projects': 'Projects',
-    'nav.designs': 'Designs',
     'nav.contact': 'Contact',
     'theme.toLight': 'Switch to light theme',
     'theme.toDark': 'Switch to dark theme',
@@ -155,7 +150,6 @@ const DICT = {
     'kicker.swot': 'SWOT',
     'kicker.goals': 'Goals',
     'kicker.projects': 'Projects',
-    'kicker.designs': 'Designs',
     'kicker.contact': 'Contact',
 
     'about.title': 'About me',
@@ -204,8 +198,6 @@ const DICT = {
     'projects.copied': 'Link copied',
     'projects.copyFail': "Couldn't copy. Please copy the link from the address bar",
 
-    'designs.title': 'Designs',
-    'designs.lead': "Things I've made in Canva. Click one to see it bigger.",
 
     'contact.title': 'Say hi',
     'contact.name': 'Full name',

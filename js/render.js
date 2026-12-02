@@ -105,8 +105,7 @@ function mediaButton(src, caption, group, set = null, video = '', fit = false) {
       indexKunst(box);
       return;
     }
-    const fig = btn.closest('#design-gallery > li');
-    if (fig) fig.remove(); else btn.remove();
+    btn.remove();
   }, { once: true });
   return btn;
 }
@@ -486,25 +485,6 @@ function renderProjects(d) {
   root.hidden = false;
 }
 
-function renderDesigns(d) {
-  const items = list(d.thiet_ke).filter((x) => safeUrl(x.anh));
-  if (!items.length) return hideSection('thiet-ke');
-
-  $('#design-gallery').append(...items.map((x, i) => {
-    const btn = mediaButton(x.anh, str(x.mo_ta), 'thiet-ke', null, x.video, true);
-    const li = el('li', { class: 'reveal', style: `--delay:${(i % 4) * 0.07}s` },
-      el('figure', {},
-        btn,
-        str(x.mo_ta) && el('figcaption', { text: str(x.mo_ta) }),
-      ),
-    );
-    // Thiết kế nằm ngang (bìa vở, banner): chiếm 2 cột để không bé tí trong ô dọc
-    const img = btn?.querySelector('img');
-    const markWide = () => { if (img.naturalWidth > img.naturalHeight * 1.2) li.classList.add('is-wide'); };
-    if (img) { if (img.complete && img.naturalWidth) markWide(); else img.addEventListener('load', markWide, { once: true }); }
-    return li;
-  }));
-}
 
 const ICONS = {
   email: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.2 7 12 11.5 18.8 7H5.2Z',
@@ -633,7 +613,6 @@ export function render(data) {
   renderSwot(d);
   renderGoals(d);
   renderProjects(d);
-  renderDesigns(d);
   renderContact(d);
   renderFooter(d);
 
@@ -645,7 +624,7 @@ export function render(data) {
 
 /** Thông báo lỗi tải dữ liệu, hiện ở hero. */
 export function renderLoadError(message, isFileProtocol) {
-  ['gioi-thieu', 'swot', 'muc-tieu', 'du-an', 'thiet-ke', 'lien-he'].forEach(hideSection);
+  ['gioi-thieu', 'swot', 'muc-tieu', 'du-an', 'lien-he'].forEach(hideSection);
   $('.hero__welcome').hidden = true;
   $('#hero-name').hidden = true;
   $('#hero-actions').hidden = true;

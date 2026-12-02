@@ -1528,17 +1528,6 @@ main:focus { outline: none; }
 
 .empty-state { color: var(--muted); padding: 20px 0; }
 
-/* ---------- 12. Thiết kế: gallery ---------- */
-.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.gallery figure { margin: 0; }
-.gallery .media-btn { border-radius: var(--radius-sm); }
-.gallery .media-btn img { aspect-ratio: 4 / 5; }
-/* Hiện trọn thiết kế trong ô 4:5 (nền mờ lấp chỗ trống); thiết kế ngang chiếm 2 cột, ô 8:5 cao bằng ô dọc */
-.gallery .media-btn--fit img:not(.media-btn__bg) { height: auto; aspect-ratio: 4 / 5; }
-.gallery > li.is-wide { grid-column: span 2; }
-.gallery > li.is-wide .media-btn--fit img:not(.media-btn__bg) { aspect-ratio: 8 / 5; }
-.gallery figcaption { margin-top: 8px; color: var(--muted); font-size: .85rem; }
-
 /* ---------- 13. Liên hệ ---------- */
 .section--contact {
   background:
@@ -1762,7 +1751,6 @@ main:focus { outline: none; }
   /* Thẻ có ảnh cao gấp đôi: cho chiếm 2 hàng để thẻ chữ xếp gọn ở cột bên cạnh, không để hố trống */
   .swot__grid > .card:has(> .media-btn) { grid-row: span 2; }
   .swot__grid:has(> .card > .media-btn) { grid-template-rows: auto 1fr; }  /* phần cao thừa dồn xuống hàng 2 */
-  .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .contact-form { padding: 32px; }
   .lightbox { padding: 56px 72px 28px; }
 }
@@ -1770,7 +1758,6 @@ main:focus { outline: none; }
 @media (min-width: 1024px) {
   .section { padding: 112px 0; }
   .goals { grid-template-columns: repeat(2, 1fr); gap: 56px; }
-  .gallery { grid-template-columns: repeat(4, 1fr); }
   .swot__tab { padding: 16px 18px; }
   .swot__letter { width: 46px; height: 46px; font-size: 1.1rem; }
 }
@@ -1956,17 +1943,9 @@ main:focus { outline: none; }
       animation-range: cover 4px cover 20px;
     }
 
-    /* 6. Ô Thiết kế: nổi lên so le theo cột (--lag) */
-    .gallery > li {
-      animation: sd-card linear both;
-      animation-timeline: view();
-      animation-range: cover var(--lag, 0vh) cover calc(32vh + var(--lag, 0vh));
-    }
-
     /* Ảnh nền mờ trong khung trôi ngược chiều cuộn (ảnh chính đứng yên, sản phẩm vẫn hiện trọn) */
     .card,
-    .ig__media,
-    .gallery > li { view-timeline: --media block; }
+    .ig__media { view-timeline: --media block; }
     .media-btn__bg {
       animation: sd-drift linear both;
       animation-timeline: --media;
@@ -1975,17 +1954,6 @@ main:focus { outline: none; }
       animation: sd-mark linear both;
       animation-timeline: --media;
     }
-  }
-
-  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
-    .gallery > li:nth-child(3n + 2) { --lag: 4vh; }
-    .gallery > li:nth-child(3n) { --lag: 8vh; }
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .gallery > li:nth-child(n) { --lag: 0vh; }
-    .gallery > li:nth-child(4n + 2) { --lag: 3vh; }
-    .gallery > li:nth-child(4n + 3) { --lag: 6vh; }
-    .gallery > li:nth-child(4n) { --lag: 9vh; }
   }
 }
 
@@ -2003,10 +1971,6 @@ main:focus { outline: none; }
   from { background-color: var(--bg); scale: 1; }
   60%  { scale: 1.35; }
   to   { background-color: var(--accent); scale: 1; }
-}
-@keyframes sd-card {
-  from { opacity: 0; translate: 0 56px; scale: .94; }
-  to   { opacity: 1; translate: 0 0; scale: 1; }
 }
 /* Nền mờ phóng 1.2 lần nên dư 10% mỗi phía; trôi ±4% để mép nhoè của blur không lộ ra */
 @keyframes sd-drift { from { translate: 0 -4%; } to { translate: 0 4%; } }
